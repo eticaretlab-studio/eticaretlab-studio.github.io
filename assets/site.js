@@ -33,10 +33,11 @@
   const sekmeCiz = () => {
     $("#sekmeler").innerHTML =
       `<button class="sekme ${sektor === "hepsi" ? "on" : ""}" data-s="hepsi">Tümü</button>` +
-      SEKTORLER.map((s) => `<button class="sekme ${sektor === s.id ? "on" : ""}" data-s="${s.id}">${s.ad}</button>`).join("");
+      SEKTORLER.filter((s) => TASARIMLAR.some((t) => t.sektor === s.id)).map((s) => `<button class="sekme ${sektor === s.id ? "on" : ""}" data-s="${s.id}">${s.ad}</button>`).join("");
     const sk = SEKTORLER.find((s) => s.id === sektor);
-    $("#altsekmeler").innerHTML = sk
-      ? `<button class="altsekme ${!alt ? "on" : ""}" data-a="">Hepsi</button>` + sk.alt.map((a) => `<button class="altsekme ${alt === a ? "on" : ""}" data-a="${esc(a)}">${esc(a)}</button>`).join("")
+    const altlar = sk ? sk.alt.filter((a) => TASARIMLAR.some((t) => t.sektor === sk.id && t.alt === a)) : [];
+    $("#altsekmeler").innerHTML = altlar.length > 1
+      ? `<button class="altsekme ${!alt ? "on" : ""}" data-a="">Hepsi</button>` + altlar.map((a) => `<button class="altsekme ${alt === a ? "on" : ""}" data-a="${esc(a)}">${esc(a)}</button>`).join("")
       : "";
   };
   const kartCiz = () => {
