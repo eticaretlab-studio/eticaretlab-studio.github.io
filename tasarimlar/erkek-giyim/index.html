@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ridge · Erkek giyim demo tasarımı | E-Ticaret Lab</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#121315">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ridge.css?v=1">
+</head>
+<body>
+<div class="demo-serit">Bu bir <a href="../../" target="_top">E-Ticaret Lab</a> demo tasarımıdır · Görseller örnektir</div>
+
+<header class="bas">
+  <a class="marka" href="#lookbook" aria-label="Ridge ana sayfa"><svg viewBox="0 0 28 20" aria-hidden="true"><path d="M1 19 10 3l5 9 3-5 9 12z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>RIDGE</a>
+  <nav class="menu"><a href="#lookbook"><i>01</i>Lookbook</a><a href="#lab"><i>02</i>Kumaş lab</a><a href="#kalip"><i>03</i>Kalıp</a><a href="#kapsul"><i>04</i>Kapsül</a><a href="#urunler"><i>05</i>Koleksiyon</a></nav>
+  <div class="sag">
+    <span class="mono koord" id="koord">41.01°K 28.97°D</span>
+    <button class="sepet-btn" id="sepet-btn" aria-label="Sepet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16l-1.4 13H5.4z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></svg><span class="mono">Sepet</span><b id="sepet-say">0</b></button>
+  </div>
+</header>
+
+<!-- 1. LOOKBOOK -->
+<section class="lookbook" id="lookbook">
+  <div class="serit" id="serit">
+    <div class="giris">
+      <span class="mono">[ AW26 · Lookbook · 13 görünüm ]</span>
+      <h1>Teknik<br>terzilik<span class="nokta-v">.</span></h1>
+      <p>Milimetresine kadar ölçülmüş kalıplar, laboratuvarda seçilmiş kumaşlar. Bir görünüme dokun, kombinin tamamını beden seçerek <b>%10 indirimle</b> al.</p>
+      <div class="mono ipucu"><span class="ok-ikon">⟷</span> Sürükle · Ok tuşları · Görünüme dokun</div>
+    </div>
+    <div id="looklar" class="looklar"></div>
+  </div>
+  <div class="lb-alt">
+    <span class="mono" id="lb-sayac">01 / 13</span>
+    <div class="cetvel" id="cetvel"><i id="cetvel-i"></i></div>
+    <div class="oklar"><button class="ok" id="lb-geri" aria-label="Önceki görünüm">←</button><button class="ok" id="lb-ileri" aria-label="Sonraki görünüm">→</button></div>
+  </div>
+</section>
+
+<div class="kayan"><div id="kayan"></div></div>
+
+<!-- 2. KUMAŞ LAB -->
+<section class="bolum lab" id="lab">
+  <div class="bb"><span class="mono">§ 02 — Kumaş laboratuvarı</span><h2>Kumaşı büyüteçle<br><span class="soluk">incele, sonra karar ver.</span></h2></div>
+  <div class="lab-izgara">
+    <div class="kumaslar" id="kumaslar" role="tablist" aria-label="Kumaş seç"></div>
+    <div class="numune" id="numune">
+      <img id="numune-img" src="f/d2.webp" alt="Kumaş yakın çekim" draggable="false">
+      <div class="lup" id="lup"><i></i></div>
+      <span class="kose k1"></span><span class="kose k2"></span><span class="kose k3"></span><span class="kose k4"></span>
+      <div class="numune-ust mono"><span id="numune-kod">RDG-F02</span><span id="numune-xy">X 0.50 · Y 0.50</span></div>
+      <div class="numune-alt mono"><span class="ipucu-lup" id="ipucu-lup">İmleci ya da parmağını kumaşın üzerinde gezdir</span>
+        <div class="zoomlar" id="zoomlar"><button data-z="2">2×</button><button data-z="3" class="on">3×</button><button data-z="4.5">4,5×</button></div></div>
+    </div>
+    <div class="spek" id="spek">
+      <span class="mono">Numune raporu</span>
+      <h3 id="spek-ad">İnce fitil kadife</h3>
+      <div class="spek-satir buyuk"><span class="mono">Gramaj</span><b><span id="spek-gr">320</span><small> g/m²</small></b></div>
+      <div class="spek-satir"><span class="mono">Karışım</span><div class="karisim" id="spek-kar"></div></div>
+      <div class="spek-satir"><span class="mono">Dokuma</span><b class="scr" id="spek-dok">Fitilli kadife</b></div>
+      <div class="spek-satir"><span class="mono">Mevsim</span><div class="mevsim" id="spek-mev"><i>İlkbahar</i><i>Yaz</i><i>Sonbahar</i><i>Kış</i></div></div>
+      <div class="metreler" id="spek-met"></div>
+      <div class="spek-urun" id="spek-urun"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. KALIP SEÇİCİ -->
+<section class="bolum kalip-b" id="kalip">
+  <div class="bb"><span class="mono">§ 03 — Kalıp seçici</span><h2>Slim, regular, relaxed:<br><span class="soluk">farkı santim santim gör.</span></h2></div>
+  <div class="kp-izgara">
+    <div class="kp-sahne">
+      <div class="kaliplar" id="kaliplar" role="tablist" lang="en"><button data-k="0">Slim</button><button data-k="1" class="on">Regular</button><button data-k="2">Relaxed</button><i id="kalip-kay"></i></div>
+      <div class="kp-foto">
+        <img src="f/l13.webp" alt="Gri triko ve beyaz pantolonlu model">
+        <svg id="kp-svg" viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path id="kp-sil" class="sil" d=""/>
+          <g id="kp-olcu"></g>
+        </svg>
+        <span class="mono kp-etiket">Model 1,86 m · 76 kg · M beden</span>
+      </div>
+    </div>
+    <div class="kp-panel">
+      <div class="kp-girdi">
+        <label class="kaydir"><span class="mono">Boy</span><b><span id="boy-d">180</span> cm</b><input type="range" id="boy" min="160" max="200" value="180"></label>
+        <label class="kaydir"><span class="mono">Kilo</span><b><span id="kilo-d">78</span> kg</b><input type="range" id="kilo" min="50" max="125" value="78"></label>
+      </div>
+      <div class="oneri">
+        <div class="oneri-beden"><span class="mono">Önerilen</span><b id="oneri-b">L</b></div>
+        <div class="oneri-yazi"><span class="mono" id="oneri-kalip">Regular kalıp · %94 uyum</span><p id="oneri-not"></p>
+          <div class="beden-skala" id="beden-skala"></div></div>
+      </div>
+      <table class="olcu-tablo" id="olcu-tablo"><thead><tr><th class="mono">Ölçü</th><th class="mono">Giysi</th><th class="mono">Bol pay</th></tr></thead><tbody></tbody></table>
+      <div class="satir"><button class="btn cizgi" id="beden-kaydet">Bedenimi kaydet</button><button class="btn vurgu" id="kalip-ekle" style="flex:1">Bu kalıpla ikisini ekle</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. KAPSÜL -->
+<section class="bolum kapsul" id="kapsul">
+  <div class="bb"><span class="mono">§ 04 — Kapsül gardırop</span><h2>Üç parça seç,<br><span class="soluk">kombinler çarpılsın.</span></h2></div>
+  <div class="ks-izgara">
+    <div class="ks-secim" id="ks-secim"></div>
+    <div class="ks-yigin" id="ks-yigin"></div>
+    <div class="ks-ozet">
+      <div class="ks-sayac"><b id="ks-say">2</b><span class="mono">kombin</span></div>
+      <p class="mono ks-formul" id="ks-formul"></p>
+      <div class="ks-matris" id="ks-matris"></div>
+      <p class="ks-not">Sepetindeki ceket, üst ve altlar da sayılır. Her yeni parça kombin sayısını çarpar.</p>
+      <div class="kademe" id="kademe"><div><i></i><span class="mono">1 parça</span><b>—</b></div><div><i></i><span class="mono">2 parça</span><b>%5</b></div><div><i></i><span class="mono">3 parça</span><b>%12</b></div></div>
+      <div class="ks-beden"><span class="mono">Üst beden</span><div class="bedenler" id="ks-ust"></div><span class="mono">Bel</span><div class="bedenler" id="ks-alt"></div></div>
+      <div class="ks-toplam" id="ks-toplam"></div>
+      <button class="btn vurgu tam" id="ks-ekle">Kapsülü sepete ekle</button>
+    </div>
+  </div>
+</section>
+
+<!-- 5. KOLEKSİYON -->
+<section class="bolum urunler" id="urunler">
+  <div class="bb"><span class="mono">§ 05 — Koleksiyon</span><h2>Sezonun parçaları<span class="soluk">.</span></h2></div>
+  <div class="filtre" id="filtre"><button data-f="hepsi" class="on">Tümü</button><button data-f="ceket">Ceket &amp; palto</button><button data-f="ust">Üst</button><button data-f="aks">Aksesuar</button><span class="mono" id="filtre-say">12 ürün</span></div>
+  <div class="izgara" id="izgara"></div>
+</section>
+
+<footer class="alt">
+  <div class="marka"><svg viewBox="0 0 28 20" aria-hidden="true"><path d="M1 19 10 3l5 9 3-5 9 12z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>RIDGE</div>
+  <div class="mono">2.500 TL üzeri ücretsiz kargo · Ücretsiz paça tadilatı · 30 gün iade</div>
+  <a class="mono" href="../../" target="_top">E-Ticaret Lab tasarımıdır ↗</a>
+</footer>
+
+<!-- Kombini al -->
+<div class="stl" id="stl" aria-hidden="true">
+  <div class="stl-sahne">
+    <div class="stl-foto" id="stl-foto"><img id="stl-img" src="f/l1.webp" alt=""><div id="stl-nokta"></div></div>
+    <button class="ok stl-ok sol" id="stl-geri" aria-label="Önceki görünüm">←</button>
+    <button class="ok stl-ok sag" id="stl-ileri" aria-label="Sonraki görünüm">→</button>
+  </div>
+  <aside class="stl-panel">
+    <div class="stl-bas"><div><span class="mono" id="stl-no"></span><h3 id="stl-ad"></h3></div><button class="kapat" id="stl-kapat" aria-label="Kapat">✕</button></div>
+    <div class="stl-liste" id="stl-liste"></div>
+    <div class="stl-alt" id="stl-alt"></div>
+  </aside>
+</div>
+
+<div class="perde" id="perde"></div>
+<div class="urun-pen" id="urun-pen" aria-hidden="true" role="dialog"></div>
+<aside class="cekmece" id="cekmece" aria-hidden="true">
+  <div class="ck-bas"><h3>Sepet <span class="mono" id="ck-adet"></span></h3><button class="kapat" id="ck-kapat" aria-label="Kapat">✕</button></div>
+  <div class="ck-kargo" id="ck-kargo"></div>
+  <div class="ck-liste" id="ck-liste"></div>
+  <div class="ck-alt" id="ck-alt"></div>
+</aside>
+<div class="bildirim" id="bildirim"></div>
+
+<script src="ridge.js?v=1"></script>
+</body>
+</html>

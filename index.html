@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=5">
 </head>
 <body>
 
@@ -22,12 +22,24 @@
     </div>
     <div class="satir2 mono"><span>[ E-Ticaret Lab · Yazılım Stüdyosu ]</span><span class="saat">İstanbul <b id="saat">--:--:--</b></span></div>
     <div class="baslik">
-      <h1>Satış yapan <span class="hap"><img src="tasarimlar/kadin-giyim/f/l3.webp" alt=""></span><br>e-ticaret tasarımları,<br><span class="gri">mağazana hazır.</span></h1>
-      <p>Giyimden kozmetiğe, sektörüne özel tasarlanmış mağaza temaları ve ürün kartları. Ticimax, ikas, IdeaSoft, T-Soft ve Shopify: altyapı fark etmez, biz kurarız.</p>
-      <div class="dugmeler"><a class="btn lime" href="#tasarimlar">Tasarımları incele ↗</a><a class="btn cizgi" href="#canli">▶ Canlı demo</a></div>
+      <div class="b-sol">
+        <h1>Satış yapan<br>e-ticaret <span class="hap"><img src="tasarimlar/kadin-giyim/f/l3.webp" alt=""></span><br>tasarımları,<br><span class="gri">mağazana hazır.</span></h1>
+        <p>Giyimden kozmetiğe, sektörüne özel tasarlanmış mağaza temaları ve ürün kartları. Ticimax, ikas, IdeaSoft, T-Soft ve Shopify: altyapı fark etmez, biz kurarız.</p>
+        <div class="dugmeler"><a class="btn lime" href="#tasarimlar">Tasarımları incele ↗</a><a class="btn cizgi" href="#canli">▶ Canlı demo</a></div>
+        <div class="sayilar mono"><span><b id="say-tema">10</b> sektör teması</span><span><b id="say-hazir">2</b> canlı demo</span><span><b>5</b> altyapı</span></div>
+      </div>
+      <div class="deste" id="deste" aria-label="Tasarım örnekleri"></div>
     </div>
   </div>
   <div class="serit"><div id="serit"></div></div>
+</section>
+
+<section class="one" id="one-cikan">
+  <div class="one-yapis">
+    <div class="w one-bas"><div><span class="mono">[ Öne çıkanlar ]</span><h2>Her sektöre<br><span class="gri">ayrı bir sahne.</span></h2></div><div class="one-say mono"><b id="one-no">01</b> / <span id="one-top">01</span><small>Kaydırdıkça ilerler</small></div></div>
+    <div class="one-ray" id="one-ray"></div>
+    <div class="w"><div class="one-bar"><i id="one-bar"></i></div></div>
+  </div>
 </section>
 
 <section class="bolum" id="tasarimlar">
@@ -58,11 +70,24 @@
 <section class="bolum" id="once-sonra">
   <div class="w">
     <div class="bb"><span class="mono">[ Önce / sonra ]</span><h2>Aynı ürün,<br><span class="gri">yeni kart.</span></h2></div>
-    <div class="os gor">
-      <figure><figcaption><span class="etk">ŞU AN</span></figcaption><img src="assets/os-once.jpg" alt="Eski ürün listesi: fiyat ve kargo bilgisi görünmüyor"></figure>
-      <figure><figcaption><span class="etk y">YENİ TASARIM</span></figcaption><img src="assets/os-sonra.jpg" alt="Yeni ürün kartı: fiyat, renkler, yorumlar ve ücretsiz kargo görünüyor"></figure>
+    <div class="os2">
+      <div class="kiyas gor" id="kiyas" style="--x:50%">
+        <img src="assets/os-once.jpg" alt="Eski ürün listesi: fiyat ve kargo bilgisi görünmüyor" draggable="false">
+        <div class="sonra"><img src="assets/os-sonra.jpg" alt="Yeni ürün kartı: fiyat, renkler, yorumlar ve ücretsiz kargo görünüyor" draggable="false"></div>
+        <span class="etk">ŞU AN</span><span class="etk y">YENİ TASARIM</span>
+        <button class="tutamac" id="tutamac" aria-label="Karşılaştırma çizgisini kaydır"><i>‹ ›</i></button>
+      </div>
+      <div class="os-yazi gor">
+        <span class="mono">[ Çizgiyi sürükle ]</span>
+        <ul class="farklar">
+          <li><b>01</b><div><h4>Fiyat ilk bakışta</h4><p>Müşteri ürüne tıklamadan fiyatı ve indirimi görür.</p></div></li>
+          <li><b>02</b><div><h4>Renkler kartın üstünde</h4><p>Renk seçenekleri listede görünür, gereksiz tıklama azalır.</p></div></li>
+          <li><b>03</b><div><h4>Güven veren detaylar</h4><p>Yorum puanı ve ücretsiz kargo bilgisi kartın içinde.</p></div></li>
+        </ul>
+        <p class="os-not">Gerçek bir mağazanın mobil ekranı ve aynı ürünler için hazırladığımız yeni kart. Mağazan için de ücretsiz önce/sonra örneği hazırlıyoruz.</p>
+        <a class="btn koyu" href="#" data-wa="Merhaba, mağazam için ücretsiz önce/sonra örneği istiyorum.">Mağazam için ücretsiz örnek ↗</a>
+      </div>
     </div>
-    <p class="os-not">Gerçek bir mağazanın mobil ekranı ve aynı ürünler için hazırladığımız yeni kart. Fiyat, renkler, yorumlar ve kargo bilgisi tek bakışta. Mağazan için de ücretsiz önce/sonra örneği hazırlıyoruz.</p>
   </div>
 </section>
 
@@ -108,9 +133,11 @@
   </div>
 </section>
 
+<div class="imlec" id="imlec"><span>Demoyu aç ↗</span></div>
+
 <nav class="yuzen"><a href="#tasarimlar">Tasarımlar</a><a href="#canli">Demo</a><a class="lime" href="#" data-wa="Merhaba, bilgi almak istiyorum.">WhatsApp</a></nav>
 
-<script src="assets/tasarimlar.js?v=4"></script>
-<script src="assets/site.js?v=3"></script>
+<script src="assets/tasarimlar.js?v=6"></script>
+<script src="assets/site.js?v=5"></script>
 </body>
 </html>
