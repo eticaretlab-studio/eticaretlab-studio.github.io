@@ -8,7 +8,8 @@
 <meta name="theme-color" content="#4F2C1C">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="salla.css?v=1">
+<link rel="preload" href="v/k001.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="salla.css?v=2">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -56,7 +57,7 @@
 
 <section class="sahne" id="sahne" aria-label="Salla ile soğuk kahve hazırlama">
   <div class="yapis" id="yapis">
-    <svg class="blob" id="blob" aria-hidden="true"><path id="blob-b" fill="#EADCC9"/><path id="blob-a" fill="#E1CAAE"/></svg>
+    <canvas class="zemin" id="sahne-zemin" aria-hidden="true"></canvas>
 
     <div class="metinler" id="metinler">
       <article class="metin on" data-i="0">
@@ -80,19 +81,10 @@
     </div>
 
     <div class="alan" id="sahne-alan">
-      <div class="malz m2" id="malz-2" aria-hidden="true">
-        <b>Kremsi süt</b><span>Tam yağlı ya da yulaf, sen seç</span>
-        <svg viewBox="0 0 80 80"><path d="M28 12h24v10l8 12v34a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6V34l8-12z" fill="#FBF6EE" stroke="#3B2116" stroke-opacity=".5" stroke-width="2"/><path d="M28 12h24v10H28z" fill="#C9A07A"/><path d="M20 46h40v14H20z" fill="#C9A07A" opacity=".55"/><path d="M27 36v28" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/></svg>
-      </div>
-      <canvas id="sahne-cv" aria-hidden="true"></canvas>
-      <div class="malz m1" id="malz-1" aria-hidden="true">
-        <b>Yoğun espresso</b><span>Çift shot, koyu kavrum</span>
-        <svg viewBox="0 0 80 80"><ellipse cx="40" cy="42" rx="22" ry="30" transform="rotate(28 40 42)" fill="#2C160D"/><ellipse cx="40" cy="42" rx="22" ry="30" transform="rotate(28 40 42)" fill="none" stroke="#8A5A3A" stroke-width="2" opacity=".6"/><path d="M52 18c-14 10-4 26-20 46" fill="none" stroke="#C9956A" stroke-width="3.2" stroke-linecap="round"/><path d="M27 26c3-5 8-8 13-9" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
-      </div>
-      <div class="malz m3" id="malz-3" aria-hidden="true">
-        <b>Buz gibi</b><span>4 derecede, ilk yudumdan</span>
-        <svg viewBox="0 0 80 80"><rect x="16" y="18" width="46" height="46" rx="11" transform="rotate(-10 39 41)" fill="#fff" fill-opacity=".55" stroke="#fff" stroke-width="2.5"/><rect x="24" y="24" width="28" height="26" rx="7" transform="rotate(-10 39 41)" fill="#fff" fill-opacity=".5"/><path d="M24 30c2-5 6-8 11-9" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M60 52c-2 5-6 9-12 10" stroke="#5E8A7A" stroke-opacity=".5" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
-      </div>
+      <canvas id="sahne-cv" role="img" aria-label="Espressoya buz düşüyor, süt ekleniyor, shaker çalkalanıp bardağa dökülüyor"></canvas>
+      <div class="malz m1" aria-hidden="true"><b>Yoğun espresso</b><span>Çift shot, koyu kavrum</span><i class="malz-foto"></i></div>
+      <div class="malz m2" aria-hidden="true"><b>Kremsi süt</b><span>Tam yağlı ya da yulaf, sen seç</span><i class="malz-foto"></i></div>
+      <div class="malz m3" aria-hidden="true"><b>Bitter çikolata</b><span>%70 kakao, gerçek parçalar</span><i class="malz-foto"></i></div>
     </div>
 
     <nav class="noktalar" id="noktalar" aria-label="Bölümler">
@@ -123,66 +115,12 @@
 </section>
 
 <section class="yap" id="yap">
-  <div class="yap-gorsel">
-    <svg id="yap-svg" viewBox="0 0 420 560" aria-label="Hazırladığın shake">
-      <defs>
-        <clipPath id="yap-ic"><path d="M87 176 L123 490 Q125 501 136 501 L284 501 Q295 501 297 490 L333 176 Z"/></clipPath>
-        <linearGradient id="yap-cam" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".16" stop-color="#fff" stop-opacity=".1"/><stop offset=".7" stop-color="#fff" stop-opacity=".03"/><stop offset=".92" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".45"/></linearGradient>
-        <linearGradient id="yap-kenar" x1="0" x2="1"><stop offset="0" stop-color="#1c0c05" stop-opacity=".38"/><stop offset=".14" stop-color="#1c0c05" stop-opacity="0"/><stop offset=".86" stop-color="#1c0c05" stop-opacity="0"/><stop offset="1" stop-color="#1c0c05" stop-opacity=".42"/></linearGradient>
-        <linearGradient id="yap-dibe" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1c0c05" stop-opacity=".3"/></linearGradient>
-        <linearGradient id="yap-kubbe" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".25" stop-color="#fff" stop-opacity=".12"/><stop offset=".8" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient>
-        <radialGradient id="yap-golge"><stop offset="0" stop-color="#3B2116" stop-opacity=".32"/><stop offset="1" stop-color="#3B2116" stop-opacity="0"/></radialGradient>
-        <linearGradient id="yap-krema-g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFFBF5"/><stop offset="1" stop-color="#EBDCC8"/></linearGradient>
-        <pattern id="yap-pipet" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="22" height="22" fill="#F3E7D7"/><rect width="9" height="22" fill="#C8692F"/></pattern>
-      </defs>
-      <ellipse cx="210" cy="516" rx="132" ry="16" fill="url(#yap-golge)"/>
-      <g id="yap-bardak" class="yap-bardak">
-        <path d="M80 170 L118 494 Q120 508 134 508 L286 508 Q300 508 302 494 L340 170 Z" fill="#fff" fill-opacity=".14"/>
-        <g clip-path="url(#yap-ic)">
-          <g class="sivi-taban" id="sivi-taban">
-            <path class="dalga" d="M-120 214 q30 -9 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V540 H-120 Z"/>
-          </g>
-          <g class="sivi-yukselen" id="sivi-yukselen">
-            <path class="dalga d2" d="M-120 214 q30 -9 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V540 H-120 Z"/>
-          </g>
-          <g class="girdap" id="girdap" fill="none" stroke="#F4E6D3" stroke-linecap="round">
-            <path d="M120 262 C170 240 210 300 260 270 S330 250 330 300" stroke-width="14" opacity=".35"/>
-            <path d="M96 340 C150 320 170 380 230 352 S300 330 320 380" stroke-width="9" opacity=".28"/>
-            <path d="M130 430 C180 410 220 460 270 438" stroke-width="12" opacity=".22"/>
-          </g>
-          <g class="buzlar">
-            <rect x="122" y="196" width="58" height="56" rx="13" transform="rotate(-12 151 224)"/>
-            <rect x="192" y="204" width="54" height="52" rx="12" transform="rotate(9 219 230)"/>
-            <rect x="248" y="194" width="52" height="50" rx="12" transform="rotate(-6 274 219)"/>
-            <rect x="160" y="250" width="50" height="48" rx="12" transform="rotate(18 185 274)"/>
-          </g>
-          <path class="sos" id="yap-sos" d="M98 184 C104 206 96 226 102 248 C106 262 100 276 104 292 M126 182 C130 196 124 210 128 224 M318 184 C312 204 320 222 314 244 C310 258 316 270 312 286 M290 182 C286 194 292 206 288 218 M206 180 C210 196 202 210 206 226" fill="none" stroke-width="5" stroke-linecap="round"/>
-          <rect x="60" y="170" width="300" height="350" fill="url(#yap-kenar)"/>
-          <rect x="60" y="170" width="300" height="350" fill="url(#yap-dibe)"/>
-          <text x="210" y="380" text-anchor="middle" class="yap-logo">salla</text>
-          <text x="210" y="404" text-anchor="middle" class="yap-logo-alt" id="yap-logo-alt">KLASİK · SOĞUK SHAKE</text>
-        </g>
-        <g class="pipet"><g transform="rotate(2.5 290 245)"><rect x="281" y="16" width="17" height="462" rx="3" fill="url(#yap-pipet)"/><rect x="281" y="16" width="6" height="462" rx="3" fill="#fff" opacity=".3"/></g></g>
-        <path d="M80 170 L118 494 Q120 508 134 508 L286 508 Q300 508 302 494 L340 170 Z" fill="url(#yap-cam)"/>
-        <path d="M98 196 L131 486 L142 486 L110 196 Z" fill="#fff" opacity=".42"/>
-        <path d="M318 200 L292 470 L297 470 L323 200 Z" fill="#fff" opacity=".35"/>
-        <path d="M80 170 L118 494 Q120 508 134 508 L286 508 Q300 508 302 494 L340 170" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2.2"/>
-        <path d="M79 170 L117 494 Q119 509 134 509 L286 509 Q301 509 303 494 L341 170" fill="none" stroke="#3B2116" stroke-opacity=".16" stroke-width="1"/>
-        <g class="krema" id="yap-krema">
-          <path d="M104 172 C100 146 128 138 142 142 C140 120 170 108 188 118 C196 96 236 94 244 116 C262 106 292 118 286 142 C304 140 322 152 316 172 Z" fill="url(#yap-krema-g)"/>
-          <path d="M142 142 C160 150 176 146 188 132 M244 116 C236 132 248 146 262 148 M188 118 C204 126 222 124 232 112" fill="none" stroke="#D9C4A8" stroke-width="3" stroke-linecap="round"/>
-          <g class="krema-sos" id="krema-sos" fill="none" stroke-width="5" stroke-linecap="round"><path d="M128 152 C150 140 170 160 196 140 S240 150 262 132 S296 150 304 160"/><path d="M150 166 C176 156 200 170 228 156 S270 166 290 168"/></g>
-          <g class="krema-findik" id="krema-findik" fill="#9A6845"><path d="M150 146l8-4 5 6-7 5z"/><path d="M196 128l9 1 1 8-8 2z"/><path d="M236 140l7-5 6 5-6 6z"/><path d="M268 154l8-2 3 7-8 2z"/><path d="M176 158l7-3 4 6-7 3z"/><path d="M216 112l7 0 2 7-8 1z"/></g>
-          <g class="krema-talas" id="krema-talas" fill="#3A1F12"><rect x="150" y="144" width="12" height="4" rx="2" transform="rotate(-20 156 146)"/><rect x="200" y="124" width="12" height="4" rx="2" transform="rotate(30 206 126)"/><rect x="240" y="138" width="10" height="4" rx="2" transform="rotate(-40 245 140)"/><rect x="270" y="152" width="12" height="4" rx="2" transform="rotate(15 276 154)"/><rect x="178" y="156" width="10" height="4" rx="2" transform="rotate(50 183 158)"/></g>
-        </g>
-        <path d="M74 172 C74 94 152 62 210 62 C268 62 346 94 346 172 Z" fill="url(#yap-kubbe)"/>
-        <path d="M74 172 C74 94 152 62 210 62 C268 62 346 94 346 172" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2"/>
-        <path d="M104 150 C112 110 150 84 190 78" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="6" stroke-linecap="round"/>
-        <ellipse cx="210" cy="172" rx="140" ry="11" fill="#fff" fill-opacity=".45" stroke="#fff" stroke-width="2"/>
-        <ellipse cx="210" cy="172" rx="140" ry="11" fill="none" stroke="#3B2116" stroke-opacity=".18"/>
-      </g>
-    </svg>
-    <p class="yap-not" id="yap-not">Orta · 400 ml</p>
+  <div class="yap-gorsel" id="yap-gorsel">
+    <img class="yap-foto on" data-tat="klasik" src="u/bardak-klasik.webp" alt="Klasik soğuk shake, kubbe kapaklı bardakta" width="960" height="960" loading="lazy" decoding="async">
+    <img class="yap-foto" data-tat="karamel" src="u/bardak-karamel.webp" alt="Karamelli soğuk shake, kubbe kapaklı bardakta" width="960" height="960" loading="lazy" decoding="async">
+    <img class="yap-foto" data-tat="findik" src="u/bardak-findik.webp" alt="Fındıklı soğuk shake, kubbe kapaklı bardakta" width="960" height="960" loading="lazy" decoding="async">
+    <img class="yap-foto" data-tat="cikolata" src="u/bardak-cikolata.webp" alt="Çikolatalı soğuk shake, kubbe kapaklı bardakta" width="960" height="960" loading="lazy" decoding="async">
+    <div class="yap-cipler" id="yap-cipler" aria-live="polite"></div>
   </div>
   <div class="yap-panel">
     <p class="ust-yazi">Shake atölyesi</p>
@@ -222,7 +160,7 @@
 
 <section class="kutu" id="kutu">
   <div class="kutu-ic">
-    <div class="kutu-gorsel" id="kutu-gorsel"></div>
+    <div class="kutu-gorsel"><img src="u/kutu.webp" alt="Salla Kutusu: kraft kutuda altı şişe hazır shake ve bir paket kahve" width="960" height="960" loading="lazy" decoding="async"></div>
     <div class="kutu-metin">
       <p class="ust-yazi">Salla Kutusu</p>
       <h2>Buzdolabın hiç boş kalmasın.</h2>
@@ -314,12 +252,7 @@
 
 <div class="tost" id="tost" role="status" aria-live="polite"></div>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <filter id="kagit" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .25  0 0 0 0 .15  0 0 0 0 .08  0 0 0 .55 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
-  </defs>
-</svg>
 
-<script src="salla.js?v=1"></script>
+<script src="salla.js?v=2"></script>
 </body>
 </html>

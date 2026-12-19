@@ -8,7 +8,18 @@
 <meta name="theme-color" content="#D9DADC">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="katman.css?v=1">
+<link rel="stylesheet" href="katman.css?v=2">
+<link rel="preload" as="image" href="u/mont-lacivert-on-k.webp" imagesrcset="u/mont-lacivert-on-k.webp 1x, u/mont-lacivert-on.webp 2x" fetchpriority="high">
+<link rel="preload" as="image" href="u/gomlek-antrasit-on-k.webp" imagesrcset="u/gomlek-antrasit-on-k.webp 1x, u/gomlek-antrasit-on.webp 2x" fetchpriority="high">
+<link rel="preload" as="image" href="u/hoodie-yesil-on-k.webp" imagesrcset="u/hoodie-yesil-on-k.webp 1x, u/hoodie-yesil-on.webp 2x" fetchpriority="high">
+<link rel="preload" as="image" href="u/hoodie-yulaf-on-k.webp" imagesrcset="u/hoodie-yulaf-on-k.webp 1x, u/hoodie-yulaf-on.webp 2x" fetchpriority="high">
+<link rel="preload" as="image" href="u/sweat-lacivert-on-k.webp" imagesrcset="u/sweat-lacivert-on-k.webp 1x, u/sweat-lacivert-on.webp 2x" fetchpriority="high">
+<link rel="preload" as="image" href="u/tisort-kum-on-k.webp" imagesrcset="u/tisort-kum-on-k.webp 1x, u/tisort-kum-on.webp 2x" fetchpriority="high">
+<link rel="preload" as="image" href="u/zip-antrasit-on-k.webp" imagesrcset="u/zip-antrasit-on-k.webp 1x, u/zip-antrasit-on.webp 2x">
+<link rel="preload" as="image" href="u/polar-kahve-on-k.webp" imagesrcset="u/polar-kahve-on-k.webp 1x, u/polar-kahve-on.webp 2x">
+<link rel="preload" as="image" href="u/tisort-siyah-on-k.webp" imagesrcset="u/tisort-siyah-on-k.webp 1x, u/tisort-siyah-on.webp 2x">
+<link rel="preload" as="image" href="u/sweat-gri-on-k.webp" imagesrcset="u/sweat-gri-on-k.webp 1x, u/sweat-gri-on.webp 2x">
+<link rel="preload" as="image" href="u/hoodie-siyah-on-k.webp" imagesrcset="u/hoodie-siyah-on-k.webp 1x, u/hoodie-siyah-on.webp 2x">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -75,9 +86,9 @@
 <!-- GECE SERİSİ -->
 <section class="gece" id="gece" aria-label="Gece serisi">
   <div class="gece-bas">
-    <p class="gece-ust">Kış 26 · 7 parça</p>
+    <p class="gece-ust">Kış 26 · 8 parça</p>
     <h2>Gece serisi</h2>
-    <p class="gece-p">Antrasit, siyah, lacivert ve orman yeşili. Aynı ağır pamuk, akşamın tonlarında.</p>
+    <p class="gece-p">Siyah, antrasit, lacivert, orman yeşili ve kahve. Aynı ağır kumaşlar, akşamın tonlarında.</p>
   </div>
   <div class="gece-sahne" id="gece-sahne">
     <div class="spotlar" aria-hidden="true">
@@ -144,16 +155,18 @@
     <div class="s-sahne" id="s-sahne">
       <div class="s-boru" aria-hidden="true"></div>
       <div class="s-salla" id="s-salla">
-        <div class="s-cevir" id="s-cevir"><img class="s-on" id="s-on" alt="" width="400" height="480"><img class="s-arka" id="s-arka" alt="" width="400" height="480"></div>
+        <div class="s-cevir" id="s-cevir"><img class="s-on" id="s-on" alt="" decoding="async"><img class="s-arka" id="s-arka" alt="" decoding="async"></div>
       </div>
       <button class="s-ok s-onceki" id="s-onceki" type="button" aria-label="Önceki parça">←</button>
       <button class="s-ok s-sonraki" id="s-sonraki" type="button" aria-label="Sonraki parça">→</button>
     </div>
     <div class="s-bilgi">
       <p class="s-no" id="s-no">04 / 11</p>
-      <h2 class="s-ad" id="s-ad">Döngü Hoodie, Yulaf</h2>
+      <h2 class="s-ad" id="s-ad">Döngü Hoodie</h2>
       <p class="s-fiyat" id="s-fiyat">2.490 TL</p>
       <div class="s-yuz" id="s-yuz" role="group" aria-label="Görünüm"><button class="on" type="button" data-yuz="on" aria-pressed="true">Ön</button><button type="button" data-yuz="arka" aria-pressed="false">Arka</button></div>
+      <p class="s-etk">Renk <span id="s-renk-ad">Yulaf</span></p>
+      <div class="s-renk" id="s-renk" role="group" aria-label="Renk seçin"></div>
       <p class="s-etk">Beden</p>
       <div class="s-beden" id="s-beden" role="group" aria-label="Beden seçin"><button type="button">S</button><button type="button">M</button><button type="button">L</button><button type="button">XL</button></div>
       <button class="btn koyu s-ekle" id="s-ekle" type="button">Sepete ekle</button>
@@ -170,6 +183,6 @@
 </aside>
 <div class="bildirim" id="bildirim" role="status" aria-live="polite"></div>
 
-<script src="katman.js?v=1"></script>
+<script src="katman.js?v=2"></script>
 </body>
 </html>

@@ -1,0 +1,90 @@
+{
+ "gomlek-antrasit-arka": {
+  "en_boy": 0.7342,
+  "kanca_x": 0.489
+ },
+ "gomlek-antrasit-on": {
+  "en_boy": 0.7152,
+  "kanca_x": 0.502
+ },
+ "hoodie-siyah-arka": {
+  "en_boy": 0.6187,
+  "kanca_x": 0.492
+ },
+ "hoodie-siyah-on": {
+  "en_boy": 0.6962,
+  "kanca_x": 0.493
+ },
+ "hoodie-yesil-arka": {
+  "en_boy": 0.6976,
+  "kanca_x": 0.49
+ },
+ "hoodie-yesil-on": {
+  "en_boy": 0.7253,
+  "kanca_x": 0.491
+ },
+ "hoodie-yulaf-arka": {
+  "en_boy": 0.7025,
+  "kanca_x": 0.487
+ },
+ "hoodie-yulaf-on": {
+  "en_boy": 0.7136,
+  "kanca_x": 0.49
+ },
+ "mont-lacivert-arka": {
+  "en_boy": 0.7783,
+  "kanca_x": 0.493
+ },
+ "mont-lacivert-on": {
+  "en_boy": 0.8838,
+  "kanca_x": 0.496
+ },
+ "polar-kahve-arka": {
+  "en_boy": 0.7739,
+  "kanca_x": 0.489
+ },
+ "polar-kahve-on": {
+  "en_boy": 0.7892,
+  "kanca_x": 0.493
+ },
+ "sweat-gri-arka": {
+  "en_boy": 0.7098,
+  "kanca_x": 0.489
+ },
+ "sweat-gri-on": {
+  "en_boy": 0.7053,
+  "kanca_x": 0.495
+ },
+ "sweat-lacivert-arka": {
+  "en_boy": 0.7196,
+  "kanca_x": 0.493
+ },
+ "sweat-lacivert-on": {
+  "en_boy": 0.6965,
+  "kanca_x": 0.495
+ },
+ "tisort-kum-arka": {
+  "en_boy": 0.7838,
+  "kanca_x": 0.494
+ },
+ "tisort-kum-on": {
+  "en_boy": 0.7302,
+  "kanca_x": 0.495
+ },
+ "tisort-siyah-arka": {
+  "en_boy": 0.744,
+  "kanca_x": 0.494
+ },
+ "tisort-siyah-on": {
+  "en_boy": 0.7431,
+  "kanca_x": 0.493
+ },
+ "zip-antrasit-arka": {
+  "en_boy": 0.6867,
+  "kanca_x": 0.489
+ },
+ "zip-antrasit-on": {
+  "en_boy": 0.6954,
+  "kanca_x": 0.489
+ }
+}
