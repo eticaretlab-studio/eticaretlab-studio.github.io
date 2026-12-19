@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ZEMİN · Sokak giyim demo tasarımı | E-Ticaret Lab</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F0F11">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="zemin.css?v=1">
+<script>document.documentElement.classList.add("js");if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("az-hareket")</script>
+</head>
+<body>
+<div class="demo-serit">Bu bir <a href="../../" target="_top">E-Ticaret Lab</a> demo tasarımıdır · Görseller örnektir</div>
+
+<header class="bas koyu-uzeri" id="bas">
+  <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mmenu">Menü</button>
+  <a class="logo" href="#ust" aria-label="ZEMİN ana sayfa">ZEMİN</a>
+  <nav class="menu" aria-label="Ana menü">
+    <a href="#koleksiyon">Yeni gelenler</a><a href="#one-cikan">Öne çıkanlar</a><a href="#kategori">Kategoriler</a><a href="#koleksiyon" data-git="0">Kadın</a><a href="#koleksiyon" data-git="1">Erkek</a>
+  </nav>
+  <div class="bas-sag">
+    <button class="gizli-m" data-demo="Arama bu demoda kapalı">Ara</button>
+    <button class="gizli-m" data-demo="Hesap girişi bu demoda kapalı">Hesap</button>
+    <button id="sepet-btn" aria-label="Sepeti aç">Sepet (<span id="sepet-say">0</span>)</button>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <div class="mm-ust"><span class="logo">ZEMİN</span><button class="mm-kapat" id="mm-kapat">Kapat</button></div>
+  <nav class="mm-linkler" aria-label="Mobil menü">
+    <a href="#koleksiyon">Yeni gelenler</a><a href="#one-cikan">Öne çıkanlar</a><a href="#kategori">Kategoriler</a><a href="#koleksiyon" data-git="0">Kadın</a><a href="#koleksiyon" data-git="1">Erkek</a>
+  </nav>
+  <div class="mm-alt"><button data-demo="Arama bu demoda kapalı">Ara</button><button data-demo="Hesap girişi bu demoda kapalı">Hesap</button></div>
+</div>
+
+<main id="ust">
+<!-- GİRİŞ + YENİ KOLEKSİYON: aynı sahnede, karo geçişiyle -->
+<div class="gecis" id="gecis">
+  <div class="sahne" id="sahne">
+
+    <section class="koleksiyon" id="koleksiyon" aria-label="Yeni koleksiyon">
+      <div class="k-bas" id="k-bas">
+        <h2 class="k-baslik">Yeni koleksiyon</h2>
+        <p class="k-ad" id="k-ad" aria-live="polite">Siyah geniş paça seti</p>
+        <button class="k-fiyat" id="k-fiyat" aria-label="Kombini incele">0 TL</button>
+      </div>
+
+      <div class="yorunge" id="yorunge" tabindex="0" role="group" aria-roledescription="kaydırmalı galeri" aria-label="Kombinler. Sağ ve sol ok tuşlarıyla gezin.">
+        <div class="y-zemin" aria-hidden="true"></div>
+        <div class="y-iz" id="y-iz"></div>
+        <button class="y-ok geri" id="y-geri" aria-label="Önceki kombin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="y-ok ileri" id="y-ileri" aria-label="Sonraki kombin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+
+      <div class="k-alt">
+        <div class="k-alt-bas"><h3>Bu kombinde <span>· <b id="k-say">4</b> parça</span></h3><p class="k-ipucu">Noktalara dokun, parçayı incele</p></div>
+        <div class="ray" id="ray"></div>
+        <div class="sayac" id="sayac" role="tablist" aria-label="Kombin seç"></div>
+      </div>
+    </section>
+
+    <section class="giris" id="giris" aria-label="Kış 2026 koleksiyonu">
+      <div class="g-medya" id="g-medya">
+        <div class="g-foto">
+          <figure class="gf gf1"><img src="f/h1.webp" alt="Gri balıkçı yaka triko giyen erkek model"></figure>
+          <figure class="gf gf2"><img src="f/h2.webp" alt="Siyah tişört ve kot pantolon giyen kadın model" fetchpriority="high"></figure>
+          <figure class="gf gf3"><img src="f/h3.webp" alt="Beyaz gömlek ve açık mavi kot giyen kadın model"></figure>
+        </div>
+        <canvas class="duman" id="duman" aria-hidden="true"></canvas>
+        <div class="g-karart" aria-hidden="true"></div>
+        <div class="gren" aria-hidden="true"></div>
+      </div>
+      <div class="g-metin" id="g-metin">
+        <p class="g-ust">Kış 2026 koleksiyonu</p>
+        <h1 class="g-baslik">Sokak için<br>kesildi</h1>
+        <a class="btn beyaz kare" id="kesfet" href="#koleksiyon">Koleksiyonu keşfet</a>
+      </div>
+      <div class="g-alt" aria-hidden="true"><span>Bağımsız atölye · İstanbul</span><span class="g-kaydir">Kaydır<i></i></span></div>
+    </section>
+
+    <div class="karo" id="karo" aria-hidden="true"></div>
+  </div>
+  <div class="gecis-bosluk" id="gecis-bosluk" aria-hidden="true"></div>
+</div>
+
+<!-- ÖNE ÇIKANLAR -->
+<section class="bolum one-cikan" id="one-cikan">
+  <div class="b-bas">
+    <h2>Öne çıkanlar</h2>
+    <a class="cizgi-link" href="#kategori">Tümünü gör</a>
+  </div>
+  <div class="oc-izgara">
+    <article class="vitrin" id="vitrin">
+      <div class="kd" id="vitrin-kd" role="img" aria-label="Öne çıkan kombin"></div>
+      <div class="v-serit" id="v-serit" aria-hidden="true"></div>
+      <div class="v-alt">
+        <div class="v-bilgi">
+          <p class="v-etiket" id="v-etiket">Kombin 1 / 4</p>
+          <h3 id="v-ad">Kombin</h3>
+          <p class="v-fiyat" id="v-fiyat">0 TL</p>
+        </div>
+        <div class="v-dugme">
+          <button class="v-ok" id="v-geri" aria-label="Önceki kombin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="v-ok" id="v-ileri" aria-label="Sonraki kombin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          <button class="btn beyaz kucuk" id="v-incele">İncele</button>
+        </div>
+      </div>
+    </article>
+    <div class="urunler" id="urunler"></div>
+  </div>
+</section>
+
+<!-- KATEGORİLER -->
+<section class="kategori" id="kategori">
+  <div class="kt-bas"><h2>Kategoriler</h2><p>Her parça İstanbul'da, küçük partiler halinde üretilir.</p></div>
+  <ul class="kt-liste" id="kt-liste"></ul>
+  <ul class="hizmet">
+    <li><b>2.000 TL üzeri</b>ücretsiz kargo</li>
+    <li><b>30 gün</b>ücretsiz iade</li>
+    <li><b>Kapıda</b>beden değişimi</li>
+    <li><b>Aynı gün</b>kargoda, 14:00'e kadar</li>
+  </ul>
+</section>
+</main>
+
+<footer class="alt" id="alt">
+  <div class="a-bulten">
+    <p>Yeni üretimler haftada bir, önce bültene düşer.</p>
+    <form class="bulten" id="bulten" novalidate>
+      <label class="gizli" for="b-eposta">E-posta adresin</label>
+      <input id="b-eposta" type="email" placeholder="E-posta adresin" autocomplete="email">
+      <button type="submit">Kaydol</button>
+    </form>
+  </div>
+  <div class="a-kolon">
+    <div><h4>Alışveriş</h4><a href="#koleksiyon">Yeni gelenler</a><a href="#one-cikan">Öne çıkanlar</a><a href="#kategori">Üst giyim</a><a href="#kategori">Alt giyim</a><a href="#kategori">Aksesuar</a></div>
+    <div><h4>Yardım</h4><a href="#alt" data-demo="Sipariş takibi bu demoda kapalı">Sipariş takibi</a><a href="#alt" data-demo="Kargo bilgisi: 2.000 TL üzeri ücretsiz">Kargo ve teslimat</a><a href="#alt" data-demo="30 gün içinde ücretsiz iade">İade ve değişim</a><a href="#alt" data-demo="Beden rehberi ürün sayfasında">Beden rehberi</a></div>
+    <div><h4>ZEMİN</h4><a href="#alt" data-demo="Demo mağaza">Hakkımızda</a><a href="#alt" data-demo="Demo mağaza">Atölye</a><a href="#alt" data-demo="Demo mağaza">Mağazalar</a><a href="#alt" data-demo="Demo mağaza">İletişim</a></div>
+  </div>
+  <div class="a-dev" aria-hidden="true">ZEMİN</div>
+  <div class="a-son"><span>© 2026 ZEMİN Giyim</span><a class="lab" href="../../" target="_top">E-Ticaret Lab tasarımıdır ↗</a></div>
+</footer>
+
+<!-- KATMANLAR -->
+<div class="perde" id="perde" aria-hidden="true"></div>
+
+<aside class="kart-pencere" id="pencere" role="dialog" aria-modal="true" aria-labelledby="p-ad" aria-hidden="true">
+  <div class="kp-tutamak" id="kp-tutamak" aria-hidden="true"><i></i></div>
+  <div class="kp-ust">
+    <div class="kp-gorsel" id="p-gorsel"></div>
+    <div class="kp-baslik"><h3 id="p-ad">Parça</h3><p id="p-fiyat">0 TL</p></div>
+    <button class="kapat-x" id="p-kapat" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="kp-govde">
+    <p class="secim-etiket">Renk: <b id="p-renk-ad">Siyah</b></p>
+    <div class="renkler" id="p-renkler" role="radiogroup" aria-label="Renk"></div>
+    <p class="secim-etiket">Beden: <b id="p-beden-ad">M</b></p>
+    <div class="bedenler" id="p-bedenler" role="radiogroup" aria-label="Beden"></div>
+    <button class="btn siyah tam" id="p-ekle"><span class="e-yazi">Sepete ekle</span><span class="e-tamam">Eklendi <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span></button>
+    <button class="kp-detay" id="p-detay">Kombinin ürün sayfasına git</button>
+  </div>
+</aside>
+
+<section class="urun-sayfa" id="urun" role="dialog" aria-modal="true" aria-labelledby="u-ad" aria-hidden="true">
+  <div class="us-ust">
+    <button class="us-kapat" id="u-kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Geri</button>
+    <span class="logo">ZEMİN</span>
+    <button class="us-sepet" id="u-sepet">Sepet (<span class="sepet-say2">0</span>)</button>
+  </div>
+  <div class="us-kaydir" id="u-kaydir">
+    <div class="us-izgara">
+      <div class="us-medya">
+        <div class="kd us-ana" id="u-kd" role="img" aria-label="Ürün görseli"></div>
+        <div class="us-kucuk" id="u-kucuk" role="tablist" aria-label="Görseller"></div>
+      </div>
+      <div class="us-bilgi">
+        <p class="us-yol" id="u-yol">Kombinler · Kadın</p>
+        <h2 id="u-ad">Kombin</h2>
+        <p class="us-secim" id="u-secim">Siyah / M</p>
+        <p class="us-fiyat" id="u-fiyat">0 TL</p>
+        <p class="us-acik" id="u-acik"></p>
+        <p class="secim-etiket">Renk: <b id="u-renk-ad">Siyah</b></p>
+        <div class="varyant" id="u-varyant" role="radiogroup" aria-label="Renk seçenekleri"></div>
+        <p class="secim-etiket">Beden: <b id="u-beden-ad">M</b><button class="rehber" data-demo="S: 86-90 göğüs · M: 94-98 · L: 102-106 · XL: 110-114">Beden rehberi</button></p>
+        <div class="bedenler" id="u-bedenler" role="radiogroup" aria-label="Beden"></div>
+        <button class="btn siyah tam" id="u-ekle"><span class="e-yazi">Sepete ekle · <b id="u-ekle-fiyat">0 TL</b></span><span class="e-tamam">Eklendi <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span></button>
+        <p class="us-kargo">Bugün 14:00'e kadar verilen siparişler aynı gün kargoda.</p>
+        <h4 class="us-alt-baslik">Kombinin parçaları</h4>
+        <ul class="us-parcalar" id="u-parcalar"></ul>
+        <details class="acilir"><summary>Kumaş ve bakım</summary><p>Ağır gramaj pamuk ve viskon karışımı kumaşlar. 30 derecede ters çevirerek yıkayın, kurutma makinesine atmayın.</p></details>
+        <details class="acilir"><summary>Kalıp</summary><p>Rahat kesim. Bedenler bol tasarlandı; vücuda yakın bir görünüm için bir beden küçük seçebilirsin.</p></details>
+        <details class="acilir"><summary>Kargo ve iade</summary><p>2.000 TL üzeri ücretsiz kargo. 30 gün içinde ücretsiz iade, kapıda beden değişimi.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<aside class="sepet" id="sepet" role="dialog" aria-modal="true" aria-labelledby="s-baslik" aria-hidden="true">
+  <div class="s-ust"><h3 id="s-baslik">Sepetin <span id="s-adet">(0 ürün)</span></h3><button class="kapat-x" id="s-kapat" aria-label="Sepeti kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="s-kargo"><p id="s-kargo-yazi">Ücretsiz kargoya 2.000 TL kaldı</p><div class="s-bar"><i id="s-bar"></i></div></div>
+  <div class="s-kaydir">
+    <ul class="s-liste" id="s-liste"></ul>
+    <div class="s-bos" id="s-bos"><p>Sepetin şimdilik boş.</p><button class="btn siyah" id="s-alisveris">Koleksiyona dön</button></div>
+    <div class="s-oneri"><h4>Bunu alanlar şunları da aldı</h4><div class="s-oneri-ray" id="s-oneri"></div></div>
+    <form class="s-kod" id="s-kod" novalidate>
+      <label class="gizli" for="s-kod-in">İndirim kodu</label>
+      <input id="s-kod-in" placeholder="İndirim kodu" autocomplete="off">
+      <button type="submit">Uygula</button>
+    </form>
+    <p class="s-kod-mesaj" id="s-kod-mesaj" aria-live="polite"></p>
+  </div>
+  <div class="s-alt">
+    <div class="s-satir"><span>Ara toplam</span><span id="s-ara">0 TL</span></div>
+    <div class="s-satir indirim" id="s-indirim-satir" hidden><span>İndirim (ZEMİN10)</span><span id="s-indirim">0 TL</span></div>
+    <div class="s-satir"><span>Kargo</span><span id="s-kargo-ucret">Ücretsiz</span></div>
+    <div class="s-satir toplam"><span>Toplam</span><span id="s-toplam">0 TL</span></div>
+    <button class="btn siyah tam" id="s-odeme">Ödemeye geç<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</aside>
+
+<div class="tost" id="tost" role="status" aria-live="polite"></div>
+
+<script src="zemin.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Katman · Ağır pamuk temel giyim demo tasarımı | E-Ticaret Lab</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#D9DADC">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="katman.css?v=1">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<div class="demo-serit">Bu bir <a href="../../" target="_top">E-Ticaret Lab</a> demo tasarımıdır · Görseller örnektir</div>
+
+<header class="bas" id="bas">
+  <a class="logo" href="#ust" aria-label="Katman ana sayfa">KATMAN</a>
+  <nav class="menu" aria-label="Ana menü">
+    <a href="#parcalar" data-filtre="hoodie">Hoodie</a><a href="#parcalar" data-filtre="sweat">Sweatshirt</a><a href="#parcalar" data-filtre="tisort">Tişört</a><a href="#parcalar" data-filtre="dis">Dış giyim</a><a href="#gece">Gece serisi</a><a href="#kumas">Kumaş</a>
+  </nav>
+  <div class="bas-sag">
+    <button class="gizli-m" type="button" data-demo="Arama">Ara</button>
+    <button class="gizli-m" type="button" data-demo="Hesap">Hesap</button>
+    <button id="sepet-btn" type="button" aria-label="Sepeti aç">Sepet (<span id="sepet-say">0</span>)</button>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mmenu">Menü</button>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <div class="mm-ust"><span class="logo">KATMAN</span><button class="mm-kapat" id="mm-kapat" type="button">Kapat</button></div>
+  <nav aria-label="Mobil menü">
+    <a href="#parcalar" data-filtre="hoodie">Hoodie</a><a href="#parcalar" data-filtre="sweat">Sweatshirt</a><a href="#parcalar" data-filtre="tisort">Tişört</a><a href="#parcalar" data-filtre="dis">Dış giyim</a><a href="#gece">Gece serisi</a><a href="#kumas">Kumaş</a>
+  </nav>
+  <div class="mm-alt"><button type="button" data-demo="Arama">Ara</button><button type="button" data-demo="Hesap">Hesap</button></div>
+</div>
+
+<main>
+<!-- GİRİŞ: askı -->
+<section class="giris" id="ust" aria-label="Çok giyilenler askısı">
+  <div class="g-yapis" id="g-yapis">
+    <div class="g-duvar" aria-hidden="true"></div>
+    <div class="g-ust">
+      <h1 class="g-baslik">Çok <span class="isaret">giyilenler.</span></h1>
+      <div class="g-alt">
+        <p>Ağır pamuktan hoodie, sweatshirt, tişört ve dış giyim. Askıda gezin, beğendiğine tıklayın.</p>
+        <div class="g-btn"><a class="btn koyu" href="#parcalar">Koleksiyona bak</a><a class="cizgi-link" href="#gece">Gece serisi</a></div>
+      </div>
+    </div>
+    <div class="ray" id="ray-raf" data-set="raf">
+      <div class="ray-zemin" aria-hidden="true"></div>
+      <div class="ray-boru" aria-hidden="true"></div>
+      <div class="ray-iz"></div>
+    </div>
+    <div class="g-zemin">
+      <span id="g-sayi">11 parça askıda</span>
+      <div class="ray-ilerleme" aria-hidden="true"><i id="ray-ilerleme"></i></div>
+      <span class="gz-ipucu">3.000 TL üzeri ücretsiz kargo · 30 gün iade</span>
+    </div>
+    <div class="noktalar" id="noktalar-raf" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- ÜRÜN IZGARASI -->
+<section class="bolum" id="parcalar">
+  <div class="b-bas">
+    <div><h2>Bütün parçalar</h2><p class="b-not" id="izgara-not">11 parça · üzerine gelince arkasını görün</p></div>
+    <div class="filtre" id="filtre" role="tablist" aria-label="Kategoriye göre süz">
+      <button class="on" type="button" data-f="tumu" role="tab" aria-selected="true">Tümü</button><button type="button" data-f="hoodie" role="tab" aria-selected="false">Hoodie</button><button type="button" data-f="sweat" role="tab" aria-selected="false">Sweatshirt</button><button type="button" data-f="tisort" role="tab" aria-selected="false">Tişört</button><button type="button" data-f="dis" role="tab" aria-selected="false">Dış giyim</button><button type="button" data-f="gece" role="tab" aria-selected="false">Gece serisi</button>
+    </div>
+  </div>
+  <div class="izgara" id="izgara"></div>
+</section>
+
+<!-- GECE SERİSİ -->
+<section class="gece" id="gece" aria-label="Gece serisi">
+  <div class="gece-bas">
+    <p class="gece-ust">Kış 26 · 7 parça</p>
+    <h2>Gece serisi</h2>
+    <p class="gece-p">Antrasit, siyah, lacivert ve orman yeşili. Aynı ağır pamuk, akşamın tonlarında.</p>
+  </div>
+  <div class="gece-sahne" id="gece-sahne">
+    <div class="spotlar" aria-hidden="true">
+      <i class="lamba l1"></i><i class="lamba l2"></i><i class="lamba l3"></i>
+      <i class="spot s1"></i><i class="spot s2"></i><i class="spot s3"></i>
+    </div>
+    <div class="ray koyu" id="ray-gece" data-set="gece">
+      <div class="ray-zemin" aria-hidden="true"></div>
+      <div class="ray-boru" aria-hidden="true"></div>
+      <div class="ray-iz"></div>
+      <i class="spot-takip" id="spot-takip" aria-hidden="true"></i>
+    </div>
+  </div>
+  <div class="noktalar koyu" id="noktalar-gece" aria-hidden="true"></div>
+  <div class="gece-alt">
+    <p id="gece-not">Işığın altındaki parçaya tıklayın, ön ve arkasına bakın.</p>
+    <button class="btn lime" id="seri-gor" type="button">Seriyi gör</button>
+  </div>
+</section>
+
+<!-- KUMAŞ -->
+<section class="kumas" id="kumas" aria-label="Kumaş ve üretim">
+  <div class="km-sol">
+    <p class="km-ust">Kumaş ve üretim</p>
+    <h2 class="km-sayi">420<span>g/m²</span></h2>
+    <p class="km-p">Döngü Hoodie'nin kumaşı. Elinize aldığınızda ağırlığını hissedersiniz; yıkadıkça yumuşar, formunu kaybetmez.</p>
+  </div>
+  <dl class="km-liste">
+    <div><dt>Gramaj</dt><dd>420 g/m² hoodie, 380 g/m² sweatshirt, 280 g/m² tişört</dd><dd class="km-not">Piyasa ortalamasının yaklaşık bir buçuk katı</dd></div>
+    <div><dt>İplik</dt><dd>Ring-spun penye pamuk, %100</dd><dd class="km-not">Uzun lifli Ege pamuğu, tüylenmeyi azaltır</dd></div>
+    <div><dt>Örgü</dt><dd>3 iplik şardonlu, içi fırçalanmış</dd><dd class="km-not">Tişörtlerde sık örgülü süprem</dd></div>
+    <div><dt>Ribana</dt><dd>2×2 ribana, %5 elastan</dd><dd class="km-not">Manşet ve etek yıllarca formunu korur</dd></div>
+    <div><dt>Yıkama</dt><dd>Enzim yıkamalı, ön çekmeli</dd><dd class="km-not">İlk yıkamada en fazla %3 çeker</dd></div>
+    <div><dt>Dikiş</dt><dd>Çift iğne reçme, omuz ve yakada bant</dd><dd class="km-not">Yan dikişler overlok ve reçme ile kapanır</dd></div>
+    <div><dt>Üretim</dt><dd>Denizli'de örülür, İstanbul'da dikilir</dd><dd class="km-not">Her renk 300 adetlik küçük partiler halinde</dd></div>
+  </dl>
+</section>
+</main>
+
+<footer class="alt">
+  <div class="alt-ust">
+    <form class="bulten" id="bulten" novalidate>
+      <label for="bulten-e">Yeni renkler askıya çıkınca haber verelim.</label>
+      <div class="b-alan"><input id="bulten-e" type="email" placeholder="E-posta adresiniz" autocomplete="email" required><button type="submit">Kaydol</button></div>
+      <small>Ayda en fazla iki e-posta. İstediğiniz zaman ayrılabilirsiniz.</small>
+    </form>
+    <div class="alt-kol"><h4>Mağaza</h4><a href="#parcalar" data-filtre="hoodie">Hoodie</a><a href="#parcalar" data-filtre="sweat">Sweatshirt</a><a href="#parcalar" data-filtre="tisort">Tişört</a><a href="#parcalar" data-filtre="dis">Dış giyim</a><a href="#gece">Gece serisi</a></div>
+    <div class="alt-kol"><h4>Yardım</h4><span>Beden rehberi</span><span>Kargo ve iade</span><span>Sipariş takibi</span><span>Sıkça sorulanlar</span></div>
+    <div class="alt-kol"><h4>Katman</h4><a href="#kumas">Kumaş ve üretim</a><span>Moda, Kadıköy showroom</span><span>merhaba@katman.com.tr</span><span>Instagram</span></div>
+  </div>
+  <div class="alt-cizgi">
+    <span>© 2026 Katman Giyim</span>
+    <span>Kapıda ödeme · Güvenli ödeme · 30 gün ücretsiz iade</span>
+    <a class="lab" href="../../" target="_top">E-Ticaret Lab tasarımıdır ↗</a>
+  </div>
+  <div class="alt-dev" aria-hidden="true">KATMAN</div>
+</footer>
+
+<div class="perde" id="perde"></div>
+
+<div class="sayfa" id="sayfa" role="dialog" aria-modal="true" aria-label="Ürün detayı" aria-hidden="true" tabindex="-1">
+  <button class="s-kapat" id="s-kapat" type="button">Kapat <span aria-hidden="true">×</span></button>
+  <div class="s-ic">
+    <div class="s-sahne" id="s-sahne">
+      <div class="s-boru" aria-hidden="true"></div>
+      <div class="s-salla" id="s-salla">
+        <div class="s-cevir" id="s-cevir"><img class="s-on" id="s-on" alt="" width="400" height="480"><img class="s-arka" id="s-arka" alt="" width="400" height="480"></div>
+      </div>
+      <button class="s-ok s-onceki" id="s-onceki" type="button" aria-label="Önceki parça">←</button>
+      <button class="s-ok s-sonraki" id="s-sonraki" type="button" aria-label="Sonraki parça">→</button>
+    </div>
+    <div class="s-bilgi">
+      <p class="s-no" id="s-no">04 / 11</p>
+      <h2 class="s-ad" id="s-ad">Döngü Hoodie, Yulaf</h2>
+      <p class="s-fiyat" id="s-fiyat">2.490 TL</p>
+      <div class="s-yuz" id="s-yuz" role="group" aria-label="Görünüm"><button class="on" type="button" data-yuz="on" aria-pressed="true">Ön</button><button type="button" data-yuz="arka" aria-pressed="false">Arka</button></div>
+      <p class="s-etk">Beden</p>
+      <div class="s-beden" id="s-beden" role="group" aria-label="Beden seçin"><button type="button">S</button><button type="button">M</button><button type="button">L</button><button type="button">XL</button></div>
+      <button class="btn koyu s-ekle" id="s-ekle" type="button">Sepete ekle</button>
+      <dl class="s-detay" id="s-detay"></dl>
+    </div>
+  </div>
+</div>
+
+<aside class="cekmece" id="cekmece" aria-hidden="true" aria-label="Sepet" tabindex="-1">
+  <div class="ck-bas"><h3 id="ck-baslik">Sepet</h3><button class="ck-kapat" id="ck-kapat" type="button" aria-label="Sepeti kapat">Kapat</button></div>
+  <div class="ck-kargo" id="ck-kargo"></div>
+  <div class="ck-liste" id="ck-liste"></div>
+  <div class="ck-alt" id="ck-alt"></div>
+</aside>
+<div class="bildirim" id="bildirim" role="status" aria-live="polite"></div>
+
+<script src="katman.js?v=1"></script>
+</body>
+</html>
