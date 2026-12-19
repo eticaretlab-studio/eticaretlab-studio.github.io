@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shade · Makyaj demo tasarımı | E-Ticaret Lab</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F080D">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Outfit:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shade.css?v=1">
+</head>
+<body>
+<div class="demo-serit">Bu bir <a href="../../" target="_top">E-Ticaret Lab</a> demo tasarımıdır · Görseller örnektir</div>
+
+<header class="bas">
+  <a class="marka" href="#sahne">Shade<i>.</i></a>
+  <nav class="menu"><a href="#renk">Renk dene</a><a href="#ton">Ten tonu</a><a href="#look">Look'lar</a><a href="#palet">Palet</a><a href="#urunler">Ürünler</a></nav>
+  <div class="sag">
+    <span class="mono kargo-not">750 TL üzeri kargo bedava</span>
+    <button class="sepet-btn" id="sepet-btn" aria-label="Sepet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><b id="sepet-say">0</b></button>
+  </div>
+</header>
+
+<!-- SAHNE -->
+<section class="sahne" id="sahne">
+  <div class="sh-isik" id="sh-isik"></div>
+  <div class="sh-metin">
+    <span class="mono">[ Gece koleksiyonu · Kış 26 ]</span>
+    <h1>Karanlıkta<br><em class="parilti">parlayan</em><br>renkler.</h1>
+    <p>Rujunu fotoğrafta dene, fondöten tonunu saniyede bul, editoryal look'ları tek dokunuşla al.</p>
+    <div class="sh-btn"><a class="btn kirmizi" href="#renk">Ruj dene</a><a class="btn altin-cizgi" href="#ton">Tonunu bul</a></div>
+    <ul class="sh-sayi"><li><b>64</b><span>ton</span></li><li><b>24 sa</b><span>kalıcılık</span></li><li><b>%100</b><span>vegan formül</span></li></ul>
+  </div>
+  <div class="sh-sahne" id="sh-sahne">
+    <figure class="sk sk1"><img class="gri" src="f/m12.webp" alt=""><img class="renkli" src="f/m12.webp" alt="Duman göz makyajı"><figcaption><span class="mono">No.12</span>Duman</figcaption></figure>
+    <figure class="sk sk2"><img class="gri" src="f/m3.webp" alt=""><img class="renkli" src="f/m3.webp" alt="Turkuaz simli göz ve kırmızı dudak"><figcaption><span class="mono">No.03</span>Altın Toz</figcaption></figure>
+    <figure class="sk sk3"><img class="gri" src="f/m8.webp" alt=""><img class="renkli" src="f/m8.webp" alt="Turkuaz eyeliner makyajı"><figcaption><span class="mono">No.08</span>Gece Mavisi</figcaption></figure>
+    <span class="mono sh-ipucu" id="sh-ipucu">✦ Işığı gezdir, renkler uyansın</span>
+  </div>
+</section>
+
+<div class="kayan"><div id="kayan"></div></div>
+
+<!-- 1. RENK DENE -->
+<section class="bolum renk" id="renk">
+  <div class="bb"><div><span class="mono">[ 01 · Renk dene ]</span><h2>Rujunu sürmeden<br><em>dene.</em></h2></div><p>Yelpazeden bir ton çek, bitişini seç. Çizgiyi sürükleyip önceyi ve sonrayı karşılaştır.</p></div>
+  <div class="rd-izgara">
+    <div class="dudak" id="dudak">
+      <img class="d-taban" src="f/p9.webp" alt="Dudak yakın çekim" draggable="false">
+      <div class="d-yeni" id="d-yeni">
+        <img class="d-taban" src="f/p9.webp" alt="" draggable="false">
+        <img class="d-lum" id="d-lum" src="f/p9.webp" alt="" draggable="false">
+        <i class="d-renk" id="d-renk"></i>
+        <img class="d-parla" id="d-parla" src="f/p9.webp" alt="" draggable="false">
+        <i class="d-isilti" id="d-isilti"></i>
+      </div>
+      <button class="ayirac" id="ayirac" aria-label="Önce ve sonra karşılaştırma çizgisi"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></button>
+      <span class="d-et once mono">Önce</span><span class="d-et sonra mono">Sonra</span>
+      <div class="d-ad"><span class="mono" id="d-kod">R04 · Saten</span><b id="d-ad">Çıplak Gül</b></div>
+    </div>
+    <div class="rd-panel">
+      <span class="mono">Ton yelpazesi · 8 renk</span>
+      <div class="yelpaze" id="yelpaze"></div>
+      <div class="sw-kart">
+        <div class="sw-smear saten" id="sw-smear"><i></i><span></span></div>
+        <div class="sw-bilgi">
+          <span class="mono" id="sw-kod">Shade Ruj · R04</span>
+          <h3 id="sw-ad">Çıplak Gül</h3>
+          <p id="sw-not"></p>
+          <div class="bitis" id="bitis"><i class="bitis-kayar"></i><button data-b="mat">Mat</button><button data-b="saten" class="on">Saten</button><button data-b="parlak">Parlak</button></div>
+          <div class="sw-alt"><span class="fiyat" id="sw-fiyat">449 TL</span><button class="btn kirmizi" id="sw-ekle">Sepete ekle</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. TEN TONU -->
+<section class="bolum ton" id="ton">
+  <div class="bb"><div><span class="mono">[ 02 · Ten tonu bulucu ]</span><h2>Fondötenini<br><em>tahmin etme.</em></h2></div><p>Alt tonunu seç, şeritte kendi tenini bul. Shade tonunu önersin, aynada sana en yakın teni göstersin.</p></div>
+  <div class="tt-izgara">
+    <div class="ayna" id="ayna">
+      <div class="ampuller" id="ampuller"></div>
+      <div class="ayna-cam">
+        <img class="ay-img on" id="ayna-a" src="f/m1.webp" alt="Ten tonuna en yakın portre">
+        <img class="ay-img" id="ayna-b" src="f/m1.webp" alt="">
+        <div class="ayna-et"><span class="mono" id="ayna-model">Selin · ton 44</span><b id="ayna-uyum">%97 eşleşme</b></div>
+      </div>
+    </div>
+    <div class="tt-panel">
+      <span class="mono adim-no">01 · Alt tonun</span>
+      <div class="alt-ton" id="alt-ton"><i class="at-kayar"></i>
+        <button data-u="W"><span style="--o:#E8B27E"></span>Sıcak<small>altın, şeftali</small></button>
+        <button data-u="N" class="on"><span style="--o:#D9AE95"></span>Nötr<small>dengeli bej</small></button>
+        <button data-u="C"><span style="--o:#E6A9A8"></span>Soğuk<small>pembe, gül</small></button>
+      </div>
+      <span class="mono adim-no">02 · Ten tonun</span>
+      <div class="serit" id="serit">
+        <div class="serit-renk" id="serit-renk"></div>
+        <button class="secici" id="secici" role="slider" aria-label="Ten tonu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="44"><span id="secici-kod">N310</span></button>
+      </div>
+      <div class="serit-et mono"><span>Çok açık</span><span>Orta</span><span>Koyu</span></div>
+      <div class="sonuc-kart">
+        <div class="sise" id="sise"><i class="sise-kapak"></i><i class="sise-govde"><i class="sise-sivi" id="sise-sivi"></i><b id="sise-kod">N310</b></i></div>
+        <div class="sonuc-bilgi">
+          <span class="mono">Önerilen fondöten</span>
+          <h3><b id="ton-kod">N310</b> <em id="ton-ad">Kum</em></h3>
+          <p id="ton-not"></p>
+          <div class="komsu" id="komsu"></div>
+          <button class="btn altin" id="ton-ekle">Sepete ekle · 649 TL</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. LOOK'U AL -->
+<section class="bolum look" id="look">
+  <div class="bb"><div><span class="mono">[ 03 · Look'u al ]</span><h2>Editoryal görünüm,<br><em>adım adım.</em></h2></div><p>Bir look seç: ten, göz ve dudak için kullanılan ürünler sırayla açılsın. Hepsini birlikte al, %10 kazan.</p></div>
+  <div class="galeri" id="galeri"></div>
+</section>
+
+<!-- 4. PALET -->
+<section class="bolum palet" id="palet">
+  <div class="bb"><div><span class="mono">[ 04 · Palet oluştur ]</span><h2>Kendi paletini<br><em>mıknatısla.</em></h2></div><p>Altı yuvalı mıknatıslı kasa. Farlara dokun ya da sürükle, kapağa adını kazıt. Altı yuva dolunca %20 indirim.</p></div>
+  <div class="pl-izgara">
+    <div class="kasa-kutu">
+      <div class="kasa" id="kasa">
+        <div class="yuvalar" id="yuvalar"></div>
+        <div class="plaka"><span class="mono">Shade</span><b id="plaka-ad">Gece Yarısı</b></div>
+      </div>
+      <div class="kasa-arac"><button class="mini-btn" id="pl-rastgele">Rastgele doldur</button><button class="mini-btn" id="pl-temizle">Temizle</button></div>
+    </div>
+    <div class="pl-panel">
+      <div class="pl-sekme" id="pl-sekme"><button data-t="hepsi" class="on">Tümü</button><button data-t="mat">Mat</button><button data-t="simli">Simli</button></div>
+      <div class="farlar" id="farlar"></div>
+      <label class="kazima"><span class="mono">Kapak yazısı</span><input id="pl-isim" maxlength="16" value="Gece Yarısı" autocomplete="off"></label>
+      <div class="pl-ozet" id="pl-ozet"></div>
+      <button class="btn altin tam" id="pl-ekle">Paleti sepete ekle</button>
+    </div>
+  </div>
+</section>
+
+<!-- 5. ÜRÜNLER -->
+<section class="bolum urunler" id="urunler">
+  <div class="bb"><div><span class="mono">[ 05 · Ürünler ]</span><h2>Gece çantasının<br><em>vazgeçilmezleri.</em></h2></div><p>Renk noktasına dokun, tonu değiştir. Artıya bas, seçtiğin tonla sepete eklensin.</p></div>
+  <div class="filtre" id="filtre"><button data-k="hepsi" class="on">Tümü</button><button data-k="dudak">Dudak</button><button data-k="goz">Göz</button><button data-k="ten">Ten</button><button data-k="arac">Aksesuar</button></div>
+  <div class="izgara" id="izgara"></div>
+</section>
+
+<footer class="alt">
+  <div class="marka">Shade<i>.</i></div>
+  <div class="mono">750 TL üzeri ücretsiz kargo · 14 gün iade · Kapıda ödeme · Vegan formül</div>
+  <a class="mono" href="../../" target="_top">E-Ticaret Lab tasarımıdır ↗</a>
+</footer>
+
+<div class="look-pen" id="look-pen" aria-hidden="true">
+  <div class="lp-foto" id="lp-foto"></div>
+  <div class="lp-bilgi">
+    <div class="lp-ust">
+      <div><span class="mono" id="lp-no"></span><h3 id="lp-ad"></h3><p id="lp-alt"></p></div>
+      <button class="kapat" id="lp-kapat" aria-label="Kapat">✕</button>
+    </div>
+    <ol class="adimlar" id="adimlar"></ol>
+    <div class="lp-son" id="lp-son"></div>
+    <div class="lp-gez"><button class="ok" id="lp-geri" aria-label="Önceki look">←</button><span class="mono" id="lp-sira"></span><button class="ok" id="lp-ileri" aria-label="Sonraki look">→</button></div>
+  </div>
+</div>
+
+<div class="perde" id="perde"></div>
+<div class="urun-pen" id="urun-pen" aria-hidden="true"></div>
+<aside class="cekmece" id="cekmece" aria-hidden="true">
+  <div class="ck-bas"><h3>Sepetin</h3><button class="kapat" id="ck-kapat" aria-label="Kapat">✕</button></div>
+  <div class="ck-kargo" id="ck-kargo"></div>
+  <div class="ck-liste" id="ck-liste"></div>
+  <div class="ck-alt" id="ck-alt"></div>
+</aside>
+<div class="bildirim" id="bildirim"></div>
+
+<script src="shade.js?v=1"></script>
+</body>
+</html>
