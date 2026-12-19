@@ -6,17 +6,17 @@
 <title>Carry · Çanta ve aksesuar demo tasarımı | E-Ticaret Lab</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="carry.css?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="carry.css?v=3">
 </head>
 <body>
 <div class="demo-serit">Bu bir <a href="../../" target="_top">E-Ticaret Lab</a> demo tasarımıdır · Görseller örnektir</div>
 
 <header class="bas">
-  <nav class="sol"><a href="#raf">Askı rafı</a><a href="#tasi">Nasıl taşınır?</a><a href="#sigar">Ne sığar?</a><a href="#atolye">Atölye</a><a href="#koleksiyon">Koleksiyon</a></nav>
+  <nav class="sol"><a href="#raf">Askı rafı</a><a href="#tasi">Nasıl taşınır?</a><a href="#atolye">Atölye</a><a href="#koleksiyon">Koleksiyon</a></nav>
   <a class="marka" href="#raf">Carry<small>deri atölyesi</small></a>
   <div class="sag">
-    <a class="mono bas-mg" href="#monogram">Monogram · +150 TL</a>
+    <a class="etiket bas-mg" href="#monogram">Monogram · +150 TL</a>
     <button class="sepet-btn" id="sepet-btn" aria-label="Sepet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4.5 9.5h15l-1.3 10.2a1.5 1.5 0 0 1-1.5 1.3H7.3a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M8.5 9.5V7a3.5 3.5 0 0 1 7 0v2.5"/></svg><b id="sepet-say">0</b></button>
   </div>
 </header>
@@ -24,8 +24,8 @@
 <!-- 1. ASKI RAFI -->
 <section class="raf" id="raf">
   <div class="raf-ust">
-    <span class="mono">[ 01 · Askı rafı · Kış 2026 ]</span>
-    <span class="mono raf-ipucu">Sürükle · kaydır · üzerinden geç</span>
+    <span class="etiket">Askı rafı · Kış 2026</span>
+    <span class="etiket raf-ipucu">Sürükle · kaydır · üzerinden geç</span>
   </div>
   <div class="raf-pist" id="raf-pist">
     <div class="ray" id="ray"></div>
@@ -36,7 +36,7 @@
       <p>Bursa'daki atölyemizde elde dikilen deri çantalar. İmleci askıların üzerinden geçir, sallansınlar; birine dokun, yakından incele.</p>
     </div>
     <div class="raf-kontrol">
-      <span class="mono raf-sayi"><b id="raf-no">01</b> / <span id="raf-top">09</span></span>
+      <span class="etiket raf-sayi"><b id="raf-no">01</b> / <span id="raf-top">09</span></span>
       <div class="raf-ilerleme"><i id="raf-thumb"></i></div>
       <button class="ok" id="raf-geri" aria-label="Önceki çanta">←</button>
       <button class="ok" id="raf-ileri" aria-label="Sonraki çanta">→</button>
@@ -48,7 +48,7 @@
 
 <!-- 2. NASIL TAŞINIR -->
 <section class="bolum tasi" id="tasi">
-  <div class="bb"><span class="mono">[ 02 · Nasıl taşınır? ]</span><h2>Omuzda, elde<br>ya da <em>çapraz.</em></h2><p class="bb-p">Çantanı ve taşıma şeklini seç; kayış düşüşünü, eni, boyu ve derinliği model üzerinde gör.</p></div>
+  <div class="bb"><span class="etiket">Nasıl taşınır?</span><h2>Omuzda, elde<br>ya da <em>çapraz.</em></h2><p class="bb-p">Çantanı ve taşıma şeklini seç; kayış düşüşünü, eni, boyu ve derinliği model üzerinde gör.</p></div>
   <div class="ts-izgara">
     <div class="ts-sahne" id="ts-sahne">
       <img class="ts-img" id="ts-img-a" alt="Taşıma şekli örnek görünüm">
@@ -62,12 +62,12 @@
           <span class="ts-olc der"><em id="ts-olc-der"></em></span>
         </div>
       </div>
-      <span class="ts-rozet mono" id="ts-rozet">Omuzda</span>
+      <span class="ts-rozet etiket" id="ts-rozet">Omuzda</span>
     </div>
     <div class="ts-panel">
-      <span class="mono">01 · Çantanı seç</span>
+      <span class="etiket">01 · Çantanı seç</span>
       <div class="ts-cantalar" id="ts-cantalar"></div>
-      <span class="mono">02 · Nasıl taşıyacaksın?</span>
+      <span class="etiket">02 · Nasıl taşıyacaksın?</span>
       <div class="ts-modlar" id="ts-modlar">
         <i class="kayar" id="ts-kayar"></i>
         <button data-m="omuz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="4.5" r="2.2"/><path d="M8 21V11.5a4 4 0 0 1 8 0V21"/><path d="M9 9.2 7 17"/><rect x="3.5" y="16" width="6" height="5" rx="1.2"/></svg>Omuzda</button>
@@ -75,9 +75,9 @@
         <button data-m="capraz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="4.5" r="2.2"/><path d="M8 21V11.5a4 4 0 0 1 8 0V21"/><path d="M15 9 8.5 17"/><rect x="5" y="16" width="6" height="5" rx="1.2"/></svg>Çapraz</button>
       </div>
       <div class="ts-kayis">
-        <div class="ky-ust"><span class="mono" id="ky-ad">Kayış</span><b><span id="ky-cm">0</span> cm</b></div>
+        <div class="ky-ust"><span class="etiket" id="ky-ad">Kayış</span><b><span id="ky-cm">0</span> cm</b></div>
         <div class="ky-ray"><div class="ky-serit" id="ky-serit"><i class="ky-toka"></i></div></div>
-        <div class="ky-olcek mono"><span>0</span><span>35</span><span>70</span><span>105</span><span>140 cm</span></div>
+        <div class="ky-olcek etiket"><span>0</span><span>35</span><span>70</span><span>105</span><span>140 cm</span></div>
       </div>
       <dl class="ts-olcu">
         <div><dt>En</dt><dd><span id="ts-en">0</span> cm</dd></div>
@@ -91,57 +91,24 @@
   </div>
 </section>
 
-<!-- 3. NE SIĞAR -->
-<section class="bolum sigar" id="sigar">
-  <div class="bb"><span class="mono">[ 03 · Ne sığar? ]</span><h2>Eşyalarını sürükle,<br><em>boyunu bulalım.</em></h2><p class="bb-p">Her gün yanında taşıdıklarını çantaya bırak. Doluluk ölçülür, taşarsa uyarırız ve sana doğru boyu öneririz.</p></div>
-  <div class="ns-izgara">
-    <div class="ns-tepsi">
-      <div class="ns-bas"><span class="mono">Masandakiler</span><button class="ns-bosalt mono" id="ns-bosalt">Çantayı boşalt</button></div>
-      <div class="ns-esyalar" id="ns-esyalar"></div>
-      <p class="ns-ipucu mono">Sürükle-bırak ya da dokun · çantadakine dokununca çıkar</p>
-    </div>
-    <div class="ns-alan" id="ns-alan">
-      <div class="ns-boylar" id="ns-boylar"></div>
-      <div class="ns-sahne" id="ns-sahne">
-        <span class="ns-kesit mono">Kesit görünüm</span>
-        <div class="ns-canta" id="ns-canta">
-          <i class="ns-sap"></i>
-          <div class="ns-govde" id="ns-govde"><div class="ns-ic" id="ns-ic"></div><span class="ns-birak mono" id="ns-birak">Buraya bırak</span></div>
-        </div>
-        <div class="ns-masa"></div>
-        <span class="ns-olcu-et mono" id="ns-olcu-et"></span>
-      </div>
-      <div class="ns-olcer" id="ns-olcer">
-        <div class="ns-olc-ust"><span class="mono">Doluluk</span><b id="ns-yuzde">%0</b></div>
-        <div class="ns-bar"><i id="ns-dolu"></i></div>
-        <div class="ns-olc-alt mono"><span id="ns-litre">0 / 4,5 L</span><span id="ns-durum">Boş</span></div>
-      </div>
-    </div>
-    <div class="ns-sonuc">
-      <div class="ns-uyari" id="ns-uyari" hidden></div>
-      <div class="ns-oneri" id="ns-oneri"></div>
-    </div>
-  </div>
-</section>
-
 <!-- 4. DERİ ATÖLYESİ -->
 <section class="bolum atolye" id="atolye">
-  <div class="bb"><span class="mono">[ 04 · Deri atölyesi ]</span><h2>Yakından bak,<br><em>dikişini say.</em></h2><p class="bb-p">Büyüteci derinin üzerinde gezdir. Numaralı noktalar ustanın notlarını açar.</p></div>
+  <div class="bb"><span class="etiket">Deri atölyesi</span><h2>Yakından bak,<br><em>dikişini say.</em></h2><p class="bb-p">Büyüteci derinin üzerinde gezdir. Numaralı noktalar ustanın notlarını açar.</p></div>
   <div class="at-izgara">
     <div class="at-sol">
       <div class="at-sahne" id="at-sahne">
         <div class="at-zemin" id="at-zemin"></div>
         <div class="at-pinler" id="at-pinler"></div>
         <div class="at-lup" id="at-lup"><b id="at-lup-et">3×</b></div>
-        <span class="at-ipucu mono" id="at-ipucu">Üzerinde gezdir · dokun ve sürükle</span>
+        <span class="at-ipucu etiket" id="at-ipucu">Üzerinde gezdir · dokun ve sürükle</span>
       </div>
       <div class="at-secim">
         <div class="at-kucuk" id="at-kucuk"></div>
-        <div class="at-zoom" id="at-zoom"><span class="mono">Büyütme</span><button data-z="2">2×</button><button data-z="3" class="on">3×</button></div>
+        <div class="at-zoom" id="at-zoom"><span class="etiket">Büyütme</span><button data-z="2">2×</button><button data-z="3" class="on">3×</button></div>
       </div>
     </div>
     <div class="at-sag">
-      <span class="mono" id="at-no">01 / 03</span>
+      <span class="etiket" id="at-no">01 / 03</span>
       <h3 id="at-ad"></h3>
       <dl class="at-spek" id="at-spek"></dl>
       <ol class="at-notlar" id="at-notlar"></ol>
@@ -159,16 +126,16 @@
           <small class="mg-alt">Carry · El yapımı · 2026</small>
         </div>
       </div>
-      <span class="mg-not mono" id="mg-not">Altın varak · Klasik</span>
+      <span class="mg-not etiket" id="mg-not">Altın varak · Klasik</span>
     </div>
     <div class="mg-form">
-      <span class="mono">[ Monogram ]</span>
+      <span class="etiket">Monogram</span>
       <h3>Baş harflerin,<br><em>sıcak baskıyla.</em></h3>
       <p>Usta, harflerini pirinç kalıpla deriye basar ve varakla doldurur. Etiket çantanın sapına takılır; çıkarılabilir.</p>
-      <label class="mg-alan"><span class="mono">Baş harfler (2–3)</span><input id="mg-harf" maxlength="3" value="EK" autocomplete="off" spellcheck="false" aria-label="Baş harfler"></label>
-      <div class="mg-sec"><span class="mono">Varak</span><div id="mg-folyo"><button data-f="altin" class="on"><i class="sw altin"></i>Altın</button><button data-f="gumus"><i class="sw gumus"></i>Gümüş</button></div></div>
-      <div class="mg-sec"><span class="mono">Yazı</span><div id="mg-stil"><button data-s="klasik" class="on">Klasik</button><button data-s="modern">Modern</button></div></div>
-      <label class="mg-alan"><span class="mono">Hangi çantaya?</span><select id="mg-urun" aria-label="Monogramlanacak çanta"></select></label>
+      <label class="mg-alan"><span class="etiket">Baş harfler (2–3)</span><input id="mg-harf" maxlength="3" value="EK" autocomplete="off" spellcheck="false" aria-label="Baş harfler"></label>
+      <div class="mg-sec"><span class="etiket">Varak</span><div id="mg-folyo"><button data-f="altin" class="on"><i class="sw altin"></i>Altın</button><button data-f="gumus"><i class="sw gumus"></i>Gümüş</button></div></div>
+      <div class="mg-sec"><span class="etiket">Yazı</span><div id="mg-stil"><button data-s="klasik" class="on">Klasik</button><button data-s="modern">Modern</button></div></div>
+      <label class="mg-alan"><span class="etiket">Hangi çantaya?</span><select id="mg-urun" aria-label="Monogramlanacak çanta"></select></label>
       <div class="mg-fiyat" id="mg-fiyat"></div>
       <button class="btn konyak tam" id="mg-ekle">Monogramlı sepete ekle</button>
     </div>
@@ -177,7 +144,7 @@
 
 <!-- 5. KOLEKSİYON -->
 <section class="bolum koleksiyon" id="koleksiyon">
-  <div class="bb"><span class="mono">[ 05 · Koleksiyon ]</span><h2>Bütün çantalar,<br><em>tek rafta.</em></h2><p class="bb-p">Renge dokun, görsel değişsin. Hızlı ekle ile bedeni beklemeden sepete at; ayrıntı için karta tıkla.</p></div>
+  <div class="bb"><span class="etiket">Koleksiyon</span><h2>Bütün çantalar,<br><em>tek rafta.</em></h2><p class="bb-p">Renge dokun, görsel değişsin. Hızlı ekle ile bedeni beklemeden sepete at; ayrıntı için karta tıkla.</p></div>
   <div class="filtre" id="filtre">
     <button data-k="hepsi" class="on">Tümü</button><button data-k="el">El çantası</button><button data-k="omuz">Omuz</button><button data-k="capraz">Çapraz</button><button data-k="sirt,laptop">Sırt &amp; laptop</button>
   </div>
@@ -193,8 +160,8 @@
 
 <footer class="alt">
   <div class="marka">Carry</div>
-  <div class="mono">2.000 TL üzeri ücretsiz kargo · 14 gün iade · Kapıda ödeme</div>
-  <a class="mono" href="../../" target="_top">E-Ticaret Lab tasarımıdır ↗</a>
+  <div class="etiket">2.000 TL üzeri ücretsiz kargo · 14 gün iade · Kapıda ödeme</div>
+  <a class="etiket" href="../../" target="_top">E-Ticaret Lab tasarımıdır ↗</a>
 </footer>
 
 <div class="perde" id="perde"></div>
@@ -207,6 +174,6 @@
 </aside>
 <div class="bildirim" id="bildirim"></div>
 
-<script src="carry.js?v=1"></script>
+<script src="carry.js?v=2"></script>
 </body>
 </html>

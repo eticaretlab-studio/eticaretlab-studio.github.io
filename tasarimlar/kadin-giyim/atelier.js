@@ -135,7 +135,7 @@
       el.style.pointerEvents = op < 0.3 ? "none" : "";
     });
     const l = LOOK[aktif], top = l.p.reduce((t, p) => t + p.f, 0);
-    $("#look-bilgi").innerHTML = `<span class="mono">Look ${String(aktif + 1).padStart(2, "0")} / ${String(LOOK.length).padStart(2, "0")}</span><b>${l.ad}</b><span>${l.p.length} parça · ${tl(top)}</span><br><button id="kombin-ac">Kombini incele →</button>`;
+    $("#look-bilgi").innerHTML = `<span class="etiket">Look ${String(aktif + 1).padStart(2, "0")} / ${String(LOOK.length).padStart(2, "0")}</span><b>${l.ad}</b><span>${l.p.length} parça · ${tl(top)}</span><br><button id="kombin-ac">Kombini incele →</button>`;
     $$("#cizelge button").forEach((b, i) => b.classList.toggle("on", i === aktif));
   }
   const git = (i) => { aktif = (i + LOOK.length) % LOOK.length; yerlestir(); if (kombinAcik) kombinCiz(); };
@@ -257,10 +257,10 @@
     const u = penU, r = u.r[penR];
     $("#urun-pen").innerHTML = `<div class="up-gorsel"><img src="f/${r.i}.webp" alt="${u.ad}"></div>
       <div class="up-bilgi"><button class="kapat" data-kapat aria-label="Kapat">✕</button>
-        <span class="mono">Atelier · ${r.ad}</span><h3>${u.ad}</h3><span class="yildiz"><b>★ 4.${7 + (u.f % 3)}</b> · ${40 + (u.f % 90)} değerlendirme</span>
+        <span class="etiket">ATELIER · ${r.ad}</span><h3>${u.ad}</h3><span class="yildiz"><b>★ 4.${7 + (u.f % 3)}</b> · ${40 + (u.f % 90)} değerlendirme</span>
         <div class="fiyat">${tl(u.f)}${u.e ? `<s>${tl(u.e)}</s>` : ""}</div>
         ${u.r.length > 1 ? `<div class="renk-n" style="margin-bottom:16px">${u.r.map((x, i) => `<button data-pr="${i}" class="${i === penR ? "on" : ""}" style="background:${x.k};width:26px;height:26px" aria-label="${x.ad}"></button>`).join("")}</div>` : ""}
-        <span class="mono">Beden ${tercihBeden ? `· kabin önerisi <b style="color:var(--mur)">${tercihBeden}</b>` : ""}</span>
+        <span class="etiket">Beden ${tercihBeden ? `· kabin önerisi <b style="color:var(--mur)">${tercihBeden}</b>` : ""}</span>
         <div class="bedenler" style="margin-top:8px">${bedenHTML(penB, false, u.yok || [])}</div>
         <button class="kabin-link" data-kabin>Bedenimi bilmiyorum → kabine git</button>
         <button class="btn koyu tam" data-pekle>Sepete ekle · ${tl(u.f)}</button>
@@ -358,7 +358,7 @@
   const duraklat = (d) => { if (d && !hDur) hGecen += performance.now() - hBas; if (!d) hBas = performance.now(); hDur = d; $("#hk-dur").textContent = d ? "▶" : "❚❚"; };
   function sheetAc() {
     const h = HIKAYE[hi]; sheetAcik = true; hGecen += performance.now() - hBas;
-    $("#hk-sheet").innerHTML = `<div class="tut"></div><div style="display:flex;gap:10px;align-items:center;margin-bottom:12px"><div style="width:44px;height:54px;border-radius:10px;overflow:hidden"><img src="${h.img}" style="width:100%;height:100%;object-fit:cover" alt=""></div><div style="font-size:13px"><b>${h.u.ad}</b><br><span style="color:var(--gri)">${tl(h.u.f)}</span></div><button class="kapat" id="sheet-kapat" style="margin-left:auto;background:var(--zemin)">✕</button></div><span class="mono">Beden seç</span><div class="bedenler" style="display:flex;margin-top:8px">${bedenHTML(tercihBeden)}</div><button class="btn koyu" id="sheet-ekle">Sepete ekle</button>`;
+    $("#hk-sheet").innerHTML = `<div class="tut"></div><div style="display:flex;gap:10px;align-items:center;margin-bottom:12px"><div style="width:44px;height:54px;border-radius:10px;overflow:hidden"><img src="${h.img}" style="width:100%;height:100%;object-fit:cover" alt=""></div><div style="font-size:13px"><b>${h.u.ad}</b><br><span style="color:var(--gri)">${tl(h.u.f)}</span></div><button class="kapat" id="sheet-kapat" style="margin-left:auto;background:var(--zemin)">✕</button></div><span class="etiket">Beden seç</span><div class="bedenler" style="display:flex;margin-top:8px">${bedenHTML(tercihBeden)}</div><button class="btn koyu" id="sheet-ekle">Sepete ekle</button>`;
     $("#hk-sheet").classList.add("on");
   }
   function sheetKapat() { if (sheetAcik) hBas = performance.now(); sheetAcik = false; $("#hk-sheet").classList.remove("on"); }
@@ -391,9 +391,9 @@
     cx.globalCompositeOperation = "source-over"; cx.fillStyle = g; cx.fillRect(0, 0, r.width, r.height);
     cx.fillStyle = "rgba(255,255,255,.35)";
     for (let i = 0; i < 260; i++) cx.fillRect(Math.random() * r.width, Math.random() * r.height, 1.5, 1.5);
-    cx.fillStyle = "rgba(21,20,19,.55)"; cx.font = "600 13px 'JetBrains Mono', monospace"; cx.textAlign = "center";
+    cx.fillStyle = "rgba(21,20,19,.55)"; cx.font = "600 13px 'Instrument Sans', sans-serif"; cx.textAlign = "center"; cx.letterSpacing = "1.3px";
     cx.fillText("ATELIER · İLK SİPARİŞ HEDİYESİ", r.width / 2, r.height / 2 - 6);
-    cx.font = "500 40px 'Instrument Serif', serif"; cx.fillText("Kazı & kazan", r.width / 2, r.height / 2 + 34);
+    cx.letterSpacing = "0px"; cx.font = "400 42px 'Libre Caslon Display', serif"; cx.fillText("Kazı & kazan", r.width / 2, r.height / 2 + 34);
   }
   let kaz = false, son = null;
   const nokta = (e) => { const r = tv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
@@ -411,6 +411,6 @@
     if (bos / top > 0.45 && !kaziBitti) { kaziBitti = true; tv.style.opacity = 0; setTimeout(() => (tv.style.display = "none"), 600); bildir("Tebrikler! ATELIER15 kodu kazandın"); }
   }
   $("#kod-kopya").onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText("ATELIER15") : Promise.reject()).then(() => bildir("Kod kopyalandı"), () => bildir("Kod: ATELIER15")); };
-  document.fonts.ready.then(tuvalHazirla);
+  Promise.all([document.fonts.load("400 42px 'Libre Caslon Display'", "Kazı & kazan"), document.fonts.load("600 13px 'Instrument Sans'", "İLK SİPARİŞ")]).then(() => document.fonts.ready).then(tuvalHazirla, tuvalHazirla);
   addEventListener("resize", () => { if (!kaziBitti) tuvalHazirla(); });
 })();

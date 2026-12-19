@@ -167,9 +167,9 @@
     $("#ck-kargo").innerHTML = (kalan ? `Ücretsiz kargoya <b>${tl(kalan)}</b> kaldı` : `<b>Kargo ücretsiz.</b> Paça tadilatı da bizden.`) + `<div class="c"><i style="width:${Math.min(100, (top / UCRETSIZ) * 100)}%"></i></div>`;
     $("#ck-liste").innerHTML = sepet.length
       ? sepet.map((s, i) => `<div class="ck-k">${kucuk(s, 0.8)}<div>${s.ad}<small>${s.beden}${s.not ? " · " + s.not : ""}</small><span class="adet"><button data-a="${i}" data-d="-1" aria-label="Azalt">−</button><span>${s.adet}</span><button data-a="${i}" data-d="1" aria-label="Arttır">+</button></span></div><b>${tl(s.f * s.adet)}</b></div>`).join("")
-      : `<div class="ck-bos">Sepetin boş.<br><span class="mono">Lookbook'tan bir görünüm seç</span></div>`;
+      : `<div class="ck-bos">Sepetin boş.<br><span class="etiket">Lookbook'tan bir görünüm seç</span></div>`;
     $("#ck-alt").innerHTML = sepet.length
-      ? `${ind > 0 ? `<div class="ind"><span>Kombin ve kapsül indirimi</span><span>−${tl(ind)}</span></div>` : ""}<div class="t"><span class="mono">Toplam</span><b>${tl(top)}</b></div><button class="btn vurgu tam" id="odeme">Güvenli ödemeye geç →</button>`
+      ? `${ind > 0 ? `<div class="ind"><span>Kombin ve kapsül indirimi</span><span>−${tl(ind)}</span></div>` : ""}<div class="t"><span class="etiket">Toplam</span><b>${tl(top)}</b></div><button class="btn vurgu tam" id="odeme">Güvenli ödemeye geç →</button>`
       : "";
     ksSay();
   }
@@ -190,7 +190,7 @@
     return `<article class="look" data-i="${i}" style="--i:${i}" tabindex="0" aria-label="Look ${i + 1}: ${l.ad}, kombini incele">
       <div class="lk-g"><img src="f/${l.m}.webp" alt="${l.ad}" draggable="false" ${i > 3 ? 'loading="lazy"' : ""}>${l.p.map((p) => `<span class="on-nokta" style="left:${p.x}%;top:${p.y}%"></span>`).join("")}</div>
       <span class="kose k1"></span><span class="kose k2"></span><span class="kose k3"></span><span class="kose k4"></span>
-      <div class="lk-ust"><span class="mono">L/${pad(i + 1)}</span><span class="mono">AW26</span></div>
+      <div class="lk-ust"><span class="etiket">L/${pad(i + 1)}</span><span class="etiket">AW26</span></div>
       <div class="lk-alt"><div><b>${l.ad}</b><small>${l.p.length} parça · ${tl(top)}</small></div><span class="lk-ac" aria-hidden="true">+</span></div>
     </article>`;
   }).join("");
@@ -352,8 +352,8 @@
   const nm = $("#numune"), lup = $("#lup"), nimg = $("#numune-img");
   const MEV = $$("#spek-mev i");
   const MET = ["Nefes alma", "Sıcaklık", "Esneme"];
-  $("#spek-met").innerHTML = MET.map((m) => `<div class="metre"><span class="mono">${m}</span><div class="seg">${"<i></i>".repeat(20)}</div><b>0</b></div>`).join("");
-  $("#kumaslar").innerHTML = KUMAS.map((k, i) => `<button class="kumas" data-k="${i}" role="tab"><span class="sw" style="background-image:url(f/${k.d}.webp)"></span><span><span class="mono">${k.kod}</span><b>${k.ad}</b></span></button>`).join("");
+  $("#spek-met").innerHTML = MET.map((m) => `<div class="metre"><span class="etiket">${m}</span><div class="seg">${"<i></i>".repeat(20)}</div><b>0</b></div>`).join("");
+  $("#kumaslar").innerHTML = KUMAS.map((k, i) => `<button class="kumas" data-k="${i}" role="tab"><span class="sw" style="background-image:url(f/${k.d}.webp)"></span><span><span class="etiket">${k.kod}</span><b>${k.ad}</b></span></button>`).join("");
   const metDeger = [0, 0, 0];
   let grDeger = 0;
   function sayac(el, from, to, sure = 800, fmt = (v) => Math.round(v)) {
@@ -393,7 +393,7 @@
       sayac(b, metDeger[j], k.m[j], 700); metDeger[j] = k.m[j];
     });
     const img = KUMAS[i].d;
-    $("#spek-urun").innerHTML = `${kr(`f/${img}.webp`, 50, 50, 1.3, 0.8)}<div><span class="mono">Bu kumaştan</span><b>${k.u.ad}</b><small>${tl(k.u.f)}</small></div><button data-lab-ekle aria-label="Sepete ekle">+</button>`;
+    $("#spek-urun").innerHTML = `${kr(`f/${img}.webp`, 50, 50, 1.3, 0.8)}<div><span class="etiket">Bu kumaştan</span><b>${k.u.ad}</b><small>${tl(k.u.f)}</small></div><button data-lab-ekle aria-label="Sepete ekle">+</button>`;
   }
   $("#kumaslar").addEventListener("click", (e) => { const b = e.target.closest(".kumas"); if (b) kumasSec(+b.dataset.k); });
   $("#spek-urun").addEventListener("click", (e) => {
@@ -452,7 +452,7 @@
       P([[50.5, 22.5], [57.5, 22.5], [66.5 + e * 0.4, 25.8], [69 + e, 33], [67 + e * 0.9, 50.5], [39.5 - e * 0.9, 50.5], [38.5 - e, 33], [40.5 - e * 0.4, 25.8]]) +
       P([[39.5 - e * 0.6, 51], [66.5 + e * 0.6, 51], [67.5 + e * 0.8, 88], [59 - e * 0.35, 88], [54, 61], [49 + e * 0.35, 88], [40 - e * 0.8, 88]]));
     const cizgi = (ad, val, x1, x2, y, yukari = true) => {
-      const yy = y * 1.5, mx = (x1 + x2) / 2, txt = `${cm(val)} cm`, w = txt.length * 1.66 + 2.4, ty = yukari ? yy - 3.6 : yy + 3.6;
+      const yy = y * 1.5, mx = (x1 + x2) / 2, txt = `${cm(val)} cm`, w = txt.length * 1.6 + 2.4, ty = yukari ? yy - 3.6 : yy + 3.6;
       return `<g class="olc"><line x1="${X(x1)}" y1="${yy}" x2="${X(x2)}" y2="${yy}"/><line class="uc" x1="${X(x1)}" y1="${yy - 1.2}" x2="${X(x1)}" y2="${yy + 1.2}"/><line class="uc" x1="${X(x2)}" y1="${yy - 1.2}" x2="${X(x2)}" y2="${yy + 1.2}"/>
         <rect x="${X(mx - w / 2)}" y="${(ty - 2.6).toFixed(2)}" width="${w.toFixed(2)}" height="4.2"/><text x="${X(mx)}" y="${(ty + 0.9).toFixed(2)}" text-anchor="middle">${txt}</text>
         <text class="ad" x="${X(x1)}" y="${(yukari ? ty - 3.6 : ty + 4.4).toFixed(2)}">${ad}</text></g>`;
@@ -525,7 +525,7 @@
   const ksSec = { ceket: "c1", ust: "u1", alt: "a1" };
   let ksUst = null, ksAlt = null, ksOnceki = 0;
   const opBul = (id) => KAPSUL.flatMap((g) => g.ops).find((o) => o.id === id);
-  $("#ks-secim").innerHTML = KAPSUL.map((g, gi) => `<div class="ks-grup" data-g="${g.k}"><div><h4>${pad(gi + 1)} · ${g.ad}</h4><span class="mono" data-gs="${g.k}"></span></div>
+  $("#ks-secim").innerHTML = KAPSUL.map((g, gi) => `<div class="ks-grup" data-g="${g.k}"><div><h4>${pad(gi + 1)} · ${g.ad}</h4><span class="etiket" data-gs="${g.k}"></span></div>
     <div class="ks-tiles">${g.ops.map((o) => `<button class="ks-tile" data-id="${o.id}" aria-label="${o.ad}">${kr(`f/${o.m}.webp`, o.x, o.y, o.z, 1)}<span class="tik">✓</span><small>${o.ad}<br>${tl(o.f)}</small></button>`).join("")}</div></div>`).join("");
   $("#ks-matris").innerHTML = "<i></i>".repeat(96);
   function ksCiz() {
@@ -535,13 +535,13 @@
     KAPSUL.forEach((g) => { const o = opBul(ksSec[g.k]); $(`[data-gs="${g.k}"]`).textContent = o ? tl(o.f) : "Seçilmedi"; });
     $("#ks-yigin").innerHTML = KAPSUL.map((g, i) => {
       const o = opBul(ksSec[g.k]);
-      return `<div class="yg y${i}">${o ? kr(`f/${o.m}.webp`, o.x, o.y, o.z * (mb ? 1 : 0.8), A[i]) : `<div class="bos">+ ${g.ad} seç</div>`}<div class="yg-et"><span class="mono">${pad(i + 1)} / ${g.ad}</span>${o ? `<b>${o.ad}</b>` : ""}</div></div>`;
+      return `<div class="yg y${i}">${o ? kr(`f/${o.m}.webp`, o.x, o.y, o.z * (mb ? 1 : 0.8), A[i]) : `<div class="bos">+ ${g.ad} seç</div>`}<div class="yg-et"><span class="etiket">${pad(i + 1)} · ${g.ad}</span>${o ? `<b>${o.ad}</b>` : ""}</div></div>`;
     }).join("");
     const secili = KAPSUL.map((g) => opBul(ksSec[g.k])).filter(Boolean);
     const n = secili.length, r = n === 3 ? 0.12 : n === 2 ? 0.05 : 0;
     $$("#kademe > div").forEach((d, i) => { d.classList.toggle("on", n >= i + 1); d.classList.toggle("aktif", n === i + 1); });
     const top = secili.reduce((t, o) => t + o.f, 0);
-    $("#ks-toplam").innerHTML = n ? `<span class="mono">${n} parça${r ? ` · −%${r * 100}` : ""}</span><span>${r ? `<s>${tl(top)}</s>` : ""}<b>${tl(top * (1 - r))}</b></span>` : `<span class="mono">Parça seçilmedi</span><b>0 TL</b>`;
+    $("#ks-toplam").innerHTML = n ? `<span class="etiket">${n} parça${r ? ` · −%${r * 100}` : ""}</span><span>${r ? `<s>${tl(top)}</s>` : ""}<b>${tl(top * (1 - r))}</b></span>` : `<span class="etiket">Parça seçilmedi</span><b>0 TL</b>`;
     $("#ks-ekle").textContent = n ? `Kapsülü sepete ekle${r ? ` · %${r * 100} indirim` : ""}` : "Önce parça seç";
     $("#ks-ust").innerHTML = bedenHTML(BEDEN, ksUst);
     $("#ks-alt").innerHTML = bedenHTML(BEL, ksAlt);
@@ -596,8 +596,8 @@
     return `<article class="uk" data-id="${u.id}" data-kat="${u.kat}" style="animation-delay:${(n % 4) * 60}ms">
       <div class="zem"><img class="ana" src="f/${u.i}.webp" alt="${u.ad}" loading="lazy">${u.h ? `<img class="arka" src="f/${u.h}.webp" alt="" loading="lazy">` : ""}
         ${u.e ? `<span class="rz ind">−%${Math.round((1 - u.f / u.e) * 100)}</span>` : u.rz ? `<span class="rz">${u.rz}</span>` : ""}
-        <span class="mono kod">RDG-${String(n + 101)}</span>
-        <div class="hizli"><span class="mono">Hızlı ekle · beden</span><div>${ol.map((b) => `<button data-hb="${b}" ${(u.yok || []).includes(b) ? "disabled" : ""}>${b}</button>`).join("")}</div></div>
+        <span class="etiket kod">RDG-${String(n + 101)}</span>
+        <div class="hizli"><span class="etiket">Hızlı ekle · beden</span><div>${ol.map((b) => `<button data-hb="${b}" ${(u.yok || []).includes(b) ? "disabled" : ""}>${b}</button>`).join("")}</div></div>
       </div>
       <div class="bilgi"><div><b>${u.ad}</b><small>${u.kumas.split(" · ")[0]}</small></div><span>${tl(u.f)}${u.e ? `<s>${tl(u.e)}</s>` : ""}</span></div>
     </article>`;
@@ -641,11 +641,11 @@
     const u = penU, tip = urunTip(u), gs = [u.i, u.h].filter(Boolean), giy = tip === "giy";
     $("#urun-pen").innerHTML = `<div class="up-gorsel"><img src="f/${gs[penG]}.webp" alt="${u.ad}">${gs.length > 1 ? `<div class="up-kucuk">${gs.map((g, i) => `<button data-g="${i}" class="${i === penG ? "on" : ""}" style="background-image:url(f/${g}.webp)" aria-label="Görsel ${i + 1}"></button>`).join("")}</div>` : ""}</div>
       <div class="up-bilgi"><button class="kapat" data-kapat aria-label="Kapat">✕</button>
-        <span class="mono">RDG-${URUN.indexOf(u) + 101} · ${u.kat === "ceket" ? "Ceket & palto" : u.kat === "ust" ? "Üst giyim" : "Aksesuar"}</span>
+        <span class="etiket">RDG-${URUN.indexOf(u) + 101} · ${u.kat === "ceket" ? "Ceket & palto" : u.kat === "ust" ? "Üst giyim" : "Aksesuar"}</span>
         <h3>${u.ad}</h3>
         <div class="fiyat">${tl(u.f)}${u.e ? `<s>${tl(u.e)}</s>` : ""}</div>
-        ${giy ? `<span class="mono">Kalıp</span><div class="kaliplar" id="pen-kalip">${KALIP.map((k, i) => `<button data-pk="${i}" class="${i === penK ? "on" : ""}">${k}</button>`).join("")}<i style="transform:translateX(${penK * 100}%)"></i></div>` : ""}
-        <span class="mono">Beden ${tercih != null && giy ? `<span class="tercih-not">· kayıtlı bedenin ${BEDEN[tercih]}</span>` : ""}</span>
+        ${giy ? `<span class="etiket">Kalıp</span><div class="kaliplar" id="pen-kalip">${KALIP.map((k, i) => `<button data-pk="${i}" class="${i === penK ? "on" : ""}">${k}</button>`).join("")}<i style="transform:translateX(${penK * 100}%)"></i></div>` : ""}
+        <span class="etiket">Beden ${tercih != null && giy ? `<span class="tercih-not">· kayıtlı bedenin ${BEDEN[tercih]}</span>` : ""}</span>
         <div class="bedenler">${bedenHTML(OLCEK[tip], penB, u.yok || [])}</div>
         <button class="btn vurgu tam" data-pekle>Sepete ekle · ${tl(u.f)}</button>
         ${giy ? `<button class="btn cizgi tam" data-kalip-git style="margin-top:8px">Bedenimi bilmiyorum → kalıp seçici</button>` : ""}

@@ -8,15 +8,15 @@
 <meta name="theme-color" content="#EAE3D6">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="nest.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nest.css?v=2">
 </head>
 <body>
 <div class="demo-serit">Bu bir <a href="../../" target="_top">E-Ticaret Lab</a> demo tasarımıdır · Görseller örnektir</div>
 
 <header class="bas">
   <a class="marka" href="#giris" aria-label="Nest ana sayfa"><svg class="marka-iz" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><ellipse cx="16" cy="9.6" rx="3.9" ry="4.7"/><path d="M3.5 14.5h25"/><path d="M4.2 14.5c.9 7.4 6.4 11.5 11.8 11.5s10.9-4.1 11.8-11.5"/><path d="M6.8 18.6c5.2 2.1 13.2 2.1 18.4 0"/><path d="M9.6 22.6c4.2 1.4 8.6 1.4 12.8 0"/></svg>nest</a>
-  <nav class="menu" aria-label="Bölümler"><a href="#oda">Odada gör</a><a href="#koleksiyon">Koleksiyon</a><a href="#kartela">Kartela</a><a href="#olcu">Ölçü sihirbazı</a><a href="#renk">Renk uyumu</a></nav>
+  <nav class="menu" aria-label="Bölümler"><a href="#oda">Odada gör</a><a href="#koleksiyon">Koleksiyon</a><a href="#kartela">Kartela</a><a href="#renk">Renk uyumu</a></nav>
   <div class="sag">
     <a class="numune-rozet" href="#kartela"><b id="bas-numune">0</b>/3 numune</a>
     <button class="sepet-btn" id="sepet-btn" aria-label="Sepeti aç"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4.5 9h15l-1.3 10.5a1.5 1.5 0 0 1-1.5 1.3H7.3a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M8.5 9V7.5a3.5 3.5 0 0 1 7 0V9"/></svg><b id="sepet-say">0</b></button>
@@ -26,7 +26,7 @@
 <!-- GİRİŞ -->
 <section class="giris" id="giris">
   <div class="gr-metin">
-    <span class="mono">Kış 2026 · Yatak, banyo, salon</span>
+    <span class="etiket">Kış 2026 · Yatak, banyo, salon</span>
     <h1><span class="sat">Evin en</span><span class="sat"><em>yumuşak</em> hâli.</span></h1>
     <p>Ege pamuğundan nevresimler, keten kırlentler, bukle havlular. Odada gör, kumaşa dokun, yatağına tam oturan ölçüyü bul.</p>
     <div class="gr-btn"><a class="btn koyu" href="#oda">Odayı keşfet</a><a class="btn cizgi" href="#kartela">Ücretsiz numune iste</a></div>
@@ -42,8 +42,8 @@
       <svg viewBox="0 0 120 120"><defs><path id="daire-yol" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><text><textPath href="#daire-yol">30 gece deneme · ücretsiz iade · nest · </textPath></text></svg>
       <b>30<small>gece</small></b>
     </div>
-    <a class="gr-kart" href="#kartela"><i style="background-image:url(f/t10.webp)"></i><span><span class="mono">N°10 · Nane</span><b>Keten karışım · 260 GSM</b></span></a>
-    <span class="gr-dikey mono">Kırık beyaz yatak odası — sabah ışığı</span>
+    <a class="gr-kart" href="#kartela"><i style="background-image:url(f/t10.webp)"></i><span><span class="etiket">N°10 · Nane</span><b>Keten karışım · 260 GSM</b></span></a>
+    <span class="gr-dikey etiket">Kırık beyaz yatak odası — sabah ışığı</span>
   </div>
 </section>
 
@@ -52,8 +52,8 @@
 <!-- 1. ODADA GÖR -->
 <section class="bolum oda" id="oda">
   <div class="bb yavas">
-    <span class="mono">N°01 · Odada gör</span>
-    <h2>Odaya bak, <em>beğendiğine dokun.</em></h2>
+    <span class="etiket">Odada gör</span>
+    <h2>Odaya bak, <em>beğendiğine&nbsp;dokun.</em></h2>
     <p>Fotoğraftaki her tekstil satın alınabilir. Noktaya dokun, ölçünü seç; istersen odanın tamamını %10 indirimle al.</p>
   </div>
   <div class="oda-sekme" id="oda-sekme" role="tablist" aria-label="Odalar"></div>
@@ -61,12 +61,12 @@
     <div class="oda-sar">
       <div class="oda-sahne" id="oda-sahne">
         <div class="oda-noktalar" id="oda-noktalar"></div>
-        <span class="oda-ipucu mono" id="oda-ipucu">Noktalara dokun</span>
+        <span class="oda-ipucu etiket" id="oda-ipucu">Noktalara dokun</span>
       </div>
       <div class="oda-kart" id="oda-kart" role="dialog" aria-label="Ürün kartı"></div>
     </div>
     <aside class="oda-yan">
-      <span class="mono" id="oda-tur"></span>
+      <span class="etiket" id="oda-tur"></span>
       <h3 id="oda-ad"></h3>
       <div class="oda-liste" id="oda-liste"></div>
       <div class="oda-alt" id="oda-alt"></div>
@@ -77,7 +77,7 @@
 <!-- 2. KOLEKSİYON -->
 <section class="bolum koleksiyon" id="koleksiyon">
   <div class="bb yavas">
-    <span class="mono">N°02 · Koleksiyon</span>
+    <span class="etiket">Koleksiyon</span>
     <h2>Dokusu güzel, <em>rengi seçilmiş.</em></h2>
     <p>Rengine dokun, ürün değişsin. Ölçüyü pencerede seç, istersen tek dokunuşla sepete at.</p>
   </div>
@@ -88,7 +88,7 @@
 <!-- 3. KUMAŞ KARTELASI -->
 <section class="bolum kartela" id="kartela">
   <div class="bb yavas">
-    <span class="mono">N°03 · Kumaş kartelası</span>
+    <span class="etiket">Kumaş kartelası</span>
     <h2>Kumaşı ekrandan değil, <em>elinden tanı.</em></h2>
     <p>Kartelayı aç, bir kumaş seç; ipliğini, gramajını, dokumasını incele. Üç numuneye kadar kapına ücretsiz gönderelim.</p>
   </div>
@@ -104,7 +104,7 @@
     <div class="kt-alt">
       <dl class="kt-spek" id="kt-spek"></dl>
       <div class="zarf" id="zarf">
-        <div class="zarf-ust"><b>Numune zarfın</b><span class="mono" id="zarf-say">0 / 3</span></div>
+        <div class="zarf-ust"><b>Numune zarfın</b><span class="etiket" id="zarf-say">0 / 3</span></div>
         <div class="zarf-slotlar" id="zarf-slot"></div>
         <button class="btn kiremit tam" id="numune-btn">Ücretsiz numune ekle</button>
         <small>10×10 cm kumaş parçaları · 2 iş gününde kargoda · 0 TL</small>
@@ -113,60 +113,11 @@
   </div>
 </section>
 
-<!-- 4. YATAK ÖLÇÜSÜ SİHİRBAZI -->
-<section class="bolum olcu" id="olcu">
-  <div class="bb yavas">
-    <span class="mono">N°04 · Yatak ölçüsü sihirbazı</span>
-    <h2>Yatağını seç, <em>ölçüleri biz hesaplayalım.</em></h2>
-    <p>Yatak tipini, yastık sayını ve yatak yüksekliğini söyle; doğru nevresim ve çarşaf ölçüsünü santimiyle önerelim.</p>
-  </div>
-  <div class="sh-izgara">
-    <div class="sh-cizim">
-      <span class="mono sh-baslik">Üstten görünüm · ölçek 1:80</span>
-      <svg id="yatak-svg" viewBox="0 0 520 440" role="img" aria-label="Seçilen yatağın üstten çizimi ve ölçüleri"></svg>
-      <div class="sh-lejant"><span><i class="l1"></i>Yatak</span><span><i class="l2"></i>Nevresim</span><span><i class="l3"></i>Yastık 50×70</span></div>
-    </div>
-    <div class="sh-panel">
-      <div class="sh-adim-bar" id="sh-adim-bar"><button data-a="0" class="on">01 Yatak</button><button data-a="1">02 Takım</button><button data-a="2">03 Kumaş</button></div>
-      <div class="sh-adim on" data-a="0">
-        <h3>Yatağın hangisi?</h3>
-        <div class="yatak-sec" id="yatak-sec"></div>
-        <p class="sh-ipucu">Ölçüyü bilmiyor musun? Yatağının etiketinde ya da faturasında yazar; çoğu çift kişilik yatak 160×200 cm'dir.</p>
-      </div>
-      <div class="sh-adim" data-a="1">
-        <h3>Takımını kur</h3>
-        <div class="alan"><span class="alan-ad">Yastık sayısı</span>
-          <div class="alan-sat"><div class="sayac"><button id="yastik-az" aria-label="Yastık azalt">−</button><b id="yastik-say">2</b><button id="yastik-art" aria-label="Yastık artır">+</button></div><div class="yastik-ikon" id="yastik-ikon"></div></div>
-        </div>
-        <div class="alan"><span class="alan-ad">Yatak yüksekliği <b id="yuk-d">25</b> cm</span>
-          <div class="alan-sat"><input type="range" id="yukseklik" min="15" max="40" step="1" value="25" aria-label="Yatak yüksekliği"><svg id="yan-svg" viewBox="0 0 220 110" aria-hidden="true"></svg></div>
-        </div>
-        <div class="alan"><span class="alan-ad">Çarşaf tipi</span>
-          <div class="ikili" id="carsaf"><button data-v="lastikli" class="on">Lastikli</button><button data-v="duz">Düz</button></div>
-        </div>
-      </div>
-      <div class="sh-adim" data-a="2">
-        <h3>Kumaş ve renk</h3>
-        <div class="kumas-sec" id="kumas-sec"></div>
-        <div class="set-renk" id="set-renk"></div>
-      </div>
-      <div class="sh-ozet">
-        <span class="mono">Önerilen ölçüler</span>
-        <div class="oz-satir"><span>Nevresim</span><b id="oz-nev">200 × 220 cm</b></div>
-        <div class="oz-satir"><span id="oz-carsaf-ad">Lastikli çarşaf</span><b id="oz-carsaf">160 × 200 + 30 cm</b></div>
-        <div class="oz-satir"><span>Yastık kılıfı</span><b id="oz-yastik">2 × 50 × 70 cm</b></div>
-        <div class="oz-fiyat"><span id="oz-not">Pamuk saten · Kar beyazı</span><b id="sh-fiyat">0 TL</b></div>
-        <div class="satir"><button class="btn cizgi" id="sh-geri" aria-label="Önceki adım">←</button><button class="btn cizgi" id="sh-ileri">Devam →</button><button class="btn koyu" id="sh-ekle">Takımı sepete ekle</button></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- 5. RENK UYUMU -->
 <section class="bolum renk" id="renk">
   <div class="bb yavas">
-    <span class="mono">N°05 · Renk uyumu</span>
-    <h2>Duvarın hangi renk? <em>Gerisini biz eşleyelim.</em></h2>
+    <span class="etiket">Renk uyumu</span>
+    <h2>Duvarın hangi renk? <em>Gerisini biz&nbsp;eşleyelim.</em></h2>
     <p>Duvarının ya da koltuğunun rengini seç; koleksiyondan üç ürün ve bir kumaşla senin için bir ilham panosu kuralım.</p>
   </div>
   <div class="rn-izgara">
@@ -191,11 +142,11 @@
 <footer class="alt">
   <div class="alt-ust">
     <div class="alt-marka"><a class="marka" href="#giris"><svg class="marka-iz" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><ellipse cx="16" cy="9.6" rx="3.9" ry="4.7"/><path d="M3.5 14.5h25"/><path d="M4.2 14.5c.9 7.4 6.4 11.5 11.8 11.5s10.9-4.1 11.8-11.5"/><path d="M6.8 18.6c5.2 2.1 13.2 2.1 18.4 0"/><path d="M9.6 22.6c4.2 1.4 8.6 1.4 12.8 0"/></svg>nest</a><p>Ege'de dokunan, evinde yumuşayan tekstil.</p></div>
-    <div><span class="mono">Koleksiyon</span><a href="#koleksiyon" data-git="Nevresim">Nevresim</a><a href="#koleksiyon" data-git="Kırlent">Kırlent</a><a href="#koleksiyon" data-git="Havlu">Havlu</a><a href="#koleksiyon" data-git="Örtü &amp; perde">Örtü &amp; perde</a></div>
-    <div><span class="mono">Yardım</span><a href="#olcu">Ölçü rehberi</a><a href="#kartela">Kumaş ve bakım</a><a href="#renk">Renk danışmanı</a></div>
-    <div><span class="mono">Destek</span><p>Hafta içi 09.00–18.00<br>Canlı destek ve WhatsApp</p></div>
+    <div><span class="etiket">Koleksiyon</span><a href="#koleksiyon" data-git="Nevresim">Nevresim</a><a href="#koleksiyon" data-git="Kırlent">Kırlent</a><a href="#koleksiyon" data-git="Havlu">Havlu</a><a href="#koleksiyon" data-git="Örtü &amp; perde">Örtü &amp; perde</a></div>
+    <div><span class="etiket">Yardım</span><a href="#koleksiyon" data-git="Nevresim">Ölçü tablosu</a><a href="#kartela">Kumaş ve bakım</a><a href="#renk">Renk danışmanı</a></div>
+    <div><span class="etiket">Destek</span><p>Hafta içi 09.00–18.00<br>Canlı destek ve WhatsApp</p></div>
   </div>
-  <div class="alt-alt mono"><span>© 2026 Nest Ev Tekstili · Demo mağaza</span><span>14 gün iade · Kapıda ödeme · Güvenli alışveriş</span><a href="../../" target="_top">E-Ticaret Lab tasarımıdır ↗</a></div>
+  <div class="alt-alt etiket"><span>© 2026 Nest Ev Tekstili · Demo mağaza</span><span>14 gün iade · Kapıda ödeme · Güvenli alışveriş</span><a href="../../" target="_top">E-Ticaret Lab tasarımıdır ↗</a></div>
 </footer>
 
 <div class="perde" id="perde"></div>
@@ -208,6 +159,6 @@
 </aside>
 <div class="bildirim" id="bildirim" role="status" aria-live="polite"></div>
 
-<script src="nest.js?v=1"></script>
+<script src="nest.js?v=2"></script>
 </body>
 </html>

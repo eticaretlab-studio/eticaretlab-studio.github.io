@@ -7,8 +7,8 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1B120D">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="kavrum.css?v=4">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kavrum.css?v=5">
 </head>
 <body>
 <div class="demo-serit">Bu bir <a href="../../" target="_top">E-Ticaret Lab</a> demo tasarımıdır · Görseller örnektir</div>
@@ -20,7 +20,7 @@
   </a>
   <nav class="menu"><a href="#tat">Tat profili</a><a href="#ogutme">Öğütme</a><a href="#kavurma">Kavurma</a><a href="#kahveler">Kahveler</a><a href="#kutu">Kutu</a><a href="#cay">Çay</a></nav>
   <div class="bas-sag">
-    <span class="mono sonraki" id="sonraki"><i></i>Sonraki kavurma · —</span>
+    <span class="kunye sonraki" id="sonraki"><i></i>Sonraki kavurma · —</span>
     <button class="sepet-btn" id="sepet-btn" aria-label="Sepeti aç"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 8.5h12l-1 12H7z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg><span class="sb-yazi">Sepet</span><b id="sepet-say">0</b></button>
   </div>
 </header>
@@ -30,11 +30,11 @@
   <img class="giris-bg" src="f/w3.webp" alt="Beton zemin üzerinde kavrulmuş kahve çekirdekleri ve çuval">
   <div class="giris-ic">
     <div class="giris-metin">
-      <span class="mono acik">[ Kavurma günlüğü · İstanbul ]</span>
+      <span class="kunye acik">Kavurma günlüğü · İstanbul</span>
       <h1>Tamburdan<br><em>fincana.</em></h1>
       <p>Küçük partilerde, haftada iki sabah kavuruyoruz. Siparişin kavrulduğu gün kargoda; öğütmeyi sen seçersin.</p>
       <div class="giris-btn"><a class="btn turuncu" href="#tat">Tat profilimi bul <span>→</span></a><a class="btn cizgi-acik" href="#kahveler">Kahvelere göz at</a></div>
-      <ul class="giris-veri"><li><b>8</b><span class="mono">ülke</span></li><li><b>48 sa</b><span class="mono">içinde kapında</span></li><li><b>Salı · Cuma</b><span class="mono">kavurma günleri</span></li></ul>
+      <ul class="giris-veri"><li><b>8</b><span class="kunye">ülke</span></li><li><b>48 sa</b><span class="kunye">içinde kapında</span></li><li><b>Salı · Cuma</b><span class="kunye">kavurma günleri</span></li></ul>
     </div>
     <div class="etiket-sahne">
       <svg class="sicim" viewBox="0 0 220 200" aria-hidden="true"><path d="M110 196 C 118 150, 160 120, 150 70 S 190 10, 230 -6"/></svg>
@@ -45,33 +45,33 @@
       <div class="etiket-golge">
       <article class="etiket" id="etiket">
         <span class="delik" aria-hidden="true"></span>
-        <div class="et-ust mono"><span>Kavrum · Parti</span><b id="et-no">#0412</b></div>
+        <div class="et-ust kunye"><span>Kavrum · Parti</span><b id="et-no">#0412</b></div>
         <h2 id="et-ad">Guji Hambela</h2>
         <dl class="et-veri" id="et-veri"></dl>
-        <div class="et-kv"><span class="mono">Kavurma</span><div class="kv-bar"><i id="et-kv"></i></div><b class="mono" id="et-kv-ad">Açık</b></div>
-        <div class="et-alt"><span class="mono">Kavrulalı</span><b id="et-sure">—</b></div>
+        <div class="et-kv"><span class="kunye">Kavurma</span><div class="kv-bar"><i id="et-kv"></i></div><b class="kunye" id="et-kv-ad">Açık</b></div>
+        <div class="et-alt"><span class="kunye">Kavrulalı</span><b id="et-sure">—</b></div>
         <div class="damga" id="damga"><small>Kavruldu</small><b id="damga-t">—</b><small>Kadıköy</small></div>
         <div class="et-nav"><div class="et-nokta" id="et-nokta"></div><button id="et-incele">Bu partiyi incele →</button></div>
       </article>
       </div>
     </div>
   </div>
-  <a class="asagi mono" href="#tat">Kaydır <span></span></a>
+  <a class="asagi kunye" href="#tat">Kaydır <span></span></a>
 </section>
 
 <div class="kayan" aria-hidden="true"><div id="kayan"></div></div>
 
 <!-- 1. TAT PROFİLİ -->
 <section class="bolum tat kagit" id="tat">
-  <div class="bb"><div class="bb-ust mono"><span>01</span><span>Tat profili</span></div><h2>Dört soru,<br><em>tek fincan.</em></h2><p>Cevap verdikçe tat haritan şekillenir. Sonunda sana en yakın çekirdeği, menşeini ve kavurma derecesini öneririz.</p></div>
+  <div class="bb"><div class="bb-ust kunye"><span>Tat profili</span></div><h2>Hangi kahve<br><em>sana göre?</em></h2><p>Cevap verdikçe tat haritan şekillenir. Sonunda sana en yakın çekirdeği, menşeini ve kavurma derecesini öneririz.</p></div>
   <div class="tat-izgara">
     <div class="quiz" id="quiz">
       <div class="q-adim" id="q-adim"></div>
       <div class="q-govde" id="q-govde"></div>
-      <div class="q-alt"><button class="q-geri" id="q-geri">← Geri</button><span class="mono" id="q-sayac">01 / 04</span></div>
+      <div class="q-alt"><button class="q-geri" id="q-geri">← Geri</button><span class="kunye" id="q-sayac">01 / 04</span></div>
     </div>
     <div class="radar-kart" id="radar-kart">
-      <div class="radar-ust"><span class="mono" id="radar-baslik">Ön eşleşme</span><div class="lejant mono"><span><i class="l1"></i>Senin profilin</span><span><i class="l2"></i>Eşleşen kahve</span></div></div>
+      <div class="radar-ust"><span class="kunye" id="radar-baslik">Ön eşleşme</span><div class="lejant kunye"><span><i class="l1"></i>Senin profilin</span><span><i class="l2"></i>Eşleşen kahve</span></div></div>
       <div class="radar" id="radar"></div>
       <div class="eslesme" id="eslesme"></div>
       <div class="muhur" id="muhur" aria-hidden="true">Senin<br>kahven</div>
@@ -81,18 +81,18 @@
 
 <!-- 2. ÖĞÜTME SEÇİCİ -->
 <section class="bolum ogutme" id="ogutme">
-  <div class="bb acik"><div class="bb-ust mono"><span>02</span><span>Öğütme seçici</span></div><h2>Nasıl demliyorsun?<br><em>Gerisi bizde.</em></h2><p>Demleme yöntemini seç, öğütmeyi görerek anla. Seçimin tüm kahvelerde ve kutunda ön seçili gelir.</p></div>
+  <div class="bb acik"><div class="bb-ust kunye"><span>Öğütme seçici</span></div><h2>Nasıl demliyorsun?<br><em>Gerisi bizde.</em></h2><p>Demleme yöntemini seç, öğütmeyi görerek anla. Seçimin tüm kahvelerde ve kutunda ön seçili gelir.</p></div>
   <div class="og-yontem" id="og-yontem" role="radiogroup" aria-label="Demleme yöntemi"></div>
   <div class="og-izgara">
     <div class="tepsi-sahne">
       <div class="tepsi" id="tepsi" aria-hidden="true"></div>
-      <span class="tepsi-et mono" id="tepsi-et">Bütün çekirdek</span>
+      <span class="tepsi-et kunye" id="tepsi-et">Bütün çekirdek</span>
     </div>
     <div class="og-panel">
-      <span class="mono" id="og-kod">06 / 06</span>
+      <span class="kunye" id="og-kod">06 / 06</span>
       <h3 id="og-ad">Çekirdek</h3>
       <p id="og-not"></p>
-      <div class="og-olcek"><div class="og-cizgi"><i id="og-imlec"></i></div><div class="og-etiket mono"><span>Pudra</span><span>İnce</span><span>Orta</span><span>İri</span><span>Bütün</span></div></div>
+      <div class="og-olcek"><div class="og-cizgi"><i id="og-imlec"></i></div><div class="og-etiket kunye"><span>Pudra</span><span>İnce</span><span>Orta</span><span>İri</span><span>Bütün</span></div></div>
       <dl class="og-veri" id="og-veri"></dl>
       <div class="og-alt">
         <div class="og-foto"><img id="og-foto" src="f/p9.webp" alt="Demleme yöntemi fotoğrafı"></div>
@@ -104,7 +104,7 @@
 
 <!-- 3. KAVURMA ÖLÇEĞİ + KAHVELER -->
 <section class="bolum kavurma kagit" id="kavurma">
-  <div class="bb"><div class="bb-ust mono"><span>03</span><span>Kavurma ölçeği</span></div><h2>Açıktan koyuya,<br><em>kaydır ve tat.</em></h2><p>Derece değiştikçe çekirdeğin rengi, sıcaklık eğrisi ve tat notaları değişir. Aşağıdaki kahveler de seçtiğin dereceye göre anında süzülür.</p></div>
+  <div class="bb"><div class="bb-ust kunye"><span>Kavurma ölçeği</span></div><h2>Açıktan koyuya,<br><em>kaydır ve tat.</em></h2><p>Derece değiştikçe çekirdeğin rengi, sıcaklık eğrisi ve tat notaları değişir. Aşağıdaki kahveler de seçtiğin dereceye göre anında süzülür.</p></div>
   <div class="kv-izgara">
     <div class="kv-sahne">
       <svg class="kv-halka" id="kv-halka" viewBox="0 0 300 300" aria-hidden="true"><defs><path id="kv-yol" d="M150,150 m-128,0 a128,128 0 1,1 256,0 a128,128 0 1,1 -256,0"/></defs><text><textPath href="#kv-yol" id="kv-halka-yazi">KAVURMA ÖLÇEĞİ</textPath></text></svg>
@@ -122,12 +122,12 @@
     </div>
     <div class="kv-panel">
       <div class="kv-ust">
-        <div class="kv-isim"><span class="mono">Kavurma derecesi</span><h3 id="kv-ad">Orta</h3><span class="mono" id="kv-en">City+</span></div>
+        <div class="kv-isim"><span class="kunye">Kavurma derecesi</span><h3 id="kv-ad">Orta</h3><span class="kunye" id="kv-en">City+</span></div>
         <div class="kv-okuma">
-          <div><span class="mono">Sıcaklık</span><b id="kv-sicak">—</b></div>
-          <div><span class="mono">Süre</span><b id="kv-sure">—</b></div>
-          <div><span class="mono">Gelişim</span><b id="kv-gel">—</b></div>
-          <div><span class="mono">Agtron</span><b id="kv-agtron">—</b></div>
+          <div><span class="kunye">Sıcaklık</span><b id="kv-sicak">—</b></div>
+          <div><span class="kunye">Süre</span><b id="kv-sure">—</b></div>
+          <div><span class="kunye">Gelişim</span><b id="kv-gel">—</b></div>
+          <div><span class="kunye">Agtron</span><b id="kv-agtron">—</b></div>
         </div>
       </div>
       <div class="kv-kaydir">
@@ -135,16 +135,16 @@
         <div class="kv-cekirdekler" id="kv-cekirdekler"></div>
       </div>
       <svg class="egri" id="egri" viewBox="0 0 360 170" aria-label="Kavurma sıcaklık eğrisi"></svg>
-      <div class="kv-tat-bas mono">Bu derecede öne çıkan notalar</div>
+      <div class="kv-tat-bas kunye">Bu derecede öne çıkan notalar</div>
       <div class="kv-tat" id="kv-tat"></div>
     </div>
   </div>
 
   <div class="katalog" id="kahveler">
     <div class="kt-ust">
-      <div><span class="mono">[ Kahveler ]</span><h2>Bu hafta <em>tamburdan çıkanlar</em></h2></div>
+      <div><span class="kunye">Kahveler</span><h2>Bu hafta <em>tamburdan çıkanlar</em></h2></div>
       <div class="kt-filtre">
-        <span class="mono" id="kt-sonuc">12 kahve</span>
+        <span class="kunye" id="kt-sonuc">12 kahve</span>
         <button class="cip turuncu" id="kt-tumu" hidden>Filtreyi kaldır ✕</button>
         <a class="cip" href="#ogutme" id="kt-ogutme">Öğütme: Çekirdek</a>
       </div>
@@ -155,10 +155,10 @@
 
 <!-- 4. KENDİ KUTUNU YAP -->
 <section class="bolum kutu-b" id="kutu">
-  <div class="bb"><div class="bb-ust mono"><span>04</span><span>Kendi kutunu yap</span></div><h2>Kutunu doldur,<br><em>%15'e kadar kazan.</em></h2><p>250 g'lık paketlerden 3 ya da 4 tane seç. Abone olursan her teslimatta %10 daha az ödersin; istediğin zaman durdurursun.</p></div>
+  <div class="bb"><div class="bb-ust kunye"><span>Kendi kutunu yap</span></div><h2>Kutunu doldur,<br><em>%15'e kadar kazan.</em></h2><p>250 g'lık paketlerden 3 ya da 4 tane seç. Abone olursan her teslimatta %10 daha az ödersin; istediğin zaman durdurursun.</p></div>
   <div class="kutu-izgara">
     <div class="kutu-secim">
-      <div class="ks-ust"><span class="mono">Paket seç · 250 g</span><span class="mono" id="ks-bilgi">0 / 4 seçildi</span></div>
+      <div class="ks-ust"><span class="kunye">Paket seç · 250 g</span><span class="kunye" id="ks-bilgi">0 / 4 seçildi</span></div>
       <div class="ks-liste" id="ks-liste"></div>
     </div>
     <div class="kutu-sahne">
@@ -168,9 +168,9 @@
         <div class="kutu-ic"></div>
         <div class="kutu-bos" id="kutu-bos"><span>1</span><span>2</span><span>3</span><span>4</span></div>
         <div class="kutu-yuva" id="kutu-yuva"></div>
-        <div class="kutu-on"><span class="ko-marka">kavrum</span><span class="mono ko-alt">Kendi kutun · Taze kavrum</span><b class="ko-sayi" id="kutu-sayi">0/4</b></div>
+        <div class="kutu-on"><span class="ko-marka">kavrum</span><span class="kunye ko-alt">Kendi kutun · Taze kavrum</span><b class="ko-sayi" id="kutu-sayi">0/4</b></div>
       </div>
-      <p class="kutu-ipucu mono">Paketi çıkarmak için üzerine dokun</p>
+      <p class="kutu-ipucu kunye">Paketi çıkarmak için üzerine dokun</p>
     </div>
     <div class="kutu-kontrol">
       <div class="kademe" id="kademe"></div>
@@ -178,7 +178,7 @@
         <div class="seg" id="seg" role="radiogroup" aria-label="Teslimat sıklığı"><button data-s="0" class="on">Tek seferlik</button><button data-s="14">2 haftada bir</button><button data-s="28">4 haftada bir</button><i class="seg-ray"></i></div>
         <div class="takvim" id="takvim"></div>
       </div>
-      <div class="kutu-og"><span class="mono">Öğütme</span><div class="og-mini" id="kutu-ogutme"></div></div>
+      <div class="kutu-og"><span class="kunye">Öğütme</span><div class="og-mini" id="kutu-ogutme"></div></div>
       <div class="kutu-ozet" id="kutu-ozet"></div>
       <button class="btn turuncu tam" id="kutu-ekle" disabled>Kutuyu sepete ekle</button>
     </div>
@@ -187,7 +187,7 @@
 
 <!-- 5. ÇAY RAFI -->
 <section class="bolum cay" id="cay">
-  <div class="bb acik"><div class="bb-ust mono"><span>05</span><span>Çay rafı</span></div><h2>Yapraktan<br><em>demliğe.</em></h2><p>Rize'nin ilk hasadından Alishan'ın yüksek bahçelerine. Her çayın demleme sıcaklığı ve süresi etiketinde.</p></div>
+  <div class="bb acik"><div class="bb-ust kunye"><span>Çay rafı</span></div><h2>Yapraktan<br><em>demliğe.</em></h2><p>Rize'nin ilk hasadından Alishan'ın yüksek bahçelerine. Her çayın demleme sıcaklığı ve süresi etiketinde.</p></div>
   <div class="raf" id="raf"></div>
   <div class="raf-ok"><button class="ok" id="raf-geri" aria-label="Önceki çaylar">←</button><button class="ok" id="raf-ileri" aria-label="Sonraki çaylar">→</button></div>
 </section>
@@ -196,24 +196,24 @@
 <section class="hane" id="hane">
   <img class="hane-bg" src="f/w1.webp" alt="Açık renk beton üzerinde kepçe ve çuvaldan dökülen kahve çekirdekleri">
   <div class="hane-ic">
-    <span class="mono">[ Kavurmahane · Moda, Kadıköy ]</span>
+    <span class="kunye">Kavurmahane · Moda, Kadıköy</span>
     <h2>12 kiloluk tambur,<br><em>sabah 07:00.</em></h2>
     <p>Her Salı ve Cuma sabahı küçük partiler halinde kavuruyoruz. Her paketin üzerinde parti numarası ve kavurma tarihi yazar; en iyi lezzet için 4 hafta içinde içmeni öneririz.</p>
     <div class="sayaclar" id="sayaclar">
-      <div><b data-n="2">2</b><span class="mono">kavurma günü / hafta</span></div>
-      <div><b data-n="12">12</b><span class="mono">kg'lık tambur</span></div>
-      <div><b data-n="8">8</b><span class="mono">kahve ülkesi</span></div>
-      <div><b data-n="48">48</b><span class="mono">saatte kapında</span></div>
+      <div><b data-n="2">2</b><span class="kunye">kavurma günü / hafta</span></div>
+      <div><b data-n="12">12</b><span class="kunye">kg'lık tambur</span></div>
+      <div><b data-n="8">8</b><span class="kunye">kahve ülkesi</span></div>
+      <div><b data-n="48">48</b><span class="kunye">saatte kapında</span></div>
     </div>
   </div>
 </section>
 
 <footer class="alt">
   <div class="alt-ust">
-    <div class="alt-kol"><span class="mono">Mağaza</span><a href="#kahveler">Kahveler</a><a href="#cay">Çaylar</a><a href="#kutu">Kendi kutun</a><a href="#tat">Tat profili</a></div>
-    <div class="alt-kol"><span class="mono">Yardım</span><a href="#ogutme">Öğütme rehberi</a><a href="#kavurma">Kavurma ölçeği</a><span>Kargo ve iade</span><span>Abonelik yönetimi</span></div>
-    <div class="alt-kol"><span class="mono">Kavurmahane</span><span>Moda, Kadıköy · İstanbul</span><span>Salı ve Cuma 07:00 kavurma</span><span>merhaba@kavrum.com.tr</span></div>
-    <div class="alt-kol sag"><span class="mono">750 TL üzeri ücretsiz kargo · Kavrulduğu gün kargoda · Kapıda ödeme</span><a class="lab mono" href="../../" target="_top">E-Ticaret Lab tasarımıdır ↗</a></div>
+    <div class="alt-kol"><span class="kunye">Mağaza</span><a href="#kahveler">Kahveler</a><a href="#cay">Çaylar</a><a href="#kutu">Kendi kutun</a><a href="#tat">Tat profili</a></div>
+    <div class="alt-kol"><span class="kunye">Yardım</span><a href="#ogutme">Öğütme rehberi</a><a href="#kavurma">Kavurma ölçeği</a><span>Kargo ve iade</span><span>Abonelik yönetimi</span></div>
+    <div class="alt-kol"><span class="kunye">Kavurmahane</span><span>Moda, Kadıköy · İstanbul</span><span>Salı ve Cuma 07:00 kavurma</span><span>merhaba@kavrum.com.tr</span></div>
+    <div class="alt-kol sag"><span class="kunye">750 TL üzeri ücretsiz kargo · Kavrulduğu gün kargoda · Kapıda ödeme</span><a class="lab kunye" href="../../" target="_top">E-Ticaret Lab tasarımıdır ↗</a></div>
   </div>
   <div class="alt-dev" aria-hidden="true">kavrum</div>
 </footer>
@@ -228,6 +228,6 @@
 </aside>
 <div class="bildirim" id="bildirim" role="status"></div>
 
-<script src="kavrum.js?v=1"></script>
+<script src="kavrum.js?v=2"></script>
 </body>
 </html>

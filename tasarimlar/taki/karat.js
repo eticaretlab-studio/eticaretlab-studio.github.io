@@ -5,7 +5,6 @@
   const tl = (n) => Math.round(n).toLocaleString("tr-TR") + " TL";
   const sayi = (n, d = 1) => n.toLocaleString("tr-TR", { minimumFractionDigits: d, maximumFractionDigits: d });
   const sinir = (v, a, b) => Math.max(a, Math.min(b, v));
-  const mobil = () => innerWidth <= 820;
   const fareVar = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -36,6 +35,8 @@
   const U = (id) => URUN.find((u) => u.id === id);
   const OLCU = { Kolye: { liste: [40, 45, 50], vars: 45 }, Bileklik: { liste: [16, 17, 18], vars: 17 } };
   const YUZUK_OLCU = Array.from({ length: 19 }, (_, i) => i + 6);
+  // Yüzük ölçü rehberi: TR ölçü = parmak çevresi (mm) − 40
+  const REHBER = [8, 10, 12, 14, 16, 18, 20, 22].map((tr) => { const c = tr + 40; return { tr, c, cap: c / Math.PI, abd: Math.round(((c - 36.5) / 2.55) * 2) / 2 }; });
 
   // Fotoğraflardaki parlak noktalar (yüzde). PIL ile tespit edildi.
   const PARILTI = {
@@ -90,7 +91,6 @@
     if (bas === hedef) el.textContent = bicim(hedef);
     else requestAnimationFrame(adim);
   }
-  const aralikBoya = (r) => r.style.setProperty("--p", ((r.value - r.min) / (r.max - r.min)) * 100 + "%");
   const sallaAnim = (el) => el && el.animate([{ transform: "translateX(0)" }, { transform: "translateX(-6px)" }, { transform: "translateX(6px)" }, { transform: "translateX(0)" }], { duration: 360 });
   const gorunurluk = new Map();
   const io = new IntersectionObserver((es) => es.forEach((e) => gorunurluk.set(e.target, e.isIntersecting)), { rootMargin: "80px" });
@@ -500,7 +500,7 @@
     return s;
   }
   function filtreCiz() {
-    $("#filtre").innerHTML = KATS.map((k) => `<button type="button" data-k="${k}" class="${k === kat ? "on" : ""}">${k}<sup>${k === "Tümü" ? URUN.length : URUN.filter((u) => u.kat === k).length}</sup></button>`).join("") + `<span class="olcu-bilgi">${tercihOlcu ? `Kayıtlı yüzük ölçün · TR ${tercihOlcu}` : "Yüzük ölçünü bilmiyor musun? Aşağıda ölç"}</span>`;
+    $("#filtre").innerHTML = KATS.map((k) => `<button type="button" data-k="${k}" class="${k === kat ? "on" : ""}">${k}<sup>${k === "Tümü" ? URUN.length : URUN.filter((u) => u.kat === k).length}</sup></button>`).join("") + `<span class="olcu-bilgi">${tercihOlcu ? `Kayıtlı yüzük ölçün · TR ${tercihOlcu}` : "Yüzük ölçü rehberi ürün sayfasında"}</span>`;
   }
   function kartHTML(u, i) {
     const m = kartMetal[u.id] || u.taban;
@@ -612,7 +612,8 @@
           <div class="seg" id="up-ayar"><i></i><button type="button" data-ayar="14">14K</button><button type="button" data-ayar="18">18K</button></div></div>
         <div class="up-satir"><div class="secici-bas"><span class="etiket">${olcuBaslik}</span><span class="secici-deger" id="up-olcu-ad"></span></div>
           <div class="olcu-ray" id="up-olcu">${olculer ? olculer.map((o) => `<button type="button" data-o="${o}" class="${yz && o === tercihOlcu ? "tercih" : ""}">${o}${yz ? "" : " cm"}</button>`).join("") : `<span class="tek">Tek ölçü · ayarlanabilir kilit</span>`}</div>
-          ${yz ? `<button type="button" class="metin-btn" data-olcer style="margin:6px 0 0">Ölçümü bilmiyorum → Yüzük ölçer</button>` : ""}
+          ${yz ? `<button type="button" class="metin-btn rehber-ac" data-rehber aria-expanded="false" aria-controls="olcu-rehber" style="margin:6px 0 0">Yüzük ölçü rehberi</button>
+          <div class="rehber-alan" id="olcu-rehber"><div><table class="rehber"><thead><tr><th>TR ölçü</th><th>Çevre</th><th>İç çap</th><th>ABD</th></tr></thead><tbody>${REHBER.map((r) => `<tr data-ro="${r.tr}"><td>${r.tr}</td><td>${r.c} mm</td><td>${sayi(r.cap)} mm</td><td>${sayi(r.abd, r.abd % 1 ? 1 : 0)}</td></tr>`).join("")}</tbody></table><p class="rehber-not">Parmağının çevresini ince bir iple ölç: çevre (mm) − 40 = TR ölçün. Arada kalırsan büyük olanı seç.</p></div></div>` : ""}
         </div>
         <label class="kazima"><input type="checkbox" id="up-kazima"><span class="anahtar"></span><span>Kişisel kazıma<small>+200 TL</small></span></label>
         <div class="kazima-alan" id="kazima-alan"><div><input id="up-yazi" maxlength="14" placeholder="Ör. E & D · 14.02" autocomplete="off"><div class="kz-bant" id="kz-bant"><span id="kz-yazi">E & D · 14.02</span></div></div></div>
@@ -634,6 +635,7 @@
     $$("#up-ayar button").forEach((b) => b.classList.toggle("on", +b.dataset.ayar === ayar));
     segGuncelle($("#up-ayar"));
     $$("#up-olcu button").forEach((b) => b.classList.toggle("on", +b.dataset.o === olcu));
+    $$("#olcu-rehber [data-ro]").forEach((r) => r.classList.toggle("on", +r.dataset.ro === olcu));
     $("#up-olcu-ad").textContent = olcu ? (yz ? `TR ${olcu} · iç çap ${sayi((olcu + 40) / Math.PI)} mm` : `${olcu} cm`) : yz || OLCU[u.kat] ? "Seçilmedi" : "";
     $("#kz-bant").className = "kz-bant " + metal;
     $("#up-ekle").textContent = `Sepete ekle · ${tl(f)}`;
@@ -646,12 +648,17 @@
     const mb = e.target.closest("#up-metal button"); if (mb) { pen.metal = mb.dataset.metal; penGuncelle(); return; }
     const ab = e.target.closest("#up-ayar button"); if (ab) { pen.ayar = +ab.dataset.ayar; penGuncelle(); return; }
     const ob = e.target.closest("#up-olcu button"); if (ob) { pen.olcu = +ob.dataset.o; penGuncelle(); return; }
-    if (e.target.closest("[data-olcer]")) { penKapat(); $("#olcer").scrollIntoView({ behavior: "smooth" }); return; }
+    const rb = e.target.closest("[data-rehber]");
+    if (rb) { const ac = rb.getAttribute("aria-expanded") !== "true"; rb.setAttribute("aria-expanded", ac); $("#olcu-rehber").classList.toggle("acik", ac); return; }
+    const ro = e.target.closest("[data-ro]");
+    if (ro) { pen.olcu = +ro.dataset.ro; penGuncelle(); const ray = $("#up-olcu"), on = $("#up-olcu .on"); if (ray && on) ray.scrollTo({ left: on.offsetLeft - ray.clientWidth / 2 + on.offsetWidth / 2, behavior: "smooth" }); return; }
     if (e.target.closest("#up-ekle")) {
       const { u, metal, ayar, olcu, kazima } = pen, yazi = pen.yazi.trim();
       if ((u.kat === "Yüzük" || OLCU[u.kat]) && !olcu) { bildir("Önce ölçü seç"); sallaAnim($("#up-olcu")); return; }
       if (kazima && !yazi) { bildir("Kazınacak yazıyı gir"); $("#up-yazi").focus(); return; }
       sepeteEkle({ key: `${u.id}-${metal}-${ayar}-${olcu || ""}-${kazima ? yazi : ""}`, ad: u.ad, alt: altYazi(u, metal, ayar, olcu, kazima ? yazi : ""), f: fiyat(u, metal, ayar, kazima ? 200 : 0), img: u.img, fx: u.fx, fy: u.fy }, $("#up-img"));
+      // Seçilen yüzük ölçüsü hatırlanır: koleksiyonda hızlı eklemede hazır gelir
+      if (u.kat === "Yüzük" && olcu !== tercihOlcu) { tercihOlcu = olcu; setTimeout(izgaraCiz, 600); }
       setTimeout(() => { penKapat(); sepetAc(); }, 560);
     }
   });
@@ -806,78 +813,6 @@
   };
   teslimGuncelle(); hdGuncelle();
 
-  // ---------- 5. YÜZÜK ÖLÇER ----------
-  const KART = { uzun: 85.6, kisa: 53.98 };
-  const olS = $("#ol-sahne"), kalib = $("#kalib"), capR = $("#cap");
-  let pxmm = (() => { try { const v = parseFloat(localStorage.getItem("karat-pxmm")); if (v > 1.5 && v < 12) return v; } catch (_) {} return mobil() ? 5.6 : 3.9; })();
-  const dikey = () => olS.clientWidth < 520;
-  function kalibSinir() {
-    const enMm = dikey() ? KART.kisa : KART.uzun;
-    const max = Math.max(2.6, Math.min((olS.clientWidth - 36) / enMm, 9));
-    kalib.min = 2.2; kalib.max = max.toFixed(2);
-    pxmm = sinir(pxmm, 2.2, max);
-  }
-  function kalibCiz() {
-    const dk = dikey();
-    olS.classList.toggle("dikey", dk);
-    const en = (dk ? KART.kisa : KART.uzun) * pxmm, boy = (dk ? KART.uzun : KART.kisa) * pxmm;
-    const kc = $("#kart-cerceve");
-    kc.style.width = en.toFixed(1) + "px"; kc.style.height = boy.toFixed(1) + "px";
-    $("#kc-en").textContent = (dk ? "54" : "85,6") + " mm";
-    $("#kc-boy").textContent = (dk ? "85,6" : "54") + " mm";
-    olS.style.setProperty("--pxmm", pxmm.toFixed(3));
-    olS.style.minHeight = Math.round(Math.max(mobil() ? 540 : 580, boy + 110)) + "px";
-    kalib.value = pxmm; aralikBoya(kalib);
-    $("#kalib-deger").textContent = sayi(pxmm, 2) + " px/mm";
-    halkaCiz();
-  }
-  const SK = Array.from({ length: 25 }, (_, i) => i + 6);
-  $("#ol-skala").innerHTML = `<div>${SK.map((n) => `<span data-n="${n}">${n}</span>`).join("")}</div>`;
-  const trOlcu = () => Math.round(Math.PI * +capR.value - 40);
-  function halkaCiz() {
-    const d = +capR.value, cevre = Math.PI * d, tr = Math.round(cevre - 40), abd = Math.round(((cevre - 36.5) / 2.55) * 2) / 2;
-    const h = $("#halka-olcu"); h.style.width = h.style.height = (d * pxmm).toFixed(1) + "px";
-    $("#halka-mm").textContent = sayi(d) + " mm";
-    $("#ol-tr").textContent = tr;
-    $("#ol-cap").textContent = sayi(d) + " mm";
-    $("#ol-cevre").textContent = sayi(cevre) + " mm";
-    $("#ol-abd").textContent = sayi(abd, abd % 1 ? 1 : 0);
-    $("#cap-deger").textContent = sayi(d) + " mm";
-    aralikBoya(capR);
-    const i = SK.indexOf(sinir(tr, 6, 30));
-    $$("#ol-skala span").forEach((s) => s.classList.toggle("on", +s.dataset.n === tr));
-    $("#ol-skala > div").style.transform = `translateX(${-(i * 36 + 18)}px)`;
-    const cmm = sinir(Math.floor((olS.clientWidth - 70) / pxmm / 10) * 10, 10, 40);
-    $("#cetvel-cizgi").style.width = (cmm * pxmm).toFixed(1) + "px";
-    $("#cetvel-son").textContent = cmm + " mm";
-  }
-  function olAdim(n) {
-    $$("#ol-sekme button").forEach((b) => b.classList.toggle("on", +b.dataset.ol === n));
-    $$(".ol-icerik").forEach((x) => x.classList.toggle("on", +x.dataset.ol === n));
-    $("#ol-kart-alan").classList.toggle("on", n === 1);
-    $("#ol-halka-alan").classList.toggle("on", n === 2);
-    $("#ol-not").textContent = n === 1 ? "Ekrana dik bak, kartı ekrana tam yasla" : "Yüzüğü ekrana yatır, iç kenarı çizgiye oturt";
-  }
-  const pxAyarla = (v) => { pxmm = sinir(v, +kalib.min, +kalib.max); kalibCiz(); };
-  kalib.addEventListener("input", () => pxAyarla(+kalib.value));
-  $("#kalib-eksi").onclick = () => pxAyarla(pxmm - 0.02);
-  $("#kalib-arti").onclick = () => pxAyarla(pxmm + 0.02);
-  $("#kalib-tamam").onclick = () => { try { localStorage.setItem("karat-pxmm", pxmm.toFixed(3)); } catch (_) {} olAdim(2); bildir("Ekran kalibre edildi · şimdi yüzüğünü koy"); };
-  $("#kalib-atla").onclick = () => { olAdim(2); bildir("Tahmini ölçek kullanılıyor · sonuç bir ölçü sapabilir"); };
-  const capAyarla = (v) => { capR.value = sinir(Math.round(v * 10) / 10, 14, 23); halkaCiz(); };
-  capR.addEventListener("input", halkaCiz);
-  $("#cap-eksi").onclick = () => capAyarla(+capR.value - 0.1);
-  $("#cap-arti").onclick = () => capAyarla(+capR.value + 0.1);
-  $("#ol-geri").onclick = () => olAdim(1);
-  $("#ol-sekme").addEventListener("click", (e) => { const b = e.target.closest("[data-ol]"); if (b) olAdim(+b.dataset.ol); });
-  $("#ol-kaydet").onclick = () => {
-    tercihOlcu = trOlcu();
-    izgaraCiz(); katSec("Yüzük");
-    bildir(`TR ${tercihOlcu} ölçün kaydedildi · yüzüklerde ön seçili`);
-    setTimeout(() => $("#koleksiyon").scrollIntoView({ behavior: "smooth" }), 450);
-  };
-  kalibSinir(); kalibCiz();
-
   // ---------- GENEL OLAYLAR ----------
   addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
@@ -888,7 +823,6 @@
     isikOlc(); tozBoyut();
     lupOlc(); if (!lAktif) { lupPark(); lx = ltx; ly = lty; } lupYaz();
     $$(".seg").forEach(segGuncelle);
-    kalibSinir(); kalibCiz();
   }
   let rt;
   addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(boyutla, 120); });

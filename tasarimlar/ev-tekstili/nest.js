@@ -131,18 +131,6 @@
     ],
   };
 
-  const YATAK = {
-    tek: { ad: "Tek kişilik", w: 100, l: 200, nw: 160, nl: 220, duz: [160, 240], dahil: 1, min: 1, max: 2, vars: 1, taban: 990 },
-    cift: { ad: "Çift kişilik", w: 160, l: 200, nw: 200, nl: 220, duz: [240, 260], dahil: 2, min: 1, max: 4, vars: 2, taban: 1390 },
-    king: { ad: "King size", w: 180, l: 200, nw: 240, nl: 220, duz: [260, 280], dahil: 2, min: 1, max: 6, vars: 4, taban: 1690 },
-  };
-  const KSET = [
-    { ad: "Ranforce", not: "Günlük kullanım, dayanıklı · 144 TC", k: 1, et: "Taban" },
-    { ad: "Pamuk saten", not: "İpeksi dokunuş, mat parlaklık · 300 TC", k: 1.3, et: "+%30" },
-    { ad: "Yıkanmış keten", not: "Nefes alır, doğal kırışık · %100 keten", k: 1.7, et: "+%70" },
-  ];
-  const SRENK = [{ ad: "Kar beyazı", k: "#F4F1EA" }, { ad: "Yulaf", k: "#DCCBB0" }, { ad: "Adaçayı", k: "#AEBAA0" }, { ad: "Kiremit", k: "#CB8B6C" }];
-
   // ---------- YARDIMCILAR ----------
   const img = (v, cls = "", alt = "") => `<img class="zg ${cls}" src="f/${v.i}.webp" alt="${alt}" loading="lazy" draggable="false" style="object-position:${v.p || "50% 50%"};transform-origin:${v.p || "50% 50%"};--z:${v.z || 1}">`;
   const kirp = (src, x, y, z = 3, cA = 1, iA = 1.5) => {
@@ -279,7 +267,7 @@
     $$("#oda-noktalar .nokta").forEach((n) => n.classList.toggle("on", +n.dataset.j === j));
     $$("#oda-liste .ol").forEach((r) => r.classList.toggle("isik", +r.dataset.j === j));
     kart.innerHTML = `<button class="kapat" data-okapat aria-label="Kartı kapat">✕</button>
-      <div class="ok-ust"><i class="kr" style="${odaKirp(j)}"></i><div><span class="mono">${String(j + 1).padStart(2, "0")} · ${p.kat}</span><b>${p.ad}</b><small>${p.renk}</small><span class="ok-f">${tl(odaFiyat(j))}</span></div></div>
+      <div class="ok-ust"><i class="kr" style="${odaKirp(j)}"></i><div><span class="etiket">${p.kat}</span><b>${p.ad}</b><small>${p.renk}</small><span class="ok-f">${tl(odaFiyat(j))}</span></div></div>
       ${O.length > 1 ? `<div class="ok-olcu">${O.map((x, k) => `<button data-os="${k}" class="${k === si ? "on" : ""}">${x.ad}${x.cm ? `<small>${x.cm}</small>` : ""}</button>`).join("")}</div>` : `<div class="ok-olcu tek"><span>Ölçü · ${etiket(O[0])}</span></div>`}
       <div class="ok-al"><button class="btn koyu" data-oekle>Sepete ekle</button>${p.u ? `<button class="btn cizgi" data-oincele>İncele</button>` : ""}</div>`;
     kart.classList.add("on");
@@ -342,7 +330,7 @@
   // ---------- 2. KOLEKSİYON ----------
   let filtre = "Tümü";
   const renkSec = {};
-  const EDIT = `<a class="uk-edit" href="#olcu"><img src="f/r8.webp" alt="Beyaz kapitone yastıklı yatak" loading="lazy" draggable="false"><div><span class="mono">Ölçü sihirbazı</span><h3>Yatağın kaç santim? <em>Nevresimin ona göre.</em></h3><span class="ok">Ölçünü bul →</span></div></a>`;
+  const EDIT = `<a class="uk-edit" href="#oda"><img src="f/r8.webp" alt="Beyaz kapitone yastıklı yatak" loading="lazy" draggable="false"><div><span class="etiket">Oda seti · %10</span><h3>Odanın tamamı <em>tek dokunuşta sepette.</em></h3><span class="ok">Odaları gez →</span></div></a>`;
   function filtreCiz() {
     $("#filtre").innerHTML = KATLAR.map((k) => `<button role="tab" data-k="${k}" class="${k === filtre ? "on" : ""}" aria-selected="${k === filtre}">${k}<sup>${k === "Tümü" ? URUN.length : URUN.filter((u) => u.kat === k).length}</sup></button>`).join("");
   }
@@ -351,7 +339,7 @@
     return `<article class="uk" data-id="${u.id}" style="animation-delay:${(i % 4) * 90}ms">
       <div class="uk-g">${img(v, "", u.ad)}${u.ind ? `<span class="rz ind">%${u.ind} indirim</span>` : u.rz ? `<span class="rz">${u.rz}</span>` : ""}
         <button class="uk-hizli" data-hizli aria-label="${u.ad} hızlı ekle">${ARTI}<span>Hızlı ekle · ${vo.ad}</span></button></div>
-      <div class="uk-b"><div><span class="mono">${u.kat} · <span data-rad>${v.ad}</span></span><b>${u.ad}</b></div><span class="f">${tl(fiyat(u, u.v))}${u.ind ? `<s>${tl(eski(u, u.v))}</s>` : ""}</span></div>
+      <div class="uk-b"><div><span class="etiket">${u.kat} · <span data-rad>${v.ad}</span></span><b>${u.ad}</b></div><span class="f">${tl(fiyat(u, u.v))}${u.ind ? `<s>${tl(eski(u, u.v))}</s>` : ""}</span></div>
       <div class="renkler">${u.r.length > 1 ? u.r.map((r, j) => `<button data-ri="${j}" class="${j === ri ? "on" : ""}" style="background:${r.k}" aria-label="${r.ad}"></button>`).join("") : `<span style="background:${v.k}" title="${v.ad}"></span>`}</div>
     </article>`;
   }
@@ -407,9 +395,17 @@
     Havlu: [["yika", 40], ["agartmaYok"], ["tambur", 2], ["utuYok"], ["kuruYok"]],
     "Örtü & perde": [["yika", 30], ["agartmaYok"], ["asarak"], ["utu", 1], ["kuruYok"]],
   };
+  const TABLO = {
+    nev: { b: ["Takım", "Yatak", "Nevresim", "Düz çarşaf"], s: [["Tek", "100×200", "160×220", "160×240"], ["Çift", "160×200", "200×220", "240×260"], ["King", "180×200", "240×220", "260×280"]] },
+    kir: { b: ["Ölçü", "Nerede"], s: [["30×50", "Bel yastığı, berjer"], ["45×45", "Standart koltuk"], ["50×50", "Geniş koltuk, yatak"]] },
+    hav: { b: ["Boy", "Ölçü", "Kullanım"], s: [["El", "50×90", "Lavabo, misafir"], ["Banyo", "70×140", "Duş sonrası"], ["Plaj", "90×150", "Plaj, havuz"]] },
+    per: { b: ["Perde (en×boy)", "Pencere eni"], s: [["140×260", "70–90 cm"], ["200×260", "100–130 cm"], ["300×260", "150–200 cm"]] },
+    sal: { b: ["Ölçü", "Nerede"], s: [["130×170", "Koltuk, berjer"], ["150×200", "Yatak ucu, kanepe"]] },
+  };
+  const tabloHTML = (o, sec, acik) => { const t = TABLO[o]; if (!t) return ""; return `<details class="olcu-d"${acik ? " open" : ""}><summary>Ölçü tablosu</summary><table class="olcu-tablo"><thead><tr>${t.b.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${t.s.map((r, i) => `<tr class="${i === sec ? "on" : ""}">${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table><p class="olcu-not">Ölçüler santimetredir.</p></details>`; };
   const pm = { u: null, r: 0, o: 0, adet: 1 };
   function penAc(u, ri) {
-    Object.assign(pm, { u, r: ri, o: u.v, adet: 1 });
+    Object.assign(pm, { u, r: ri, o: u.v, adet: 1, t: false, yeni: true });
     penCiz();
     document.body.classList.add("pen-acik");
     $("#urun-pen").setAttribute("aria-hidden", "false");
@@ -418,18 +414,21 @@
   function penKapat() { document.body.classList.remove("pen-acik"); $("#urun-pen").setAttribute("aria-hidden", "true"); }
   function penCiz() {
     const u = pm.u, v = u.r[pm.r], O = OLCU[u.o], fy = fiyat(u, pm.o);
-    $("#urun-pen").innerHTML = `<div class="up-g">${img(v, "", u.ad)}<span class="mono">${u.kat}</span></div>
+    if (!pm.yeni) { const d = $("#urun-pen .olcu-d"); pm.t = !!(d && d.open); }
+    pm.yeni = false;
+    $("#urun-pen").innerHTML = `<div class="up-g">${img(v, "", u.ad)}<span class="etiket">${u.kat}</span></div>
       <div class="up-b"><button class="kapat" data-kapat aria-label="Pencereyi kapat">✕</button>
-        <span class="mono">Nest · ${u.kat} · ${v.ad}</span><h3>${u.ad}</h3>
+        <span class="etiket">Nest · ${u.kat} · ${v.ad}</span><h3>${u.ad}</h3>
         <span class="yildiz"><b>★ 4,${6 + (u.f % 4)}</b> · ${32 + (u.f % 140)} değerlendirme</span>
         <div class="fiyat">${tl(fy * pm.adet)}${u.ind ? `<s>${tl(eski(u, pm.o) * pm.adet)}</s>` : ""}</div>
         <div class="renkler">${u.r.map((x, i) => `<button data-pr="${i}" class="${i === pm.r ? "on" : ""}" style="background:${x.k}" aria-label="${x.ad}"></button>`).join("")}<span class="up-renk-ad">${v.ad}</span></div>
-        <span class="mono">Ölçü seç</span>
+        <span class="etiket">Ölçü seç</span>
         <div class="olcu-sec">${O.map((o, j) => `<button data-o="${j}" class="${j === pm.o ? "on" : ""}"><b>${o.ad}</b>${o.cm ? `<small>${o.cm} cm</small>` : `<small>cm · ${tl(fiyat(u, j))}</small>`}</button>`).join("")}</div>
         ${O[pm.o].ic ? `<p class="takim-ic">${O[pm.o].ic}</p>` : ""}
         <div class="up-al"><div class="adet"><button data-adet="-1" aria-label="Azalt">−</button><span>${pm.adet}</span><button data-adet="1" aria-label="Artır">+</button></div><button class="btn koyu" data-pekle style="flex:1">Sepete ekle · ${tl(fy * pm.adet)}</button></div>
         <button class="numune-link" data-numune>Kumaşa dokunmak ister misin? Ücretsiz numune iste →</button>
         <details open><summary>Kumaş</summary><p>${u.kumas}</p></details>
+        ${tabloHTML(u.o, pm.o, pm.t)}
         <details><summary>Bakım</summary><div class="bakim">${bakimHTML(BAKIM_KAT[u.kat])}</div></details>
         <details><summary>Kargo ve iade</summary><p>1 iş gününde kargoda. 30 gece boyunca kullan, beğenmezsen ücretsiz iade et. Kapıda ödeme seçeneği var.</p></details>
       </div>`;
@@ -483,7 +482,7 @@
   let ktSec = 2;
   const yelpaze = $("#yelpaze");
   const gosterilen = new Set();
-  yelpaze.innerHTML = KUMAS.map((k, i) => `<button class="yaprak" data-i="${i}" style="--i:${i}" aria-label="${k.ad}, ${k.tur}, ${k.gsm} GSM"><span class="yp-ic" style="clip-path:${ZZY}"><span class="yp-doku" style="background-image:url(f/${k.t}.webp)"></span><span class="yp-et"><b>${k.ad}</b><small>${k.kod} · ${k.gsm} GSM</small></span></span></button>`).join("") + `<span class="perno"></span><span class="yelpaze-ipucu mono">Bir kumaşa dokun · ← → ile gez</span>`;
+  yelpaze.innerHTML = KUMAS.map((k, i) => `<button class="yaprak" data-i="${i}" style="--i:${i}" aria-label="${k.ad}, ${k.tur}, ${k.gsm} GSM"><span class="yp-ic" style="clip-path:${ZZY}"><span class="yp-doku" style="background-image:url(f/${k.t}.webp)"></span><span class="yp-et"><b>${k.ad}</b><small>${k.kod} · ${k.gsm} GSM</small></span></span></button>`).join("") + `<span class="perno"></span><span class="yelpaze-ipucu etiket">Bir kumaşa dokun · ← → ile gez</span>`;
   function yelpazeDiz() {
     const n = KUMAS.length, acik = yelpaze.classList.contains("acik"), ac = mobil() ? 58 : 84;
     $$(".yaprak", yelpaze).forEach((el, i) => {
@@ -528,7 +527,7 @@
     doku.style.backgroundImage = `url(f/${k.t}.webp)`;
     $("#kt-lup").style.backgroundImage = `url(f/${k.t}.webp)`;
     if (!ilk) { serilme(doku, 1400); yeniden(b, "supur"); }
-    $("#kt-ad").innerHTML = `<div><span class="mono">${k.kod} · ${k.tur}</span><h3>${k.ad}</h3></div><span class="ipucu">İmleci gezdir · dokuya yaklaş</span>`;
+    $("#kt-ad").innerHTML = `<div><span class="etiket">${k.kod} · ${k.tur}</span><h3>${k.ad}</h3></div><span class="ipucu">İmleci gezdir · dokuya yaklaş</span>`;
     const p = Math.round(((k.gsm - 150) / (750 - 150)) * 100);
     $("#kt-spek").innerHTML = `
       <div><dt>${IK.iplik}İplik</dt><dd>${k.iplik}</dd></div>
@@ -588,160 +587,7 @@
   $(".gr-kart").addEventListener("click", () => { ktSec = 9; yelpazeDiz(); ktCiz(); });
   yelpazeDiz(); ktCiz(true);
 
-  // ---------- 4. YATAK ÖLÇÜSÜ SİHİRBAZI ----------
-  const sh = { tip: "cift", yastik: 2, yuk: 25, carsaf: "lastikli", kumas: 1, renk: 0, adim: 0 };
-  const svg = $("#yatak-svg");
-  svg.innerHTML = `<defs><pattern id="sh-doku" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="rgba(255,255,255,.22)" stroke-width="2"/></pattern></defs>
-    <rect class="g-golge" rx="18"/><rect class="g-baza" rx="10"/><rect class="g-basluk" rx="6"/><rect class="g-yatak" rx="9"/>
-    <rect class="g-nev" rx="12"/><rect class="g-desen" rx="12"/><rect class="g-kivrim" rx="12"/><rect class="g-dikis" rx="8"/><rect class="g-kontur" rx="9"/>
-    <g class="g-yastiklar">${Array.from({ length: 6 }, () => `<g class="g-yastik"><rect class="d" rx="12"/><rect class="i" rx="8"/></g>`).join("")}</g>
-    <text class="g-sark"></text>
-    ${["gen", "boy", "ngen", "nboy"].map((k) => `<g class="g-olcu${k[0] === "n" ? " nev" : ""}"><line class="oc"/><line class="u1"/><line class="u2"/><text></text></g>`).join("")}`;
-  const S = 1.25, CX = 260, Y0 = 72, NT = 20;
-  const at = (el, o) => { for (const k in o) el.setAttribute(k, typeof o[k] === "number" ? +o[k].toFixed(2) : o[k]); };
-  const kutu = (el, x, y, w, h) => at(el, { x, y, width: Math.max(0, w), height: Math.max(0, h) });
-  const [gGen, gBoy, gNgen, gNboy] = $$(".g-olcu", svg);
-  function olcuCiz(g, x1, y1, x2, y2, metin, dikey) {
-    const [oc, u1, u2] = $$("line", g), t = $("text", g);
-    at(oc, { x1, y1, x2, y2 });
-    if (dikey) { at(u1, { x1: x1 - 6, y1, x2: x1 + 6, y2: y1 }); at(u2, { x1: x2 - 6, y1: y2, x2: x2 + 6, y2 }); }
-    else { at(u1, { x1, y1: y1 - 6, x2: x1, y2: y1 + 6 }); at(u2, { x1: x2, y1: y2 - 6, x2, y2: y2 + 6 }); }
-    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
-    t.textContent = metin;
-    at(t, { x: mx, y: my + 4 });
-    dikey ? t.setAttribute("transform", `rotate(-90 ${mx.toFixed(1)} ${my.toFixed(1)})`) : t.removeAttribute("transform");
-  }
-  function yastikYer(w, n) {
-    const per = w >= 140 ? 2 : 1, px = [], py = [], po = [];
-    for (let i = 0; i < 6; i++) {
-      const row = Math.floor(i / per), col = i % per;
-      let inRow = Math.min(per, n - row * per); if (inRow < 1) inRow = per;
-      const rowW = inRow * 70 + (inRow - 1) * 6;
-      px.push(-rowW / 2 + 35 + Math.min(col, inRow - 1) * 76 + (row % 2 ? 3 : 0));
-      py.push(31 + row * 17);
-      po.push(i < n ? 1 : 0);
-    }
-    return { px, py, po };
-  }
-  function shHedef() { const y = YATAK[sh.tip]; return { w: y.w, nw: y.nw, ...yastikYer(y.w, sh.yastik), renk: SRENK[sh.renk].k }; }
-  function shCiz(c) {
-    const w = c.w * S, l = 200 * S, nw = c.nw * S, nl = 220 * S, x0 = CX - w / 2, nx = CX - nw / 2, ny = Y0 + NT * S;
-    kutu($(".g-golge", svg), x0 - 14, Y0 - 8, w + 28, l + 26);
-    kutu($(".g-baza", svg), x0 - 9, Y0 - 6, w + 18, l + 14);
-    kutu($(".g-basluk", svg), x0 - 14, Y0 - 22, w + 28, 16);
-    kutu($(".g-yatak", svg), x0, Y0, w, l);
-    const nev = $(".g-nev", svg); kutu(nev, nx, ny, nw, nl); nev.style.fill = c.renk;
-    kutu($(".g-desen", svg), nx, ny, nw, nl);
-    kutu($(".g-kivrim", svg), nx, ny, nw, 22 * S);
-    kutu($(".g-dikis", svg), nx + 7, ny + 7, nw - 14, nl - 14);
-    kutu($(".g-kontur", svg), x0, Y0, w, l);
-    $$(".g-yastik", svg).forEach((g, i) => {
-      const pw = 70 * S, ph = 50 * S;
-      g.setAttribute("transform", `translate(${(CX + c.px[i] * S).toFixed(1)} ${(Y0 + c.py[i] * S).toFixed(1)})`);
-      g.style.opacity = c.po[i].toFixed(3);
-      kutu(g.children[0], -pw / 2, -ph / 2, pw, ph);
-      kutu(g.children[1], -pw / 2 + 7, -ph / 2 + 7, pw - 14, ph - 14);
-    });
-    const sag = Math.max(x0 + w, nx + nw);
-    olcuCiz(gGen, x0, Y0 - 40, x0 + w, Y0 - 40, `${Math.round(c.w)} cm`);
-    olcuCiz(gBoy, sag + 24, Y0, sag + 24, Y0 + l, "200 cm", true);
-    olcuCiz(gNgen, nx, ny + nl + 24, nx + nw, ny + nl + 24, `nevresim ${Math.round(c.nw)} cm`);
-    olcuCiz(gNboy, nx - 24, ny, nx - 24, ny + nl, "220 cm", true);
-    const sk = $(".g-sark", svg);
-    at(sk, { x: CX, y: Y0 + l + (ny + nl - Y0 - l) / 2 + 4 });
-    sk.textContent = `yan sarkma ${Math.round((c.nw - c.w) / 2)} cm · ayak ucu ${NT + 20} cm`;
-  }
-  let cur = null, tw = 0;
-  const karistir = (a, b, e) => { const o = {}; for (const k in b) o[k] = Array.isArray(b[k]) ? b[k].map((v, i) => a[k][i] + (v - a[k][i]) * e) : typeof b[k] === "number" ? a[k] + (b[k] - a[k]) * e : b[k]; return o; };
-  function shAnim(cizgiler) {
-    const hedef = shHedef();
-    if (cizgiler) [gGen, gBoy, gNgen, gNboy].forEach((g) => yeniden(g, "ciz"));
-    if (!cur || az) { cur = hedef; shCiz(cur); return; }
-    const bas = cur, t0 = performance.now(), D = 1000;
-    cancelAnimationFrame(tw);
-    const k = (t) => {
-      const p = Math.min(1, (t - t0) / D), e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-      cur = karistir(bas, hedef, e); shCiz(cur);
-      if (p < 1) tw = requestAnimationFrame(k);
-    };
-    tw = requestAnimationFrame(k);
-  }
-  $("#yatak-sec").innerHTML = Object.entries(YATAK).map(([k, y]) => {
-    const w = (y.w / 200) * 46, np = y.w >= 140 ? 2 : 1, pw = 16, top = np * pw + (np - 1) * 2;
-    return `<button data-t="${k}" class="${k === sh.tip ? "on" : ""}" aria-pressed="${k === sh.tip}"><svg viewBox="0 0 62 70"><rect class="y" x="${31 - w / 2}" y="8" width="${w}" height="56" rx="4"/><rect class="n" x="${31 - w / 2 - 3}" y="27" width="${w + 6}" height="40" rx="4"/>${Array.from({ length: np }, (_, i) => `<rect class="p" x="${31 - top / 2 + i * 18}" y="11" width="${pw}" height="10" rx="3"/>`).join("")}</svg><b>${y.ad}</b><small>${y.w}×${y.l} cm</small></button>`;
-  }).join("");
-  $("#kumas-sec").innerHTML = KSET.map((k, i) => `<button data-k="${i}" class="${i === sh.kumas ? "on" : ""}"><span><b>${k.ad}</b><small>${k.not}</small></span><span>${k.et}</span></button>`).join("");
-  $("#set-renk").innerHTML = SRENK.map((r, i) => `<button data-r="${i}" class="${i === sh.renk ? "on" : ""}"><i style="--c:${r.k}"></i>${r.ad}</button>`).join("");
-  function yanCiz() {
-    const h = sh.yuk * 1.3, top = 78 - h, las = sh.carsaf === "lastikli";
-    $("#yan-svg").innerHTML = `<line class="z" x1="6" y1="100" x2="196" y2="100"/><rect class="b" x="16" y="78" width="170" height="16" rx="3"/><rect class="b" x="22" y="94" width="8" height="6"/><rect class="b" x="172" y="94" width="8" height="6"/>
-      <rect class="m" x="18" y="${top}" width="166" height="${h}" rx="6"/>
-      ${las ? `<path class="c" d="M14 ${top + h * 0.78} V${top + 5} Q14 ${top - 3} 22 ${top - 3} H180 Q188 ${top - 3} 188 ${top + 5} V${top + h * 0.78}"/>` : `<path class="c" d="M8 ${top + h + 12} V${top + 4} Q8 ${top - 3} 16 ${top - 3} H186 Q194 ${top - 3} 194 ${top + 4} V${top + h + 12}"/>`}
-      <line class="o" x1="206" y1="${top}" x2="206" y2="78"/><line class="o" x1="202" y1="${top}" x2="210" y2="${top}"/><line class="o" x1="202" y1="78" x2="210" y2="78"/>
-      <text x="210" y="${top - 7}" text-anchor="end">${sh.yuk} cm</text>`;
-  }
-  function yastikIkon() { $("#yastik-ikon").innerHTML = Array.from({ length: sh.yastik }, (_, i) => `<i style="animation-delay:${i * 40}ms"></i>`).join(""); $("#yastik-say").textContent = sh.yastik; }
-  const cepHesap = () => Math.max(20, Math.ceil((sh.yuk + 5) / 5) * 5);
-  function shFiyat() { const y = YATAK[sh.tip], k = KSET[sh.kumas]; return yuvarla(y.taban * k.k + Math.max(0, sh.yastik - y.dahil) * 140 * k.k + (sh.carsaf === "lastikli" ? 60 : 0)); }
-  const yaz = (sel, v) => { const el = $(sel); if (el.textContent !== v) { el.textContent = v; yeniden(el, "tazele"); } };
-  let fGos = 0, fAnim = 0;
-  function fiyatSay(h) {
-    const bas = fGos, t0 = performance.now();
-    cancelAnimationFrame(fAnim);
-    const k = (t) => { const p = az ? 1 : Math.min(1, (t - t0) / 750), e = 1 - Math.pow(1 - p, 3); fGos = bas + (h - bas) * e; $("#sh-fiyat").textContent = tl(fGos); if (p < 1) fAnim = requestAnimationFrame(k); };
-    fAnim = requestAnimationFrame(k);
-  }
-  function shOzet() {
-    const y = YATAK[sh.tip], las = sh.carsaf === "lastikli";
-    yaz("#oz-nev", `${y.nw} × ${y.nl} cm`);
-    $("#oz-carsaf-ad").textContent = las ? "Lastikli çarşaf" : "Düz çarşaf";
-    yaz("#oz-carsaf", las ? `${y.w} × ${y.l} + ${cepHesap()} cm` : `${y.duz[0]} × ${y.duz[1]} cm`);
-    yaz("#oz-yastik", `${sh.yastik} × 50 × 70 cm`);
-    const ek = Math.max(0, sh.yastik - y.dahil);
-    $("#oz-not").textContent = `${KSET[sh.kumas].ad} · ${SRENK[sh.renk].ad}${ek ? ` · +${ek} ek kılıf` : ""}`;
-    fiyatSay(shFiyat());
-  }
-  function shAdim(a) {
-    sh.adim = Math.max(0, Math.min(2, a));
-    $$(".sh-adim").forEach((x) => x.classList.toggle("on", +x.dataset.a === sh.adim));
-    $$("#sh-adim-bar button").forEach((b, i) => { b.classList.toggle("on", i === sh.adim); b.classList.toggle("gecti", i < sh.adim); });
-    $("#sh-geri").classList.toggle("gizli", sh.adim === 0);
-    $("#sh-ileri").classList.toggle("gizli", sh.adim === 2);
-  }
-  $("#sh-adim-bar").addEventListener("click", (e) => { const b = e.target.closest("[data-a]"); if (b) shAdim(+b.dataset.a); });
-  $("#sh-geri").onclick = () => shAdim(sh.adim - 1);
-  $("#sh-ileri").onclick = () => shAdim(sh.adim + 1);
-  $("#yatak-sec").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-t]"); if (!b || b.dataset.t === sh.tip) return;
-    sh.tip = b.dataset.t; sh.yastik = YATAK[sh.tip].vars;
-    $$("#yatak-sec button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
-    yastikIkon(); shAnim(true); shOzet();
-  });
-  const yastikDegis = (d) => {
-    const y = YATAK[sh.tip], n = Math.max(y.min, Math.min(y.max, sh.yastik + d));
-    if (n === sh.yastik) { bildir(d > 0 ? `${y.ad} yatakta en fazla ${y.max} yastık önerilir` : "En az 1 yastık"); return; }
-    sh.yastik = n; yastikIkon(); shAnim(); shOzet();
-  };
-  $("#yastik-az").onclick = () => yastikDegis(-1);
-  $("#yastik-art").onclick = () => yastikDegis(1);
-  const yr = $("#yukseklik");
-  const yukGuncelle = () => { sh.yuk = +yr.value; $("#yuk-d").textContent = sh.yuk; yr.style.setProperty("--p", ((yr.value - yr.min) / (yr.max - yr.min)) * 100 + "%"); yanCiz(); shOzet(); };
-  yr.addEventListener("input", yukGuncelle);
-  $("#carsaf").addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (!b) return; sh.carsaf = b.dataset.v; $$("#carsaf button").forEach((x) => x.classList.toggle("on", x === b)); yanCiz(); shOzet(); });
-  $("#kumas-sec").addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (!b) return; sh.kumas = +b.dataset.k; $$("#kumas-sec button").forEach((x) => x.classList.toggle("on", x === b)); shOzet(); });
-  $("#set-renk").addEventListener("click", (e) => { const b = e.target.closest("[data-r]"); if (!b) return; sh.renk = +b.dataset.r; $$("#set-renk button").forEach((x) => x.classList.toggle("on", x === b)); shAnim(); shOzet(); });
-  const yatakIkon = (renk) => `<svg viewBox="0 0 66 80"><rect x="13" y="9" width="40" height="62" rx="5" fill="#FDFBF7" stroke="#CDC2AE"/><rect x="9" y="26" width="48" height="50" rx="6" fill="${renk}" stroke="rgba(46,42,36,.15)"/><rect x="17" y="13" width="14" height="10" rx="3" fill="#fff" stroke="#D2C8B5"/><rect x="35" y="13" width="14" height="10" rx="3" fill="#fff" stroke="#D2C8B5"/></svg>`;
-  $("#sh-ekle").onclick = () => {
-    const y = YATAK[sh.tip], k = KSET[sh.kumas], r = SRENK[sh.renk], f = shFiyat(), las = sh.carsaf === "lastikli", cep = cepHesap();
-    const kl = document.createElement("i"); kl.style.cssText = `background:${r.k};border-radius:12px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)`;
-    sepeteEkle({ key: `set-${sh.tip}-${sh.kumas}-${sh.renk}-${sh.yastik}-${sh.carsaf}-${cep}`, ad: `${k.ad} nevresim takımı · ${y.ad}`, not: `${r.ad} · Nevresim ${y.nw}×${y.nl} · ${las ? `Lastikli ${y.w}×${y.l}+${cep}` : `Düz ${y.duz[0]}×${y.duz[1]}`} · ${sh.yastik} kılıf 50×70`, f, liste: f, th: yatakIkon(r.k) }, $(".g-nev", svg), kl);
-    bildir(`${y.ad} takım sepette · ${tl(f)}`);
-  };
-  yastikIkon(); yukGuncelle(); shAdim(0);
-  new IntersectionObserver((es, ob) => es.forEach((e) => { if (e.isIntersecting) { ob.disconnect(); [gGen, gBoy, gNgen, gNboy].forEach((g) => yeniden(g, "ciz")); } }), { threshold: 0.4 }).observe(svg);
-  shAnim();
-
-  // ---------- 5. RENK UYUMU ----------
+  // ---------- 4. RENK UYUMU ----------
   let rnGrup = "duvar", rnSec = 0, rnSon = null;
   function eslestir(r, grup) {
     const puan = (tags) => tags.reduce((t, g, j) => t + (r.u[g] || 0) * (j ? 0.7 : 1), 0);
@@ -770,10 +616,10 @@
     $("#rn-liste").innerHTML = sonuc.sec.map((a, i) => { const v = a.u.r[a.vi]; return `<div class="rl" data-pn="${i}" style="animation-delay:${i * 90}ms;cursor:pointer"><i style="background:${v.k}"></i><span>${a.u.ad}<small>${v.ad} · ${etiket(OLCU[a.u.o][a.u.v])}</small></span><b>${tl(fiyat(a.u, a.u.v))}</b></div>`; }).join("");
     const ciz = () => {
       pano.classList.remove("cik");
-      pano.innerHTML = `<span class="pn-etiket mono">${rnGrup === "duvar" ? "Duvar" : "Koltuk"} · ${r.ad} · ${r.kod}</span>
+      pano.innerHTML = `<span class="pn-etiket etiket">${rnGrup === "duvar" ? "Duvar" : "Koltuk"} · ${r.ad} · ${r.kod}</span>
         ${sonuc.sec.map((a, i) => { const v = a.u.r[a.vi]; return `<figure class="pt pt${i + 1}" style="--d:${i * 150}ms"><div class="pt-g" data-pac="${i}" style="cursor:pointer">${img(v, "", a.u.ad)}</div><figcaption><span><b>${a.u.ad}</b><small>${v.ad} · ${tl(fiyat(a.u, a.u.v))}</small></span><button data-pekle2="${i}" aria-label="${a.u.ad} sepete ekle">${ARTI}</button></figcaption></figure>`; }).join("")}
-        <div class="pt pt-k" style="--d:480ms"><i style="background-image:url(f/${sonuc.kum.t}.webp);clip-path:${ZZ}"></i><span class="mono">${sonuc.kum.kod} · ${sonuc.kum.ad}</span></div>
-        <div class="pn-palet">${[r.k, ...sonuc.sec.map((a) => a.u.r[a.vi].k)].map((c, i) => `<i style="background:${c};--d:${700 + i * 90}ms"></i>`).join("")}<span class="mono">Palet</span></div>`;
+        <div class="pt pt-k" style="--d:480ms"><i style="background-image:url(f/${sonuc.kum.t}.webp);clip-path:${ZZ}"></i><span class="etiket">${sonuc.kum.kod} · ${sonuc.kum.ad}</span></div>
+        <div class="pn-palet">${[r.k, ...sonuc.sec.map((a) => a.u.r[a.vi].k)].map((c, i) => `<i style="background:${c};--d:${700 + i * 90}ms"></i>`).join("")}<span class="etiket">Palet</span></div>`;
     };
     if (hemen || az) return ciz();
     pano.classList.add("cik");

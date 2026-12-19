@@ -3,7 +3,6 @@
   const $ = (s, k = document) => k.querySelector(s);
   const $$ = (s, k = document) => [...k.querySelectorAll(s)];
   const tl = (n) => Math.round(n).toLocaleString("tr-TR") + " TL";
-  const litre = (n) => (Math.round(n * 100) / 100).toLocaleString("tr-TR", { maximumFractionDigits: 2 }) + " L";
   const kis = (a, b, c) => Math.max(b, Math.min(c, a));
   const img = (i) => `f/${i}.webp`;
   const azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -91,24 +90,6 @@
         omuz: { i: "l5", a: [31, 35], k: [11, 67.5, 37, 26.2], dusus: 32, kayis: 95, ad: "Kayış", not: "Kayış omuzda, çanta belin hemen altında; laptop ve ajanda rahatça taşınır." },
         elde: { i: "l8", a: [44, 56], k: [34.2, 65.4, 20.7, 12], dusus: 13, kayis: 52, ad: "Saplar", not: "Sert form ve kısa saplar: toplantıya elde, düz ve şık." },
         capraz: null } },
-  ];
-
-  // Ne sığar
-  const ESYA = [
-    { id: "telefon", ad: "Telefon", v: 0.25, w: 7.2, h: 14.6, s: '<rect x="1" y="1" width="70" height="144" rx="12" fill="#1E1A2C"/><rect x="5" y="9" width="62" height="127" rx="7" fill="#3A3350"/><path d="M5 9h62L5 78z" fill="#fff" opacity=".08"/><rect x="27" y="3.5" width="18" height="2.6" rx="1.3" fill="#4B4563"/><rect x="29" y="139.5" width="14" height="2" rx="1" fill="#4B4563"/>' },
-    { id: "cuzdan", ad: "Cüzdan", v: 0.35, w: 11, h: 9, s: '<rect x="1" y="10" width="108" height="79" rx="10" fill="#9A5A2E"/><rect x="7" y="16" width="96" height="67" rx="6" fill="none" stroke="#EBC394" stroke-width="1.4" stroke-dasharray="4 3" opacity=".75"/><path d="M1 20c0-6 4-10 10-10h88c6 0 10 4 10 10v22H1z" fill="#B26C3D"/><path d="M62 38h47v18H62a9 9 0 0 1 0-18z" fill="#6D3B1D"/><circle cx="68" cy="47" r="4.5" fill="#D9B46A"/>' },
-    { id: "anahtar", ad: "Anahtarlık", v: 0.1, w: 5.5, h: 8.5, s: '<rect x="4" y="34" width="17" height="34" rx="6" fill="#9A5A2E" transform="rotate(-12 12 51)"/><circle cx="29" cy="15" r="11.5" fill="none" stroke="#C9A063" stroke-width="4"/><rect x="24" y="25" width="10" height="10" rx="2" fill="#C9A063"/><path d="M25.5 35h7v41l-3.5 6-3.5-6v-6h-5v-5h5v-5h-4v-5h4z" fill="#B8BCC4"/>' },
-    { id: "gozluk", ad: "Güneş gözlüğü", v: 0.4, w: 14.5, h: 5.5, s: '<path d="M4 9h56c2 0 4 2 4 4v9c0 16-10 28-30 28S4 38 4 22z" fill="#2A2438"/><path d="M81 13c0-2 2-4 4-4h56v13c0 16-10 28-30 28s-30-12-30-28z" fill="#2A2438"/><path d="M62 19c6-6 15-6 21 0" stroke="#C9A063" stroke-width="3.5" fill="none"/><path d="M12 15h17L16 37c-4-4-6-10-4-22z" fill="#fff" opacity=".14"/><path d="M89 15h17L93 37c-4-4-6-10-4-22z" fill="#fff" opacity=".14"/>' },
-    { id: "sise", ad: "Su şişesi", v: 0.75, w: 7, h: 21, min: 1, neden: "Su şişesi 21 cm boyunda; Mini boyda fermuar kapanmaz", s: '<rect x="20" y="1" width="30" height="20" rx="4" fill="#2F4A3E"/><path d="M23 21h24v13c0 7 21 12 21 30v134a11 11 0 0 1-11 11H13A11 11 0 0 1 2 198V64c0-18 21-23 21-30z" fill="#8FA89B"/><rect x="2" y="96" width="66" height="48" fill="#EFE3D6"/><path d="M11 72v118" stroke="#fff" stroke-width="5" opacity=".28" stroke-linecap="round"/>' },
-    { id: "kozmetik", ad: "Kozmetik çantası", v: 1.2, w: 17, h: 10, s: '<path d="M10 20C10 9 18 4 28 4h114c10 0 18 5 18 16l7 64c1 9-5 15-14 15H17c-9 0-15-6-14-15z" fill="#E2A792"/><path d="M16 15h138" stroke="#8C4A33" stroke-width="3" stroke-dasharray="3 2.5"/><rect x="121" y="10" width="9" height="21" rx="3" fill="#C9A063"/><path d="M12 44c40 8 106 8 146 0" stroke="#fff" stroke-width="2.4" opacity=".35" fill="none"/>' },
-    { id: "ajanda", ad: "A5 ajanda", v: 0.9, w: 14.8, h: 21, min: 1, neden: "A5 ajanda 21 cm; Mini boyun içine girmez", s: '<rect x="1" y="1" width="146" height="208" rx="9" fill="#2F4A3E"/><rect x="1" y="1" width="18" height="208" rx="7" fill="#263D33"/><rect x="117" y="1" width="9" height="208" fill="#C9A063"/><rect x="42" y="70" width="58" height="26" rx="3" fill="none" stroke="#EFE3D6" stroke-width="1.6" opacity=".6"/>' },
-    { id: "laptop", ad: '13" laptop', v: 2.8, w: 30.4, h: 21.5, min: 2, neden: "13 inç laptop 30,4 cm en ister; yalnızca Büyük boya sığar", s: '<rect x="1" y="1" width="302" height="213" rx="14" fill="#B9BDC5"/><rect x="8" y="8" width="288" height="199" rx="9" fill="#CDD0D6"/><path d="M8 8h288L8 168z" fill="#fff" opacity=".2"/><circle cx="152" cy="107" r="12" fill="#B3B7BF"/>' },
-  ];
-  const E = (id) => ESYA.find((e) => e.id === id);
-  const BOY = [
-    { ad: "Mini", o: [19, 15, 6], kap: 1.6, u: "pebble" },
-    { ad: "Orta", o: [29, 21, 10], kap: 4.5, u: "silindir" },
-    { ad: "Büyük", o: [38, 28, 13], kap: 10, u: "mira" },
   ];
 
   // Deri atölyesi
@@ -208,7 +189,7 @@
         <svg class="kayis" aria-hidden="true"></svg>
         <button class="kart" data-i="${i}" aria-label="Look ${no}: ${u.ad}, ${r.ad}. İncele">
           <img src="${img(l.i)}" alt="" draggable="false" ${i > 3 ? 'loading="lazy"' : ""}>
-          <span class="kart-yazi"><span class="mono">Look ${no}</span><b>${l.ad || u.kisa || u.ad}</b><small>${r.ad} · ${u.b[u.bv || 0].ad}</small></span>
+          <span class="kart-yazi"><span class="etiket">Look ${no}</span><b>${l.ad || u.kisa || u.ad}</b><small>${r.ad} · ${u.b[u.bv || 0].ad}</small></span>
           <span class="kart-incele">İncele +</span>
         </button>
         <span class="fe"><b>${tl(u.f)}</b></span>
@@ -416,155 +397,6 @@
   $("#ts-incele").onclick = () => { const t = TASI[tsC]; penAc(U(t.u), 0, { boy: t.boy, kaynak: $("#ts-sahne .ts-img.on") }); };
   tsCiz();
 
-  // ---------- 3. NE SIĞAR ----------
-  const nsIc = $("#ns-ic"), nsGovde = $("#ns-govde"), nsCanta = $("#ns-canta"), nsSahne = $("#ns-sahne");
-  let nsBoy = 1, nsSecili = ["telefon", "cuzdan", "anahtar"], ppc = 9, nsKotuOnce = false;
-  const parcaEl = {};
-  const ikon = (e, mw, mh) => {
-    let boyut = "";
-    if (mw) { const s = Math.min(mw / e.w, mh / e.h); boyut = ` width="${(e.w * s).toFixed(1)}" height="${(e.h * s).toFixed(1)}"`; }
-    return `<svg viewBox="0 0 ${Math.round(e.w * 10)} ${Math.round(e.h * 10)}"${boyut} aria-hidden="true">${e.s}</svg>`;
-  };
-  $("#ns-esyalar").innerHTML = ESYA.map((e) => `<button class="ns-esya" data-e="${e.id}" aria-label="${e.ad} (${litre(e.v)}), çantaya ekle"><span class="ik">${ikon(e, 58, 44)}</span><b>${e.ad}</b><small>${litre(e.v)}</small></button>`).join("");
-  function yerlesim(B) {
-    const [W, H] = B.o; let x = 0.5, y = 0, satirH = 0, hacim = 0;
-    return nsSecili.map((id, n) => {
-      const e = E(id); hacim += e.v;
-      const sigmaz = (e.min || 0) > nsBoy, tasti = hacim > B.kap + 1e-6;
-      let px, py, r = ((n * 37) % 9) - 4;
-      if (e.w > W - 0.6) { px = (W - e.w) / 2; py = 0; r = sigmaz ? -5 : r; }
-      else {
-        if (x + e.w > W - 0.4) { x = 0.5; y += satirH * 0.5; satirH = 0; }
-        px = x; py = y; x += e.w + 0.3; satirH = Math.max(satirH, e.h);
-      }
-      if (!sigmaz && !tasti) py = Math.min(py, Math.max(0, H - e.h));
-      if (tasti && !sigmaz) { py = Math.max(py, H - e.h * 0.42); r = (n % 2 ? 1 : -1) * 11; }
-      return { id, e, x: px, y: py, r, kotu: sigmaz || tasti };
-    });
-  }
-  function nsOlc() {
-    const w = nsSahne.clientWidth;
-    ppc = kis((w - 60) / 40, 4.4, 9.5);
-    nsSahne.style.height = Math.round(28 * ppc + 20 + Math.max(40, 38 * ppc * 0.32) + 92) + "px";
-    nsCiz();
-  }
-  function nsCiz(yeniId) {
-    const B = BOY[nsBoy], [en, by, der] = B.o, duvar = 10;
-    const W = en * ppc, H = by * ppc, sapH = Math.max(40, W * 0.32);
-    nsCanta.style.width = W + duvar * 2 + "px"; nsCanta.style.height = H + duvar * 2 + sapH + "px";
-    nsGovde.style.height = H + duvar * 2 + "px"; nsCanta.style.setProperty("--sap", sapH + "px");
-    $("#ns-olcu-et").textContent = `${B.ad} · ${en} × ${by} × ${der} cm · ${litre(B.kap)}`;
-    Object.keys(parcaEl).forEach((id) => {
-      if (nsSecili.includes(id)) return;
-      const el = parcaEl[id]; delete parcaEl[id];
-      el.classList.remove("dus"); el.classList.add("cik"); setTimeout(() => el.remove(), 420);
-    });
-    yerlesim(B).forEach((p, n) => {
-      let el = parcaEl[p.id];
-      if (!el) {
-        el = document.createElement("button");
-        el.className = "ns-parca"; el.dataset.e = p.id; el.setAttribute("aria-label", `${p.e.ad}: çantadan çıkar`);
-        el.innerHTML = ikon(p.e); nsIc.appendChild(el); parcaEl[p.id] = el;
-        if (p.id === yeniId && !azHareket) { el.classList.add("dus"); el.addEventListener("animationend", () => el.classList.remove("dus"), { once: true }); }
-      }
-      Object.assign(el.style, { left: p.x * ppc + "px", bottom: p.y * ppc + "px", width: p.e.w * ppc + "px", height: p.e.h * ppc + "px", zIndex: n + 1 });
-      el.style.setProperty("--r", p.r + "deg");
-      el.classList.toggle("kotu", p.kotu);
-    });
-    $$(".ns-esya").forEach((b) => b.classList.toggle("icinde", nsSecili.includes(b.dataset.e)));
-    nsSonuc();
-  }
-  function nsSonuc() {
-    const B = BOY[nsBoy], esyalar = nsSecili.map(E), top = esyalar.reduce((t, e) => t + e.v, 0);
-    const uygun = (bi) => top <= BOY[bi].kap + 1e-6 && esyalar.every((e) => (e.min || 0) <= bi);
-    const oneri = [0, 1, 2].find(uygun) ?? 2;
-    const oran = top / B.kap, sigmaz = esyalar.filter((e) => (e.min || 0) > nsBoy), tasti = oran > 1 + 1e-6, kotu = tasti || sigmaz.length > 0;
-    $("#ns-dolu").style.width = Math.min(100, oran * 100) + "%";
-    const ol = $("#ns-olcer"); ol.classList.toggle("tasti", kotu); ol.classList.toggle("dolu", !kotu && oran > 0.85);
-    $("#ns-yuzde").textContent = "%" + Math.round(oran * 100);
-    $("#ns-litre").textContent = `${litre(top)} / ${litre(B.kap)}`;
-    $("#ns-durum").textContent = !esyalar.length ? "Boş" : tasti ? `+${litre(top - B.kap)} taşıyor` : sigmaz.length ? "Sığmayan eşya var" : oran > 0.85 ? "Ağzına kadar" : oran > 0.55 ? "Dolu sayılır" : "Rahat";
-    nsGovde.classList.toggle("tasti", kotu);
-    $("#ns-boylar").innerHTML = BOY.map((b, i) => `<button data-b="${i}" class="${i === nsBoy ? "on" : ""}">${b.ad}<small>${litre(b.kap)}</small>${esyalar.length ? `<i class="${uygun(i) ? "e" : "h"}">${uygun(i) ? "✓" : "✕"}</i>` : ""}</button>`).join("");
-    const uy = $("#ns-uyari");
-    if (kotu) {
-      const satir = [];
-      if (tasti) satir.push(`${B.ad} boy ${litre(B.kap)} alır; eşyaların ${litre(top)} tutuyor.`);
-      sigmaz.forEach((e) => satir.push(e.neden + "."));
-      uy.innerHTML = `<i>!</i><div><b>${tasti ? "Taştı, fermuar kapanmıyor!" : "Bu boya sığmıyor"}</b>${satir.map((s) => `<p>${s}</p>`).join("")}<p>Önerimiz: <strong>${BOY[oneri].ad} boy</strong>.</p></div>`;
-      uy.hidden = false;
-    } else uy.hidden = true;
-    if (kotu && !nsKotuOnce && !azHareket) { nsCanta.classList.remove("salla"); void nsCanta.offsetWidth; nsCanta.classList.add("salla"); }
-    nsKotuOnce = kotu;
-    const on = $("#ns-oneri");
-    if (!esyalar.length) {
-      on.innerHTML = `<div class="ns-bos"><svg viewBox="0 0 80 70" fill="none" stroke-width="2"><path d="M27 24v-7a13 13 0 0 1 26 0v7"/><path d="M10 24h60l-5 42H15z" stroke-dasharray="4 4"/></svg><p>Masandakileri çantaya sürükle; doluluğu ölçelim, sana doğru boyu söyleyelim.</p></div>`;
-      return;
-    }
-    const O = BOY[oneri], uid = oneri === 2 && nsSecili.includes("laptop") ? "postaci" : O.u, u = U(uid);
-    const bi = Math.max(0, u.b.findIndex((b) => b.ad === O.ad)), b = u.b[bi];
-    const cumle = oneri < nsBoy ? `${O.ad} boy da yeter, daha hafif taşırsın.` : oneri === nsBoy ? "Bu boy tam sana göre." : `${B.ad} boy yetmiyor.`;
-    on.innerHTML = `<span class="mono">Senin için önerimiz</span>
-      <div class="ob"><b>${O.ad}</b><small>${O.o.join(" × ")} cm · ${litre(O.kap)}</small></div>
-      <p class="oneri-p">${esyalar.length} eşya, toplam ${litre(top)}. ${cumle}</p>
-      <div class="ns-u" data-ns-urun="${uid}" data-boy="${b.ad}"><div class="r"><img src="${img(u.r[0].g[0])}" alt=""></div><div><b>${u.ad}</b><small>${b.ad} · ${tl(u.f + b.d)}</small></div></div>
-      <div class="ns-btnlar"><button class="btn koyu" data-ns-urun="${uid}" data-boy="${b.ad}">Ürünü gör</button>${oneri !== nsBoy ? `<button class="btn cizgi" data-ns-boy="${oneri}">Çantayı ${O.ad} yap</button>` : ""}</div>`;
-  }
-  function ekleNs(id) {
-    if (nsSecili.includes(id)) { bildir("Bu eşya zaten çantada"); return; }
-    nsSecili.push(id); nsCiz(id);
-  }
-  function cikarNs(id) { nsSecili = nsSecili.filter((x) => x !== id); nsCiz(); }
-  $("#ns-boylar").addEventListener("click", (e) => { const b = e.target.closest("[data-b]"); if (b) { nsBoy = +b.dataset.b; nsKotuOnce = false; nsCiz(); } });
-  $("#ns-oneri").addEventListener("click", (e) => {
-    const bb = e.target.closest("[data-ns-boy]"); if (bb) { nsBoy = +bb.dataset.nsBoy; nsKotuOnce = false; nsCiz(); return; }
-    const ub = e.target.closest("[data-ns-urun]"); if (ub) penAc(U(ub.dataset.nsUrun), 0, { boy: ub.dataset.boy, kaynak: $("#ns-oneri .ns-u img") });
-  });
-  nsIc.addEventListener("click", (e) => { const p = e.target.closest(".ns-parca"); if (p) cikarNs(p.dataset.e); });
-  $("#ns-bosalt").onclick = () => { if (!nsSecili.length) return; nsSecili = []; nsCiz(); };
-  // sürükle-bırak
-  const tepsi = $("#ns-esyalar");
-  let nsD = null;
-  const cantaUstunde = (x, y) => { const r = nsGovde.getBoundingClientRect(), p = 34; return x > r.left - p && x < r.right + p && y > r.top - p - 70 && y < r.bottom + p; };
-  function hayaletBas() {
-    const e = E(nsD.id); nsD.aktif = true; nsD.b.classList.add("surukle");
-    const h = document.createElement("div"), s = Math.min(1, 280 / (e.w * ppc));
-    h.className = "ns-hayalet"; h.style.width = e.w * ppc * s + "px"; h.style.height = e.h * ppc * s + "px";
-    h.innerHTML = ikon(e); document.body.appendChild(h); nsD.h = h;
-  }
-  function hayaletTasi(x, y) {
-    const h = nsD.h, ust = cantaUstunde(x, y);
-    h.style.left = x + "px"; h.style.top = y + "px";
-    h.classList.toggle("ustte", ust); nsGovde.classList.toggle("hedef", ust);
-  }
-  tepsi.addEventListener("pointerdown", (e) => {
-    const b = e.target.closest(".ns-esya"); if (!b || e.button > 0) return;
-    e.preventDefault();
-    nsD = { id: b.dataset.e, b, x0: e.clientX, y0: e.clientY, pid: e.pointerId, aktif: false, h: null };
-    try { b.setPointerCapture(e.pointerId); } catch (_) {}
-  });
-  tepsi.addEventListener("pointermove", (e) => {
-    if (!nsD || e.pointerId !== nsD.pid) return;
-    if (!nsD.aktif) { if (Math.hypot(e.clientX - nsD.x0, e.clientY - nsD.y0) < 6) return; hayaletBas(); }
-    hayaletTasi(e.clientX, e.clientY);
-  });
-  const nsBirak = (e, iptal) => {
-    if (!nsD || e.pointerId !== nsD.pid) return;
-    const d = nsD; nsD = null; nsGovde.classList.remove("hedef");
-    if (!d.aktif) { if (!iptal) (nsSecili.includes(d.id) ? cikarNs : ekleNs)(d.id); return; }
-    d.b.classList.remove("surukle");
-    if (!iptal && cantaUstunde(e.clientX, e.clientY)) { d.h.remove(); ekleNs(d.id); }
-    else {
-      const r = d.b.getBoundingClientRect(); d.h.classList.add("don");
-      Object.assign(d.h.style, { left: r.left + r.width / 2 + "px", top: r.top + r.height / 2 + "px", opacity: "0" });
-      setTimeout(() => d.h.remove(), 470);
-    }
-  };
-  tepsi.addEventListener("pointerup", (e) => nsBirak(e, false));
-  tepsi.addEventListener("pointercancel", (e) => nsBirak(e, true));
-  tepsi.addEventListener("click", (e) => { if (e.detail !== 0) return; const b = e.target.closest(".ns-esya"); if (b) (nsSecili.includes(b.dataset.e) ? cikarNs : ekleNs)(b.dataset.e); });
-  nsOlc();
-
   // ---------- 4. DERİ ATÖLYESİ ----------
   let atI = 0, atZ = 3, atBas = false, atGizleT = 0;
   const atS = $("#at-sahne"), atZemin = $("#at-zemin"), lup = $("#at-lup");
@@ -743,16 +575,16 @@
       </div>
       <div class="up-b">
         <button class="kapat" data-kapat aria-label="Kapat">✕</button>
-        <span class="mono">Carry · ${u.kat.map((k) => KAT[k]).join(" · ")}</span>
+        <span class="etiket">Carry · ${u.kat.map((k) => KAT[k]).join(" · ")}</span>
         <h3>${u.ad}</h3>
         <div class="up-yildiz"><i>★★★★★</i> <b>4,${7 + (u.f % 3)}</b> · ${38 + (u.f % 120)} değerlendirme</div>
         <div class="up-fiyat" id="up-fiyat"></div>
-        <div class="up-sat"><span class="mono">Renk · <b>${r.ad}</b></span><div class="renkler buyuk">${u.r.map((x, i) => `<button data-pr="${i}" class="${i === pen.r ? "on" : ""}" style="background:${x.k}" aria-label="${x.ad}" title="${x.ad}"></button>`).join("")}</div></div>
-        <div class="up-sat"><span class="mono">Boy</span><div class="up-boylar">${u.b.map((b, i) => `<button data-b="${i}" class="${i === pen.b ? "on" : ""}"><b>${b.ad}</b><small>${b.o.join(" × ")} cm</small>${b.d ? `<em>${b.d > 0 ? "+" : "−"}${tl(Math.abs(b.d))}</em>` : ""}</button>`).join("")}</div></div>
-        <p class="up-olcu mono">${u.dusus}</p>
+        <div class="up-sat"><span class="etiket">Renk · <b>${r.ad}</b></span><div class="renkler buyuk">${u.r.map((x, i) => `<button data-pr="${i}" class="${i === pen.r ? "on" : ""}" style="background:${x.k}" aria-label="${x.ad}" title="${x.ad}"></button>`).join("")}</div></div>
+        <div class="up-sat"><span class="etiket">Boy</span><div class="up-boylar">${u.b.map((b, i) => `<button data-b="${i}" class="${i === pen.b ? "on" : ""}"><b>${b.ad}</b><small>${b.o.join(" × ")} cm</small>${b.d ? `<em>${b.d > 0 ? "+" : "−"}${tl(Math.abs(b.d))}</em>` : ""}</button>`).join("")}</div></div>
+        <p class="up-olcu etiket">${u.dusus}</p>
         <label class="up-mg"><input type="checkbox" id="up-mg-c" ${pen.mg ? "checked" : ""}><span>Monogram ekle <b>+${MONO} TL</b></span><input type="text" id="up-mg-h" maxlength="3" value="${mg.harf}" placeholder="EK" aria-label="Monogram harfleri" autocomplete="off" ${pen.mg ? "" : "disabled"}></label>
         <button class="btn koyu tam" data-pekle id="up-ekle"></button>
-        <div class="up-linkler">${TASI.some((t) => t.u === u.id) ? `<button data-git="tasi">Nasıl taşınır? →</button>` : ""}<button data-git="sigar">Ne sığar? →</button><button data-git="monogram">Monogramı tasarla →</button></div>
+        <div class="up-linkler">${TASI.some((t) => t.u === u.id) ? `<button data-git="tasi">Nasıl taşınır? →</button>` : ""}<button data-git="monogram">Monogramı tasarla →</button></div>
         <details open><summary>Malzeme ve işçilik</summary><p>${u.deri}. Kenarlar elde boyanır, mumlu keten iplikle saraç dikişi atılır. Astar %100 pamuk kanvas.</p></details>
         <details><summary>Bakım</summary><p>Yılda iki kez renksiz deri kremi sür. Islanırsa gölgede, içini kâğıtla doldurarak kurut.</p></details>
         <details><summary>Kargo ve iade</summary><p>2 iş gününde kargoda. 14 gün içinde ücretsiz iade; monogramlı ürünler kişiye özel olduğu için iade edilmez.</p></details>
@@ -830,7 +662,7 @@
 
   // ---------- BOYUT ----------
   let rzT = 0;
-  addEventListener("resize", () => { cancelAnimationFrame(rzT); rzT = requestAnimationFrame(() => { rafOlc(); nsOlc(); lupGizle(); }); });
-  addEventListener("load", () => { rafOlc(); nsOlc(); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { rafOlc(); nsOlc(); });
+  addEventListener("resize", () => { cancelAnimationFrame(rzT); rzT = requestAnimationFrame(() => { rafOlc(); lupGizle(); }); });
+  addEventListener("load", () => { rafOlc(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { rafOlc(); });
 })();

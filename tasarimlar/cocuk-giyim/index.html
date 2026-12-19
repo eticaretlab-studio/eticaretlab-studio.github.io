@@ -6,8 +6,8 @@
 <title>Pıtır · Çocuk giyim demo tasarımı | E-Ticaret Lab</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="pitir.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pitir.css?v=2">
 </head>
 <body>
 <div class="demo-serit">Bu bir <a href="../../" target="_top">E-Ticaret Lab</a> demo tasarımıdır · Görseller örnektir</div>
@@ -27,13 +27,13 @@
   <div class="kh-blob b1" aria-hidden="true"></div><div class="kh-blob b2" aria-hidden="true"></div>
   <div class="kh-sol">
     <div class="kh-bas">
-      <span class="mono">[ Yaşa göre alışveriş ]</span>
-      <h1>Yaşını seç,<br><em>gerisi bizde.</em></h1>
+      <span class="ufak">Yaşa göre alışveriş</span>
+      <h1>Yaşını seç,<br><em>dolabı hazır.</em></h1>
       <p class="kh-alt">Kadranı çevir: fotoğraf, bedenler ve vitrin çocuğunun yaşına göre anında değişsin.</p>
     </div>
     <div class="kadran" id="kadran">
       <svg id="kadran-svg" viewBox="0 0 520 282" role="slider" tabindex="0" aria-label="Yaş aralığı seç" aria-valuemin="0" aria-valuemax="8" aria-valuenow="4" aria-valuetext="2–4 yaş"></svg>
-      <div class="kd-orta"><b id="kd-yas">2–4 yaş</b><span class="mono" id="kd-cm">Boy: 92–104 cm</span></div>
+      <div class="kd-orta"><b id="kd-yas">2–4 yaş</b><span class="ufak" id="kd-cm">Boy: 92–104 cm</span></div>
     </div>
     <div class="kh-bedenler" id="kh-bedenler"></div>
     <div class="kh-cta"><a class="btn koyu" href="#urunler" id="kh-say">Ürünleri gör</a><a class="kh-link" href="#beden">Bedenini bilmiyor musun? <u>Boyunu gir</u></a></div>
@@ -46,7 +46,7 @@
     </div>
     <div class="etiket et-yeni" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 3l8.6 9.2 12.2-3.4 3 12.3 12.3 3-3.4 12.2L92 50l-9.3 8.6 3.4 12.2-12.3 3-3 12.3-12.2-3.4L50 97l-8.6-9.3-12.2 3.4-3-12.3-12.3-3 3.4-12.2L8 50l9.3-8.6-3.4-12.2 12.3-3 3-12.3 12.2 3.4z"/></svg><span>Yeni<br>sezon</span></div>
     <div class="cm-et" id="kh-cmet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.5a2 2 0 1 1 2.6 1.9c-.4.1-.6.5-.6.9v.9"/><path d="M12 9.2l-8.4 6.1A1.5 1.5 0 0 0 4.5 18h15a1.5 1.5 0 0 0 .9-2.7L12 9.2z"/></svg><span id="kh-cm">10 parça hazır</span></div>
-    <div class="balon" id="kh-balon"><span class="mono">Pıtır ipucu</span><p id="kh-ipucu"></p></div>
+    <div class="balon" id="kh-balon"><span class="ufak">Pıtır ipucu</span><p id="kh-ipucu"></p></div>
   </div>
 </section>
 
@@ -63,7 +63,7 @@
 <!-- 5. VİTRİN -->
 <section class="bolum vitrin" id="urunler">
   <div class="bb">
-    <div><span class="mono">[ Vitrin ]</span><h2 id="vt-baslik">2–4 yaş için <em>10 parça</em></h2></div>
+    <div><span class="ufak">Vitrin</span><h2 id="vt-baslik">2–4 yaş için <em>10 parça</em></h2></div>
     <div class="filtre"><div class="kat" id="kat"></div><button class="tum-yas" id="tum-yas">Tüm yaşlar</button></div>
   </div>
   <div class="izgara" id="izgara"></div>
@@ -75,7 +75,7 @@
 <!-- 2. BÜYÜDÜKÇE BEDEN -->
 <section class="bolum beden" id="beden">
   <div class="bb">
-    <div><span class="mono">[ Büyüdükçe beden ]</span><h2>Boyunu gir,<br><em>bedeni biz bulalım.</em></h2></div>
+    <div><span class="ufak">Büyüdükçe beden</span><h2>Boyunu gir,<br><em>bedeni biz bulalım.</em></h2></div>
     <p class="bb-not">Etiketteki yaş yanıltır, doğru beden boydan çıkar. Üstelik 6 ay sonrasını da hesaplıyoruz.</p>
   </div>
   <div class="bd-izgara">
@@ -98,9 +98,9 @@
         <input type="range" id="yas-ay" min="0" max="144" value="30" aria-label="Yaş (ay)">
       </div>
       <div class="sonuc-kart">
-        <div class="sk sk-simdi"><span class="mono">Şimdi</span><b id="bd-simdi">98</b><small id="bd-simdi-yas">2–3 yaş</small></div>
+        <div class="sk sk-simdi"><span class="ufak">Şimdi</span><b id="bd-simdi">98</b><small id="bd-simdi-yas">2–3 yaş</small></div>
         <svg class="sk-ok" viewBox="0 0 40 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12c8-8 22-8 32-2M28 4l6 6-8 3"/></svg>
-        <div class="sk sk-sonra"><span class="mono">6 ay sonra muhtemel beden</span><b id="bd-sonra">104</b><small id="bd-sonra-yas">3–4 yaş</small></div>
+        <div class="sk sk-sonra"><span class="ufak">6 ay sonra muhtemel beden</span><b id="bd-sonra">104</b><small id="bd-sonra-yas">3–4 yaş</small></div>
       </div>
       <p class="bd-not" id="bd-not"></p>
       <div class="secim2" id="bd-mod"><button data-m="0" class="on">Hemen giysin</button><button data-m="1">Büyüyünce de olsun</button></div>
@@ -112,7 +112,7 @@
 <!-- 3. KENDİ SETİNİ YAP -->
 <section class="bolum set" id="set">
   <div class="bb">
-    <div><span class="mono">[ Kendi setini yap ]</span><h2>Üç parça seç,<br><em>kutu dolsun.</em></h2></div>
+    <div><span class="ufak">Kendi setini yap</span><h2>Üç parça seç,<br><em>kutu dolsun.</em></h2></div>
     <p class="bb-not">Bir üst, bir alt, bir aksesuar ya da ayakkabı. İki parçada %10, üç parçada %20 set indirimi.</p>
   </div>
   <div class="set-izgara">
@@ -133,7 +133,7 @@
       </div>
       <p class="il-mesaj" id="il-mesaj"></p>
       <ul class="set-liste" id="set-liste"></ul>
-      <label class="set-beden"><span class="mono">Beden</span><select id="set-beden"></select></label>
+      <label class="set-beden"><span class="ufak">Beden</span><select id="set-beden"></select></label>
       <div class="set-toplam" id="set-toplam"></div>
       <button class="btn koyu tam" id="set-ekle" disabled>Seti sepete ekle</button>
     </aside>
@@ -144,7 +144,7 @@
 <!-- 4. HEDİYE MODU -->
 <section class="bolum hediye" id="hediye">
   <div class="bb">
-    <div><span class="mono">[ Hediye modu ]</span><h2>Hediyeyse,<br><em>paketini biz yaparız.</em></h2></div>
+    <div><span class="ufak">Hediye modu</span><h2>Hediyeyse,<br><em>paketi hazır gelsin.</em></h2></div>
     <p class="bb-not">Paket kâğıdını seç, notunu yaz, fiyatsız fatura iste. Hepsi sepete ek olarak düşer.</p>
   </div>
   <div class="hd-izgara">
@@ -159,10 +159,10 @@
     </div>
     <div class="hd-panel">
       <div class="anahtar-satir"><div><b>Hediye modu</b><small>Siparişi hediye olarak gönder</small></div><button class="anahtar" id="hd-anahtar" role="switch" aria-checked="false" aria-label="Hediye modu"><i></i></button></div>
-      <div class="hd-grup"><span class="mono">Paket kâğıdı</span><div class="hd-paket" id="hd-paket"></div></div>
-      <div class="hd-grup"><span class="mono">Not kartı · ücretsiz</span>
+      <div class="hd-grup"><span class="ufak">Paket kâğıdı</span><div class="hd-paket" id="hd-paket"></div></div>
+      <div class="hd-grup"><span class="ufak">Not kartı · ücretsiz</span>
         <input class="alan" id="hd-kime" maxlength="24" placeholder="Kime? (ör. Defne)" aria-label="Kime">
-        <div class="alan-not"><textarea class="alan" id="hd-not" maxlength="160" rows="3" placeholder="Notunu yaz, kartta el yazısıyla görünsün" aria-label="Not"></textarea><span class="mono"><span id="hd-say">0</span>/160</span></div>
+        <div class="alan-not"><textarea class="alan" id="hd-not" maxlength="160" rows="3" placeholder="Notunu yaz, kartta görünsün" aria-label="Not"></textarea><span class="ufak"><span id="hd-say">0</span>/160</span></div>
         <input class="alan" id="hd-kimden" maxlength="24" placeholder="Kimden? (ör. Ayşe teyzen)" aria-label="Kimden">
       </div>
       <label class="onay"><input type="checkbox" id="hd-fatura" checked><span class="kutucuk"></span><span><b>Hediye faturası</b><small>Fiyatlar yazılmaz, kutuya konur</small></span></label>
@@ -176,7 +176,7 @@
 <section class="kulup" id="kulup">
   <div class="kl-karolar" id="kl-karolar"><figure class="kl1"><img src="f/x1.webp" alt="Gözlüklü pembe surat kompozisyonu" loading="lazy"></figure><figure class="kl2"><img src="f/x2.webp" alt="Mavi gözlüklü komik surat kompozisyonu" loading="lazy"></figure></div>
   <div class="kl-metin">
-    <span class="mono">[ Pıtır Kulübü ]</span>
+    <span class="ufak">Pıtır Kulübü</span>
     <h2>Doğum gününde<br><em>sürpriz %15.</em></h2>
     <p>Kulübe katıl: çocuğunun doğum gününde indirim, beden büyüdüğünde hatırlatma, ilk siparişte kargo bizden.</p>
     <form class="kl-form" id="kulup-form"><input type="email" id="kulup-eposta" placeholder="E-posta adresin" required aria-label="E-posta"><button class="btn koyu" type="submit">Katıl</button></form>
@@ -185,8 +185,8 @@
 
 <footer class="alt">
   <a class="logo" href="#yas" aria-label="Pıtır">p<i>ı</i>t<i>ı</i>r</a>
-  <div class="mono">750 TL üzeri ücretsiz kargo · 30 gün kolay iade · Kapıda ödeme</div>
-  <a class="mono" href="../../" target="_top">E-Ticaret Lab tasarımıdır ↗</a>
+  <div class="ufak">750 TL üzeri ücretsiz kargo · 30 gün kolay iade · Kapıda ödeme</div>
+  <a class="ufak" href="../../" target="_top">E-Ticaret Lab tasarımıdır ↗</a>
 </footer>
 
 <div class="perde" id="perde"></div>
@@ -201,6 +201,6 @@
 <div class="bildirim" id="bildirim"></div>
 <canvas class="konfeti" id="konfeti" aria-hidden="true"></canvas>
 
-<script src="pitir.js?v=2"></script>
+<script src="pitir.js?v=4"></script>
 </body>
 </html>

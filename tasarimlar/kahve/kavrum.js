@@ -113,7 +113,7 @@
   const sk = sonrakiKavurma();
   $("#sonraki").innerHTML = `<i></i>Sonraki kavurma · ${GUN[sk.getDay()]} 07:00`;
   const KAYAN = ["Kavrulduğu gün kargoda", "750 TL üzeri ücretsiz kargo", "Salı ve Cuma kavurma", "Öğütmeyi sen seç", "Abonelikte ek %10", "Kendi kutunu yap, %15 kazan", "8 ülkeden 12 kahve", "Kapıda ödeme"];
-  $("#kayan").innerHTML = [...KAYAN, ...KAYAN].map((s, i) => `<span class="${i % 3 === 1 ? "ital" : ""}">${s}</span>${CEKIRDEK_SVG}`).join("");
+  $("#kayan").innerHTML = [...KAYAN, ...KAYAN].map((s, i) => `<span class="${i % 3 === 1 ? "vurgu" : ""}">${s}</span>${CEKIRDEK_SVG}`).join("");
 
   // ---------- SEPET ----------
   const sepet = [];
@@ -146,7 +146,7 @@
       ? sepet.map((s, i) => `<div class="ck-k"><div class="r"><img src="${s.img}" alt=""></div><div><b>${s.ad}</b><small>${s.alt}</small>${s.icerik ? `<small class="ic">${s.icerik}</small>` : ""}<span class="adet"><button data-a="${i}" data-d="-1" aria-label="Azalt">−</button><span>${s.adet}</span><button data-a="${i}" data-d="1" aria-label="Arttır">+</button></span></div><b>${tl(s.f * s.adet)}</b></div>`).join("")
       : `<div class="ck-bos">${CEKIRDEK_SVG}<p>Sepetin henüz boş.</p><a href="#tat" class="cip" data-sepet-kapat>Tat profilini bul →</a></div>`;
     $("#ck-alt").innerHTML = sepet.length
-      ? `${ind > 0 ? `<div class="ind"><span>Kutu ve abonelik indirimi</span><span>−${tl(ind)}</span></div>` : ""}<div class="t"><span>Toplam</span><span>${tl(top)}</span></div><p class="mono ck-not">Sonraki kavurma: ${tarihUzun(sk)}</p><button class="btn turuncu tam" id="odeme">Güvenli ödemeye geç</button>`
+      ? `${ind > 0 ? `<div class="ind"><span>Kutu ve abonelik indirimi</span><span>−${tl(ind)}</span></div>` : ""}<div class="t"><span>Toplam</span><span>${tl(top)}</span></div><p class="kunye ck-not">Sonraki kavurma: ${tarihUzun(sk)}</p><button class="btn turuncu tam" id="odeme">Güvenli ödemeye geç</button>`
       : "";
   }
   $("#ck-liste").addEventListener("click", (e) => {
@@ -177,7 +177,7 @@
     $("#et-no").textContent = P.no;
     $("#et-ad").textContent = u.ad;
     const satir = [["Menşei", `${u.ulke} · ${u.bolge}`], ["İşlem", u.islem], ["Rakım", u.rakim], ["Profil", `${d.T}°C · ${dk(d.t)} dk`], ["Notlar", u.notlar.slice(0, 2).join(", ")]];
-    $("#et-veri").innerHTML = satir.map(([a, b]) => `<dt class="mono">${a}</dt><dd data-t="${b}"></dd>`).join("");
+    $("#et-veri").innerHTML = satir.map(([a, b]) => `<dt class="kunye">${a}</dt><dd data-t="${b}"></dd>`).join("");
     $("#et-kv").style.left = u.kv + "%";
     $("#et-kv-ad").textContent = KV[kvSev(u.kv)].ad;
     $("#damga-t").innerHTML = `${partiZaman.getDate()} ${buyukHarf(AY[partiZaman.getMonth()].slice(0, 3))}<span>${iki(P.saat[0])}:${iki(P.saat[1])}</span>`;
@@ -306,14 +306,14 @@
       if (S.tip === "dalga") return `<button class="qs dalga${on}" data-i="${i}"><svg viewBox="0 0 120 40" aria-hidden="true"><path d="${o.dalga}"/></svg><span class="qs-m"><b>${o.ad}</b><small>${o.alt}</small></span><i class="qs-tik">✓</i></button>`;
       return `<button class="qs ikon${on}" data-i="${i}">${ikon(o.v)}<b>${o.ad}</b><i class="qs-tik">✓</i></button>`;
     }).join("");
-    qGovde.innerHTML = `<div class="q-ic ${yon > 0 ? "ileri" : "geri"}"><span class="mono">Soru ${iki(qi + 1)}</span><h3>${S.s}</h3><div class="q-sec q-${S.tip}">${secHTML}</div></div>`;
+    qGovde.innerHTML = `<div class="q-ic ${yon > 0 ? "ileri" : "geri"}"><span class="kunye">Soru ${iki(qi + 1)}</span><h3>${S.s}</h3><div class="q-sec q-${S.tip}">${secHTML}</div></div>`;
     $("#q-sayac").textContent = `${iki(qi + 1)} / 04`;
     $("#q-geri").style.visibility = qi ? "visible" : "hidden";
   }
   function qSon() {
     bitti = true; adimCiz();
     const m = eslestir(hedef())[0];
-    qGovde.innerHTML = `<div class="q-ic ileri q-son"><span class="mono">Profilin hazır</span><h3>Senin fincanın:<br><em>${m.u.ad}</em></h3><ul class="q-ozet">${SORU.map((S) => `<li><span class="mono">${S.ad}</span><b>${S.sec[cevap[S.k]].ad}</b></li>`).join("")}</ul><div class="q-son-btn"><button class="btn koyu" data-es-ekle>Sepete ekle · ${tl(m.u.f)}</button><button class="btn cizgi" id="q-bastan">Baştan başla</button></div></div>`;
+    qGovde.innerHTML = `<div class="q-ic ileri q-son"><span class="kunye">Profilin hazır</span><h3>Senin fincanın:<br><em>${m.u.ad}</em></h3><ul class="q-ozet">${SORU.map((S) => `<li><span class="kunye">${S.ad}</span><b>${S.sec[cevap[S.k]].ad}</b></li>`).join("")}</ul><div class="q-son-btn"><button class="btn koyu" data-es-ekle>Sepete ekle · ${tl(m.u.f)}</button><button class="btn cizgi" id="q-bastan">Baştan başla</button></div></div>`;
     $("#q-sayac").textContent = "Tamamlandı";
     $("#q-geri").style.visibility = "visible";
   }
@@ -328,15 +328,15 @@
       <div class="es-ic${sonEslesme && sonEslesme !== u.id ? " degisti" : ""}">
         <div class="es-foto"><img src="f/${u.img}.webp" alt="${u.ad}" style="object-position:${u.pos || "50% 50%"}"></div>
         <div class="es-bilgi">
-          <span class="mono es-yuzde">%${yuzde(m.d)} eşleşme</span>
+          <span class="kunye es-yuzde">%${yuzde(m.d)} eşleşme</span>
           <h4>${u.ad}</h4>
-          <span class="mono">${u.ulke} · ${u.bolge} · ${u.islem}</span>
+          <span class="kunye">${u.ulke} · ${u.bolge} · ${u.islem}</span>
           <div class="es-kv"><span class="kv-olcer acik"><i style="left:${u.kv}%"></i></span><span>${KV[kvSev(u.kv)].ad} kavurma</span></div>
           <p class="es-og">${ikon(og.id)}Öğütme: <b>${og.ad}</b></p>
         </div>
       </div>
       <div class="es-btn"><button class="btn turuncu" data-es-ekle>Sepete ekle · ${tl(u.f)}</button><button class="btn cizgi-acik" data-es-incele>İncele</button></div>
-      <p class="es-yakin mono">Yakın eşleşme: ${sira[1].u.ad} · %${yuzde(sira[1].d)}</p>`;
+      <p class="es-yakin kunye">Yakın eşleşme: ${sira[1].u.ad} · %${yuzde(sira[1].d)}</p>`;
     sonEslesme = u.id;
     const rk = $("#radar-kart"), once = rk.classList.contains("bitti");
     rk.classList.toggle("bitti", n === 4);
@@ -373,7 +373,7 @@
   qCiz(1); eslesmeCiz();
 
   // ---------- 2. ÖĞÜTME SEÇİCİ ----------
-  $("#og-yontem").innerHTML = OG.map((o, i) => `<button role="radio" data-og="${o.id}" aria-checked="false"><span class="mono">${iki(i + 1)}</span>${ikon(o.id)}<b>${o.ad}</b><small class="mono">${o.boy}</small></button>`).join("");
+  $("#og-yontem").innerHTML = OG.map((o, i) => `<button role="radio" data-og="${o.id}" aria-checked="false">${ikon(o.id)}<b>${o.ad}</b><small class="kunye">${o.boy}</small></button>`).join("");
   const POOL = 900, GA = Math.PI * (3 - Math.sqrt(5));
   const tepsi = $("#tepsi"), PT = [];
   const PR = ["#6e4329", "#7d4e2e", "#5c3720", "#8b5b37", "#4f2f1c", "#966641"];
@@ -412,7 +412,7 @@
     $("#og-ad").textContent = o.ad;
     $("#og-not").textContent = o.not;
     $("#og-imlec").style.left = o.olcek + "%";
-    $("#og-veri").innerHTML = [["Partikül", o.boy], ["Su", o.su], ["Süre", o.sure], ["Oran", o.oran]].map(([a, b]) => `<div><dt class="mono">${a}</dt><dd>${b}</dd></div>`).join("");
+    $("#og-veri").innerHTML = [["Partikül", o.boy], ["Su", o.su], ["Süre", o.sure], ["Oran", o.oran]].map(([a, b]) => `<div><dt class="kunye">${a}</dt><dd>${b}</dd></div>`).join("");
     const img = $("#og-foto"); img.classList.add("gecis"); clearTimeout(ogFotoT);
     ogFotoT = setTimeout(() => { const bit = () => img.classList.remove("gecis"); img.onload = bit; img.src = `f/${o.foto}.webp`; if (img.complete) bit(); }, 220);
     const dr = $("#og-durum"); dr.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Tüm kahvelerde ve kutunda ön seçili: <b>${o.ad}</b></span>`;
@@ -498,15 +498,15 @@
         <img class="ana" src="f/${u.img}.webp" alt="${u.ad} kahve çekirdeği" loading="lazy" style="object-position:${u.pos || "50% 50%"}">
         <img class="arka" src="f/${u.hov}.webp" alt="" loading="lazy">
         ${u.rz ? `<span class="rz">${u.rz}</span>` : ""}
-        <span class="k-kv mono"><i style="background:${rgb(kvRenk(u.kv))}"></i>${KV[kvSev(u.kv)].ad}</span>
+        <span class="k-kv kunye"><i style="background:${rgb(kvRenk(u.kv))}"></i>${KV[kvSev(u.kv)].ad}</span>
         <div class="k-hizli">
-          <span class="mono k-og">Öğütme: ${ogBul(urunOg(u)).kisa}</span>
+          <span class="kunye k-og">Öğütme: ${ogBul(urunOg(u)).kisa}</span>
           <div class="k-g">${GR_KAHVE.map((g) => `<button data-hg="${g}"><b>${gramAd(g)}</b><small>${tl(fiyat(u, g))}</small></button>`).join("")}</div>
         </div>
         <button class="k-arti" data-arti aria-label="${u.ad} 250 g sepete ekle">+</button>
       </div>
       <div class="k-bilgi">
-        <span class="mono">${u.ulke} · ${u.bolge}</span>
+        <span class="kunye">${u.ulke} · ${u.bolge}</span>
         <h3>${u.ad}</h3>
         <p><em>${u.notlar.join(", ")}</em></p>
         <div class="k-alt"><span class="kv-olcer" aria-label="Kavurma: ${KV[kvSev(u.kv)].ad}"><i style="left:${u.kv}%"></i></span><b>${tl(u.f)}<small> / 250 g</small></b></div>
@@ -598,26 +598,26 @@
     $("#urun-pen").innerHTML = `
       <div class="up-gorsel">
         <img id="up-img" src="f/${pen.foto}.webp" alt="${u.ad}" style="object-position:${u.pos || "50% 50%"}">
-        ${!cay ? `<span class="up-parti mono">Son kavurma · ${son.getDate()} ${AY[son.getMonth()]}</span>` : `<span class="up-parti mono">Dökme yaprak · Kraft paket</span>`}
+        ${!cay ? `<span class="up-parti kunye">Son kavurma · ${son.getDate()} ${AY[son.getMonth()]}</span>` : `<span class="up-parti kunye">Dökme yaprak · Kraft paket</span>`}
         <div class="up-kucuk">${!u.hov ? "" : [u.img, u.hov].map((x) => `<button data-foto="${x}" class="${x === pen.foto ? "on" : ""}" aria-label="Fotoğrafı göster"><img src="f/${x}.webp" alt=""></button>`).join("")}</div>
       </div>
       <div class="up-bilgi">
         <button class="kapat" data-kapat aria-label="Kapat">✕</button>
-        <span class="mono">${u.ulke} · ${u.bolge}</span>
+        <span class="kunye">${u.ulke} · ${u.bolge}</span>
         <h3>${u.ad}</h3>
         <p class="up-not"><em>${u.notlar.join(" · ")}</em></p>
-        <div class="up-fiyat"><b id="up-fiyat">${tl(f)}</b><span class="mono" id="up-gram">/ ${gramAd(pen.g)}</span><span class="yildiz">★ 4,${7 + (u.f % 3)} <span>· ${60 + (u.f % 140)} değerlendirme</span></span></div>
-        <div class="up-grup"><span class="mono">Ağırlık</span><div class="secim-cip">${G.map((g) => `<button data-g="${g}" class="${g === pen.g ? "on" : ""}"><b>${gramAd(g)}</b><small>${tl(fiyat(u, g))}</small></button>`).join("")}</div></div>
+        <div class="up-fiyat"><b id="up-fiyat">${tl(f)}</b><span class="kunye" id="up-gram">/ ${gramAd(pen.g)}</span><span class="yildiz">★ 4,${7 + (u.f % 3)} <span>· ${60 + (u.f % 140)} değerlendirme</span></span></div>
+        <div class="up-grup"><span class="kunye">Ağırlık</span><div class="secim-cip">${G.map((g) => `<button data-g="${g}" class="${g === pen.g ? "on" : ""}"><b>${gramAd(g)}</b><small>${tl(fiyat(u, g))}</small></button>`).join("")}</div></div>
         ${cay
-          ? `<div class="up-demle">${ikon("termo")}<div><span class="mono">Sıcaklık</span><b>${u.sicak}</b></div>${ikon("saat")}<div><span class="mono">Süre</span><b>${u.sure}</b></div></div>`
-          : `<div class="up-grup"><span class="mono">Öğütme</span><div class="og-cip">${OG.map((o) => `<button data-og="${o.id}" class="${o.id === pen.og ? "on" : ""}">${ikon(o.id)}<span>${o.kisa}</span></button>`).join("")}</div></div>`}
+          ? `<div class="up-demle">${ikon("termo")}<div><span class="kunye">Sıcaklık</span><b>${u.sicak}</b></div>${ikon("saat")}<div><span class="kunye">Süre</span><b>${u.sure}</b></div></div>`
+          : `<div class="up-grup"><span class="kunye">Öğütme</span><div class="og-cip">${OG.map((o) => `<button data-og="${o.id}" class="${o.id === pen.og ? "on" : ""}">${ikon(o.id)}<span>${o.kisa}</span></button>`).join("")}</div></div>`}
         <div class="up-eylem"><div class="adet buyuk"><button data-adet="-1" aria-label="Azalt">−</button><span id="up-adet">1</span><button data-adet="1" aria-label="Arttır">+</button></div><button class="btn turuncu" data-pekle>Sepete ekle · <span id="up-top">${tl(f)}</span></button></div>
         <div class="mensei">
-          <div class="mk-ust"><span class="mono">Menşei kartı</span><span class="mono">${u.nokta.length > 1 ? u.nokta.length + " menşei" : "≈ " + km.toLocaleString("tr-TR") + " km"} → İstanbul</span></div>
+          <div class="mk-ust"><span class="kunye">Menşei kartı</span><span class="kunye">${u.nokta.length > 1 ? u.nokta.length + " menşei" : "≈ " + km.toLocaleString("tr-TR") + " km"} → İstanbul</span></div>
           ${haritaSVG(u)}
-          <dl class="mk-veri">${veri.map(([a, b]) => `<div><dt class="mono">${a}</dt><dd>${b}</dd></div>`).join("")}</dl>
+          <dl class="mk-veri">${veri.map(([a, b]) => `<div><dt class="kunye">${a}</dt><dd>${b}</dd></div>`).join("")}</dl>
         </div>
-        ${cay ? `<p class="up-acik">${u.acik}</p>` : `<div class="up-tat"><span class="mono">Tat haritası</span><div class="up-radar" id="up-radar"></div><div><span class="mono">Tadım notaları</span><ul class="nota">${u.notlar.map((n) => `<li>${n}</li>`).join("")}</ul><p>${u.acik}</p></div></div>`}
+        ${cay ? `<p class="up-acik">${u.acik}</p>` : `<div class="up-tat"><span class="kunye">Tat haritası</span><div class="up-radar" id="up-radar"></div><div><span class="kunye">Tadım notaları</span><ul class="nota">${u.notlar.map((n) => `<li>${n}</li>`).join("")}</ul><p>${u.acik}</p></div></div>`}
         <details open><summary>Demleme önerisi</summary><p id="up-demle">${demleMetni()}</p></details>
         <details><summary>Kargo ve tazelik</summary><p>${cay ? "Çaylar stoktan 1 iş gününde kargoya verilir. Işık ve nem almayan kilitli kraft pakette gelir." : `Siparişin ${tarihUzun(sk)} sabahı kavrulur ve aynı gün kargoya verilir. Paketin üzerinde parti numarası ve kavurma tarihi yazar.`} 750 TL üzeri kargo ücretsiz.</p></details>
       </div>`;
@@ -655,7 +655,7 @@
   // ---------- 4. KENDİ KUTUNU YAP ----------
   const kutu = [];
   let abone = 0;
-  $("#ks-liste").innerHTML = KAHVE.map((u) => `<button class="ks" data-id="${u.id}"><span class="ks-f"><img src="f/${u.img}.webp" alt="" loading="lazy" style="object-position:${u.pos || "50% 50%"}"></span><span class="ks-m"><b>${u.ad}</b><small class="mono">${u.ulke} · ${KV[kvSev(u.kv)].ad}</small><span class="ks-fi">${tl(u.f)}</span></span><span class="ks-arti" aria-hidden="true">+</span><span class="ks-adet"></span></button>`).join("");
+  $("#ks-liste").innerHTML = KAHVE.map((u) => `<button class="ks" data-id="${u.id}"><span class="ks-f"><img src="f/${u.img}.webp" alt="" loading="lazy" style="object-position:${u.pos || "50% 50%"}"></span><span class="ks-m"><b>${u.ad}</b><small class="kunye">${u.ulke} · ${KV[kvSev(u.kv)].ad}</small><span class="ks-fi">${tl(u.f)}</span></span><span class="ks-arti" aria-hidden="true">+</span><span class="ks-adet"></span></button>`).join("");
   $("#kutu-ogutme").innerHTML = OG.map((o) => `<button data-og="${o.id}" class="${o.id === ogSecim ? "on" : ""}" title="${o.ad}">${ikon(o.id)}<span>${o.kisa}</span></button>`).join("");
   const torbaHTML = (u) => `<span class="torba-ust"></span><span class="valf"></span><span class="torba-et" style="--r:${u.renk}"><small>${u.ulke}</small><b>${u.kisa}</b><i>250 g</i></span><span class="torba-kv" style="background:${rgb(kvRenk(u.kv))}"></span>`;
   function kutuHesap() {
@@ -685,11 +685,11 @@
   function takvimCiz() {
     const ilk = sonrakiKavurma(new Date(Date.now() + 12 * 36e5));
     if (!abone) {
-      $("#takvim").innerHTML = `<div class="tk-tek">${ikon("saat")}<div><span class="mono">Kargo</span><b>${tarihUzun(ilk)}</b><small>Kavrulduğu gün yola çıkar</small></div></div>`;
+      $("#takvim").innerHTML = `<div class="tk-tek">${ikon("saat")}<div><span class="kunye">Kargo</span><b>${tarihUzun(ilk)}</b><small>Kavrulduğu gün yola çıkar</small></div></div>`;
       return;
     }
     const ts = [0, 1, 2, 3].map((k) => new Date(ilk.getFullYear(), ilk.getMonth(), ilk.getDate() + k * abone));
-    $("#takvim").innerHTML = `<span class="mono tk-bas">Teslimat takvimin · her ${abone / 7} haftada bir ${GUN[ilk.getDay()]}</span><div class="tk-sira">${ts.map((d, k) => `<div class="tk" style="animation-delay:${k * 70}ms"><small class="mono">${k + 1}. kutu</small><b>${d.getDate()}</b><span>${AY[d.getMonth()].slice(0, 3)} · ${GUN[d.getDay()].slice(0, 3)}</span></div>`).join("")}<div class="tk devam" style="animation-delay:280ms"><small class="mono">sonra</small><b>…</b><span>istediğinde durdur</span></div></div>`;
+    $("#takvim").innerHTML = `<span class="kunye tk-bas">Teslimat takvimin · her ${abone / 7} haftada bir ${GUN[ilk.getDay()]}</span><div class="tk-sira">${ts.map((d, k) => `<div class="tk" style="animation-delay:${k * 70}ms"><small class="kunye">${k + 1}. kutu</small><b>${d.getDate()}</b><span>${AY[d.getMonth()].slice(0, 3)} · ${GUN[d.getDay()].slice(0, 3)}</span></div>`).join("")}<div class="tk devam" style="animation-delay:280ms"><small class="kunye">sonra</small><b>…</b><span>istediğinde durdur</span></div></div>`;
   }
   function segRay() { const on = $("#seg .on"), ray = $("#seg .seg-ray"); ray.style.left = on.offsetLeft + "px"; ray.style.width = on.offsetWidth + "px"; }
   function kutuEkle(id) {
@@ -734,10 +734,10 @@
     <article class="cay-kart" data-id="${u.id}">
       <div class="ct-foto"><img src="f/${u.img}.webp" alt="${u.ad}" loading="lazy"></div>
       <div class="ct-ic">
-        <span class="mono">${u.ulke} · ${u.bolge}</span>
+        <span class="kunye">${u.ulke} · ${u.bolge}</span>
         <h3>${u.ad}</h3>
         <p><em>${u.notlar.join(", ")}</em></p>
-        <div class="ct-demle mono"><span>${ikon("termo")}${u.sicak}</span><span>${ikon("saat")}${u.sure}</span></div>
+        <div class="ct-demle kunye"><span>${ikon("termo")}${u.sicak}</span><span>${ikon("saat")}${u.sure}</span></div>
         <div class="ct-alt"><b>${tl(u.f)}<small> / 100 g</small></b><button class="ct-arti" data-carti aria-label="${u.ad} 100 g sepete ekle">+</button></div>
       </div>
     </article>`).join("");

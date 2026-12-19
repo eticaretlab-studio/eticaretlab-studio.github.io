@@ -6,8 +6,8 @@
 <title>Atelier · Kadın giyim demo tasarımı | E-Ticaret Lab</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="atelier.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="atelier.css?v=4">
 </head>
 <body>
 <div class="demo-serit">Bu bir <a href="../../" target="_top">E-Ticaret Lab</a> demo tasarımıdır · Görseller örnektir</div>
@@ -16,7 +16,7 @@
   <nav class="sol"><a href="#podyum">Podyum</a><a href="#vitrin">Vitrin</a><a href="#kabin">Beden kabini</a><a href="#hikaye">Hikâyeler</a></nav>
   <a class="marka" href="#podyum">ATELIER<sup>®</sup></a>
   <div class="sag">
-    <span class="mono saat" id="saat">İST --:--</span>
+    <span class="etiket saat" id="saat">İST --:--</span>
     <button class="sepet-btn" id="sepet-btn" aria-label="Sepet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="sepet-say">0</b></button>
   </div>
 </header>
@@ -24,9 +24,9 @@
 <!-- 1. PODYUM -->
 <section class="podyum" id="podyum">
   <div class="pd-ust">
-    <span class="mono">[ SS26 · Podyum ]</span>
+    <span class="etiket">SS26 · Podyum</span>
     <h1>Kombini <em>dene.</em></h1>
-    <p class="mono ipucu">Sürükle · Ok tuşları · Görünüme dokun</p>
+    <p class="etiket ipucu">Sürükle · Ok tuşları · Görünüme dokun</p>
   </div>
   <div class="sahne" id="sahne"></div>
   <div class="pd-alt">
@@ -36,7 +36,7 @@
   </div>
   <div class="cizelge" id="cizelge"></div>
   <aside class="kombin" id="kombin" aria-hidden="true">
-    <div class="kb-bas"><div><span class="mono" id="kb-no"></span><h3 id="kb-ad"></h3></div><button class="kapat" id="kb-kapat" aria-label="Kapat">✕</button></div>
+    <div class="kb-bas"><div><span class="etiket" id="kb-no"></span><h3 id="kb-ad"></h3></div><button class="kapat" id="kb-kapat" aria-label="Kapat">✕</button></div>
     <div class="kb-liste" id="kb-liste"></div>
     <div class="kb-alt" id="kb-alt"></div>
   </aside>
@@ -46,26 +46,26 @@
 
 <!-- 2. VİTRİN -->
 <section class="bolum" id="vitrin">
-  <div class="bb"><span class="mono">[ Vitrin ]</span><h2>Rengine dokun,<br><em>görünümü değiştir.</em></h2></div>
+  <div class="bb"><span class="etiket">Vitrin</span><h2>Rengine dokun,<br><em>görünümü değiştir.</em></h2></div>
   <div class="vitrin" id="vitrin-izgara"></div>
 </section>
 
 <!-- 3. BEDEN KABİNİ -->
 <section class="bolum kabin" id="kabin">
-  <div class="bb"><span class="mono">[ Beden kabini ]</span><h2>Bedenini tahmin etme,<br><em>kabin söylesin.</em></h2></div>
+  <div class="bb"><span class="etiket">Beden kabini</span><h2>Hangi beden olur?<br><em>Kabin söylesin.</em></h2></div>
   <div class="kb-izgara">
     <div class="ayna"><div class="ayna-ic"><img id="ayna-img" src="f/l12.webp" alt="Kabin"><div class="olcu" id="olcu"></div></div></div>
     <div class="kabin-panel">
       <div class="adim-bar" id="adim-bar"><i class="on"></i><i></i><i></i></div>
       <div class="adim on" data-a="0">
-        <span class="mono">01 / 03</span><h3>Ölçülerin</h3>
+        <span class="etiket">01 / 03</span><h3>Ölçülerin</h3>
         <label class="kaydir"><span>Boy <b id="boy-d">165</b> cm</span><input type="range" id="boy" min="145" max="190" value="165"></label>
         <label class="kaydir"><span>Kilo <b id="kilo-d">60</b> kg</span><input type="range" id="kilo" min="40" max="110" value="60"></label>
-        <div class="canli mono">Anlık tahmin <b id="anlik">M</b></div>
+        <div class="canli etiket">Anlık tahmin <b id="anlik">M</b></div>
         <button class="btn koyu tam" data-ileri>Devam →</button>
       </div>
       <div class="adim" data-a="1">
-        <span class="mono">02 / 03</span><h3>Vücut tipin</h3>
+        <span class="etiket">02 / 03</span><h3>Vücut tipin</h3>
         <div class="secim3" id="tip">
           <button data-v="-1"><svg viewBox="0 0 40 60"><path d="M15 6h10l2 16-3 10 3 22H13l3-22-3-10z"/></svg>İnce</button>
           <button data-v="0" class="on"><svg viewBox="0 0 40 60"><path d="M13 6h14l3 16-4 10 4 22H10l4-22-4-10z"/></svg>Orta</button>
@@ -74,7 +74,7 @@
         <div class="satir"><button class="btn cizgi" data-geri>←</button><button class="btn koyu" data-ileri style="flex:1">Devam →</button></div>
       </div>
       <div class="adim" data-a="2">
-        <span class="mono">03 / 03</span><h3>Nasıl giymeyi seversin?</h3>
+        <span class="etiket">03 / 03</span><h3>Nasıl giymeyi seversin?</h3>
         <div class="secim-liste" id="kalip">
           <button data-v="-1"><b>Dar</b><small>Vücudu saran</small></button>
           <button data-v="0" class="on"><b>Tasarlandığı gibi</b><small>Modelin kendi kalıbı</small></button>
@@ -84,7 +84,7 @@
       </div>
       <div class="adim" data-a="3">
         <div class="sonuc"><div class="halka"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/><circle id="halka-dolu" cx="60" cy="60" r="54"/></svg><b id="sonuc-beden">M</b></div>
-          <div><span class="mono" id="sonuc-uyum">%92 uyum</span><p id="sonuc-not"></p></div></div>
+          <div><span class="etiket" id="sonuc-uyum">%92 uyum</span><p id="sonuc-not"></p></div></div>
         <div class="cubuklar" id="cubuklar"></div>
         <div class="satir"><button class="btn cizgi" id="yeniden">Yeniden</button><button class="btn koyu" id="beden-vitrin" style="flex:1">Bu bedenle alışverişe başla</button></div>
       </div>
@@ -94,11 +94,11 @@
 
 <!-- 4. HİKÂYELER -->
 <section class="bolum hikaye" id="hikaye">
-  <div class="bb"><span class="mono">[ Alışveriş hikâyeleri ]</span><h2>Dokun, geç,<br><em>hikâyeden al.</em></h2></div>
+  <div class="bb"><span class="etiket">Alışveriş hikâyeleri</span><h2>Dokun, geç,<br><em>hikâyeden al.</em></h2></div>
   <div class="hk-izgara">
     <div class="telefon"><div class="ekran" id="ekran">
       <div class="hk-bar" id="hk-bar"></div>
-      <div class="hk-ust"><span class="hk-av">A</span><b>atelier</b><span class="mono" id="hk-baslik"></span><button class="hk-dur" id="hk-dur" aria-label="Durdur">❚❚</button></div>
+      <div class="hk-ust"><span class="hk-av">A</span><b>atelier</b><span class="etiket" id="hk-baslik"></span><button class="hk-dur" id="hk-dur" aria-label="Durdur">❚❚</button></div>
       <div class="hk-medya" id="hk-medya"></div>
       <button class="hk-dokun sol" id="hk-sol" aria-label="Önceki hikâye"></button><button class="hk-dokun sag" id="hk-sag" aria-label="Sonraki hikâye"></button>
       <div class="hk-urun" id="hk-urun"></div>
@@ -116,15 +116,15 @@
 <!-- 5. KAZI KAZAN -->
 <section class="bolum kazi" id="kazi">
   <div class="kz-izgara">
-    <div><span class="mono">[ Kazı kazan ]</span><h2>İlk siparişe<br><em>kazıyarak indirim.</em></h2><p>Ziyaretçi oyuna davet edilir, kazıdığı kod ilk siparişte geçerli olur. Sıkıcı açılır pencere yerine oynanan bir indirim.</p></div>
-    <div class="kart-kazi" id="kart-kazi"><div class="kk-alt"><span class="mono">Tebrikler</span><b>%15</b><code>ATELIER15</code><button class="btn koyu" id="kod-kopya">Kodu kopyala</button></div><canvas id="kazi-tuval"></canvas><span class="kk-ipucu mono" id="kk-ipucu">Parmağınla kazı ✦</span></div>
+    <div><span class="etiket">Kazı kazan</span><h2>İlk siparişe<br><em>kazıyarak indirim.</em></h2><p>Ziyaretçi oyuna davet edilir, kazıdığı kod ilk siparişte geçerli olur. Sıkıcı açılır pencere yerine oynanan bir indirim.</p></div>
+    <div class="kart-kazi" id="kart-kazi"><div class="kk-alt"><span class="etiket">Tebrikler</span><b>%15</b><code>ATELIER15</code><button class="btn koyu" id="kod-kopya">Kodu kopyala</button></div><canvas id="kazi-tuval"></canvas><span class="kk-ipucu etiket" id="kk-ipucu">Parmağınla kazı ✦</span></div>
   </div>
 </section>
 
 <footer class="alt">
   <div class="marka">ATELIER<sup>®</sup></div>
-  <div class="mono">1.500 TL üzeri ücretsiz kargo · 14 gün iade · Kapıda ödeme</div>
-  <a class="mono" href="../../" target="_top">E-Ticaret Lab tasarımıdır ↗</a>
+  <div class="etiket">1.500 TL üzeri ücretsiz kargo · 14 gün iade · Kapıda ödeme</div>
+  <a class="etiket" href="../../" target="_top">E-Ticaret Lab tasarımıdır ↗</a>
 </footer>
 
 <div class="perde" id="perde"></div>
@@ -137,6 +137,6 @@
 </aside>
 <div class="bildirim" id="bildirim"></div>
 
-<script src="atelier.js?v=3"></script>
+<script src="atelier.js?v=4"></script>
 </body>
 </html>

@@ -639,7 +639,7 @@
         ${d.k === "krem" ? `<path d="M84 96c8-12 26-12 30 0s-10 18-18 10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/>` : ""}
         <ellipse class="parlak" cx="78" cy="${d.damla ? 92 : 76}" rx="${d.damla ? 9 : 16}" ry="${d.damla ? 16 : 9}" fill="#fff" opacity="${d.k === "krem" ? 0.6 : 0.75}" transform="rotate(-30 78 76)"/>
       </svg>
-      <div><span class="dm">Doku ${d.no} · ${d.kim}</span><h3>${DOKU_AD[d.k]}</h3><p>${d.d}</p>
+      <div><span class="dm">${d.kim} cilt</span><h3>${DOKU_AD[d.k]}</h3><p>${d.d}</p>
         <div class="olcek">${d.olc.map((v, j) => `<span>${OLC_AD[j]}</span><span>${[1, 2, 3, 4, 5].map((x) => `<i class="${x <= v ? "on" : ""}"></i>`).join("")}</span>`).join("")}</div>
         <span class="dk-git">${DOKU_AD[d.k]} dokulu ${n} ürün →</span></div>
     </button>`;

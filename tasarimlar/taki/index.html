@@ -7,8 +7,8 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0D0A08">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Jost:wght@300;400;500;600&family=DM+Mono:wght@400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="karat.css?v=4">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="karat.css?v=5">
 </head>
 <body>
 <!-- Metal tonu filtreleri: yalnızca altın/gümüş tonlu pikselleri boyar, taş ve zemin rengini korur -->
@@ -55,7 +55,7 @@
 
 <header class="bas">
   <a class="marka" href="#isik" aria-label="Karat ana sayfa"><svg><use href="#i-elmas"/></svg><span>Karat</span></a>
-  <nav class="menu"><a href="#yakindan">Yakından bak</a><a href="#uzerinde">Üzerinde gör</a><a href="#koleksiyon">Koleksiyon</a><a href="#hediye">Hediye kutusu</a><a href="#olcer">Yüzük ölçer</a></nav>
+  <nav class="menu"><a href="#yakindan">Yakından bak</a><a href="#uzerinde">Üzerinde gör</a><a href="#koleksiyon">Koleksiyon</a><a href="#hediye">Hediye kutusu</a></nav>
   <div class="sag">
     <span class="randevu">Nişantaşı atölye · Randevuyla</span>
     <button class="sepet-btn" id="sepet-btn" aria-label="Sepet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5.5 8.5h13l-1 11.5h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg><b id="sepet-say">0</b></button>
@@ -67,10 +67,10 @@
   <canvas class="toz" id="toz" aria-hidden="true"></canvas>
   <div class="isik-ic">
     <div class="is-metin">
-      <span class="etiket"><i></i>İnce mücevher atölyesi · İstanbul, 1987</span>
+      <span class="etiket"><i></i>İnce mücevher atölyesi&nbsp;· İstanbul, 1987</span>
       <h1>Işığı<br><em>üzerinde</em><br>taşı.</h1>
       <p>18 ayar damgalı altın, sertifikalı pırlanta. Her parça atölyemizde elde bitirilir. Yakından bak, üzerinde gör, hediye kutusunu kendin kur.</p>
-      <div class="is-cta"><a class="btn altin" href="#koleksiyon">Koleksiyonu keşfet</a><a class="btn hat" href="#olcer">Yüzük ölçünü bul</a></div>
+      <div class="is-cta"><a class="btn altin" href="#koleksiyon">Koleksiyonu keşfet</a><a class="btn hat" href="#hediye">Hediye kutusu kur</a></div>
       <ul class="is-guven"><li><b>18K</b><span>Damgalı altın</span></li><li><b>%100</b><span>Sertifikalı taş</span></li><li><b>Ömür boyu</b><span>Ücretsiz bakım</span></li></ul>
     </div>
     <div class="kemerler" id="kemerler">
@@ -87,7 +87,7 @@
 
 <!-- 1. YAKINDAN BAK -->
 <section class="bolum lup-b" id="yakindan">
-  <div class="bb"><span class="etiket"><i></i>01 · Yakından bak</span><h2>Her taşı<br><em>büyüteçle incele.</em></h2><p>İmleci ya da parmağını ürünün üzerinde gezdir: kuyumcu büyüteci 2,5× yakınlaştırır, taşlar ışığı yakalar. Metali ve ayarı değiştir, fiyat anında güncellensin.</p></div>
+  <div class="bb"><span class="etiket"><i></i>Yakından bak</span><h2>Her taşı,<br><em>her kesimi gör.</em></h2><p>İmleci ya da parmağını ürünün üzerinde gezdir: kuyumcu büyüteci 2,5× yakınlaştırır, taşlar ışığı yakalar. Metali ve ayarı değiştir, fiyat anında güncellensin.</p></div>
   <div class="lup-izgara">
     <div class="lup-sol">
       <div class="lup-sahne" id="lup-sahne" tabindex="0" aria-label="Büyüteçli ürün görseli. Ok tuşlarıyla büyüteci gezdirebilirsin.">
@@ -129,7 +129,7 @@
 
 <!-- 2. ÜZERİNDE GÖR -->
 <section class="bolum uz-b" id="uzerinde">
-  <div class="bb"><span class="etiket"><i></i>02 · Üzerinde gör</span><h2>Vitrinde değil,<br><em>boyunda gör.</em></h2><p>Ürünün üzerine gel, aynı parça modelin üzerinde belirsin. Zincir boyunu seç; boyun şeması kolyenin tam nereye düşeceğini çizsin.</p></div>
+  <div class="bb"><span class="etiket"><i></i>Üzerinde gör</span><h2>Vitrinde değil,<br><em>boyunda gör.</em></h2><p>Ürünün üzerine gel, aynı parça modelin üzerinde belirsin. Zincir boyunu seç; boyun şeması kolyenin tam nereye düşeceğini çizsin.</p></div>
   <div class="uz-izgara">
     <div class="uz-ray" id="uz-ray"></div>
     <div class="uz-sahne" id="uz-sahne">
@@ -163,14 +163,14 @@
 
 <!-- 3. KOLEKSİYON -->
 <section class="bolum kol-b" id="koleksiyon">
-  <div class="bb"><span class="etiket"><i></i>03 · Koleksiyon</span><h2>Altının üç tonu,<br><em>tek dokunuşta.</em></h2><p>Noktalara dokun, metal tonu fotoğrafın üzerinde değişsin. Kayıtlı yüzük ölçün varsa hızlı eklemede hazır gelir.</p></div>
+  <div class="bb"><span class="etiket"><i></i>Koleksiyon</span><h2>Altının üç tonu,<br><em>tek dokunuşta.</em></h2><p>Noktalara dokun, metal tonu fotoğrafın üzerinde değişsin. Kayıtlı yüzük ölçün varsa hızlı eklemede hazır gelir.</p></div>
   <div class="filtre" id="filtre"></div>
   <div class="izgara" id="izgara"></div>
 </section>
 
 <!-- 4. HEDİYE KUTUSU -->
 <section class="bolum hd-b" id="hediye">
-  <div class="bb"><span class="etiket"><i></i>04 · Hediye kutusu</span><h2>Kutusunu seç,<br><em>içini sen doldur.</em></h2><p>Kadife, deri ya da ahşap. Üç parçaya kadar ekle; iki parçada %8, üç parçada %15 indirim. El yazılı notunu yaz, teslim gününü seç.</p></div>
+  <div class="bb"><span class="etiket"><i></i>Hediye kutusu</span><h2>Kutusunu seç,<br><em>içini sen doldur.</em></h2><p>Kadife, deri ya da ahşap. Üç parçaya kadar ekle; iki parçada %8, üç parçada %15 indirim. El yazılı notunu yaz, teslim gününü seç.</p></div>
   <div class="hd-izgara">
     <div class="hd-sahne" id="hd-sahne">
       <div class="hd-isik"></div>
@@ -215,52 +215,6 @@
   </div>
 </section>
 
-<!-- 5. YÜZÜK ÖLÇER -->
-<section class="bolum ol-b" id="olcer">
-  <div class="bb"><span class="etiket"><i></i>05 · Yüzük ölçer</span><h2>Ölçünü ekrandan,<br><em>bir yüzükle bul.</em></h2><p>Önce bir banka kartıyla ekranını kalibre et, sonra kendi yüzüğünü ekrana koy ve daireyi iç kenarına oturt. Türk ölçün hesaplanır ve ürünlerde ön seçili gelir.</p></div>
-  <div class="ol-izgara">
-    <div class="ol-sahne" id="ol-sahne">
-      <div class="ol-alan on" id="ol-kart-alan">
-        <div class="kart-cerceve" id="kart-cerceve">
-          <span class="kc-cip"></span>
-          <span class="kc-yazi">Kartını buraya yasla</span>
-          <span class="kc-olcu kc-en" id="kc-en">85,6 mm</span>
-          <span class="kc-olcu kc-boy" id="kc-boy">54 mm</span>
-        </div>
-      </div>
-      <div class="ol-alan" id="ol-halka-alan">
-        <div class="halka-olcu" id="halka-olcu"><i class="ho-cap"></i><i class="ho-dikey"></i><span id="halka-mm">17,2 mm</span></div>
-        <div class="cetvel" id="cetvel"><i id="cetvel-cizgi"></i><span>0</span><span id="cetvel-son">40 mm</span></div>
-      </div>
-      <span class="ol-not" id="ol-not">Ekrana dik bak, kartı ekrana tam yasla</span>
-    </div>
-    <div class="ol-panel">
-      <div class="ol-sekme" id="ol-sekme"><button type="button" class="on" data-ol="1"><b>1</b>Kalibrasyon</button><button type="button" data-ol="2"><b>2</b>Yüzük</button></div>
-      <div class="ol-icerik on" data-ol="1">
-        <h3>Ekranını kartla eşle</h3>
-        <p>Herhangi bir banka kartını (85,6 × 54 mm) ekrandaki çerçevenin üzerine yasla. Kaydırıcıyla çerçeveyi kartın kenarlarına tam oturt.</p>
-        <label class="kaydir"><span>Çerçeve genişliği</span><input type="range" id="kalib" min="2.4" max="6" step="0.01" value="3.8"></label>
-        <div class="ince-ayar"><button type="button" id="kalib-eksi" aria-label="Küçült">−</button><span id="kalib-deger">3,80 px/mm</span><button type="button" id="kalib-arti" aria-label="Büyüt">+</button></div>
-        <button class="btn altin tam" id="kalib-tamam" type="button">Kart oturdu, devam et</button>
-        <button class="metin-btn" id="kalib-atla" type="button">Kartım yok, tahmini ölçekle devam et</button>
-      </div>
-      <div class="ol-icerik" data-ol="2">
-        <h3>Yüzüğünü daireye koy</h3>
-        <p>Yüzüğü ekrana yatır. Altın çizgiyi yüzüğün iç kenarıyla çakıştır.</p>
-        <label class="kaydir"><span>İç çap</span><input type="range" id="cap" min="14" max="23" step="0.1" value="17.2"></label>
-        <div class="ince-ayar"><button type="button" id="cap-eksi" aria-label="Küçült">−</button><span id="cap-deger">17,2 mm</span><button type="button" id="cap-arti" aria-label="Büyüt">+</button></div>
-        <div class="ol-sonuc">
-          <div class="ol-no"><span class="etiket">TR ölçü</span><b id="ol-tr">14</b></div>
-          <dl><div><dt>İç çap</dt><dd id="ol-cap">17,2 mm</dd></div><div><dt>Çevre</dt><dd id="ol-cevre">54,0 mm</dd></div><div><dt>ABD</dt><dd id="ol-abd">7</dd></div></dl>
-        </div>
-        <div class="ol-skala" id="ol-skala"></div>
-        <button class="btn altin tam" id="ol-kaydet" type="button">Bu ölçüyü kaydet</button>
-        <button class="metin-btn" id="ol-geri" type="button">← Kalibrasyona dön</button>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="hizmet">
   <div><svg><use href="#i-muhur"/></svg><b>Sertifikalı taş</b><span>Her pırlanta belgesiyle gelir</span></div>
   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="2.5"/></svg><b>Ömür boyu bakım</b><span>Ücretsiz temizlik ve parlatma</span></div>
@@ -284,6 +238,6 @@
 </aside>
 <div class="bildirim" id="bildirim"></div>
 
-<script src="karat.js?v=1"></script>
+<script src="karat.js?v=2"></script>
 </body>
 </html>

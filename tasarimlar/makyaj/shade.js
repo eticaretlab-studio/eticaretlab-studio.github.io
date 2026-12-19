@@ -400,7 +400,7 @@
     <img src="f/${l.m}.webp" alt="${l.ad}: ${l.alt}" loading="lazy" style="object-position:${l.op || "50% 40%"}">
     ${i === 5 ? "" : l.a.map((a) => `<i class="gk-nokta" style="left:${a.x}%;top:${a.y}%"></i>`).join("")}
     <span class="gk-no">${iki(i + 1)}</span>
-    <span class="gk-bilgi"><b>${l.ad}</b><small>${l.alt}</small><span class="mono"><i>Look'u al · </i>${tl(lookTop(l) * 0.9)}</span></span>
+    <span class="gk-bilgi"><b>${l.ad}</b><small>${l.alt}</small><span class="etiket"><i>Look'u al · </i>${tl(lookTop(l) * 0.9)}</span></span>
   </button>`).join("");
   $("#galeri").addEventListener("click", (e) => { const g = e.target.closest(".gk"); if (g) lookAc(+g.dataset.i); });
   let lAktif = 0, lAdim = -1, lOto = 0, lDur = false;
@@ -546,7 +546,7 @@
         ${u.e ? `<span class="rz ind">%${Math.round((1 - u.f / u.e) * 100)}</span>` : u.rz ? `<span class="rz">${u.rz}</span>` : ""}
         <span class="cip"><i style="background:${t[1]}"></i><span>${t[0]}</span></span>
         <button class="hizli" data-hizli aria-label="${u.ad} hızlı ekle">+</button></div>
-      <div class="uk-b"><span class="mono">${u.tur}</span><div class="ust"><b>${u.ad}</b><span>${tl(u.f)}${u.e ? `<s>${tl(u.e)}</s>` : ""}</span></div>
+      <div class="uk-b"><span class="etiket">${u.tur}</span><div class="ust"><b>${u.ad}</b><span>${tl(u.f)}${u.e ? `<s>${tl(u.e)}</s>` : ""}</span></div>
         <div class="noktalar">${u.ton.map((x, j) => `<button data-t="${j}" class="${j ? "" : "on"}" style="background:${x[1]}" aria-label="${x[0]}" title="${x[0]}"></button>`).join("")}</div></div>
     </article>`;
   }).join("");
@@ -586,10 +586,10 @@
     const u = penU, t = u.ton[penT];
     $("#urun-pen").innerHTML = `<div class="up-g"><img src="f/${u.img}.webp" alt="${u.ad}" style="object-position:${u.op || "50% 50%"}"><span class="cip"><i style="background:${t[1]}"></i><span>${t[0]}</span></span></div>
       <div class="up-b"><button class="kapat" data-kapat aria-label="Kapat">✕</button>
-        <span class="mono">Shade · ${u.tur}</span><h3>${u.ad}</h3>
+        <span class="etiket">Shade · ${u.tur}</span><h3>${u.ad}</h3>
         <span class="yildiz"><b>★ 4.${6 + (u.f % 4)}</b> · ${60 + (u.f % 140)} değerlendirme</span>
         <div class="fiyat">${tl(u.f)}${u.e ? `<s>${tl(u.e)}</s>` : ""}</div>
-        <span class="mono">Ton seç · ${u.ton.length} seçenek</span>
+        <span class="etiket">Ton seç · ${u.ton.length} seçenek</span>
         <div class="up-tonlar">${u.ton.map((x, j) => `<button data-pt="${j}" class="${j === penT ? "on" : ""}" style="background:${x[1]}" aria-label="${x[0]}" title="${x[0]}"></button>`).join("")}</div>
         <div class="up-secili">Seçili ton: <b>${t[0]}</b></div>
         ${u.fon ? `<button class="up-link" data-git="#ton">Tonumu bilmiyorum → ten tonu bulucu</button>` : u.k === "dudak" ? `<button class="up-link" data-git="#renk">Önce fotoğrafta dene → Renk dene</button>` : ""}

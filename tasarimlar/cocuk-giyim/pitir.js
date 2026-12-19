@@ -243,7 +243,7 @@
     $$(".kd-et", svg).forEach((t) => t.classList.toggle("on", +t.dataset.i === S.stop));
     $("#kd-yas").textContent = y.ad; $("#kd-cm").textContent = `Boy: ${aralik(y)}`;
     yeniden($(".kd-orta"), "pop"); yeniden($(".kd-ic"), "pop");
-    $("#kh-bedenler").innerHTML = `<span class="mono">Bu yaşın bedenleri</span>` + y.cm.map((b, k) => `<span class="hb" style="animation-delay:${k * 80}ms"><b>${b}</b> cm · ${BEDEN_YAS[b]}</span>`).join("");
+    $("#kh-bedenler").innerHTML = `<span class="ufak">Bu yaşın bedenleri</span>` + y.cm.map((b, k) => `<span class="hb" style="animation-delay:${k * 80}ms"><b>${b}</b> cm · ${BEDEN_YAS[b]}</span>`).join("");
     $("#kh-cm").textContent = `${n} parça hazır`; yeniden($("#kh-cmet"), "pop");
     $("#kh-ipucu").textContent = y.ipucu; yeniden($("#kh-balon"), "pop");
     $("#kh-say").textContent = `${n} ürünü gör`;
@@ -266,7 +266,7 @@
         <span class="yas-et">${yasAraligi(u.s)}</span>
         ${u.e ? `<span class="rz ind">%${Math.round((1 - u.f / u.e) * 100)}</span>` : u.rz ? `<span class="rz">${u.rz}</span>` : ""}
         ${hazir ? `<button class="ekle-btn hazir" data-hizli="${S.beden}" aria-label="${S.beden} beden hızlı ekle">+ ${S.beden}</button>` : `<button class="ekle-btn" data-ac aria-label="${u.ad} hızlı ekle">+</button>`}
-        <div class="hizli"><span class="mono">Beden seç · hızlı ekle</span><div class="hz-b${bl.length > 4 ? " cok" : ""}">${bl.map((b) => `<button data-hb="${b}" class="${S.beden === b ? "tercih" : ""}" ${yok.includes(b) ? "disabled" : ""}><b>${b}</b><small>${kisa(b)}</small></button>`).join("")}</div></div>
+        <div class="hizli"><span class="ufak">Beden seç · hızlı ekle</span><div class="hz-b${bl.length > 4 ? " cok" : ""}">${bl.map((b) => `<button data-hb="${b}" class="${S.beden === b ? "tercih" : ""}" ${yok.includes(b) ? "disabled" : ""}><b>${b}</b><small>${kisa(b)}</small></button>`).join("")}</div></div>
       </div>
       <div class="bilgi"><div><b>${u.ad}</b><div class="renk-n">${u.r.map((x, i) => `<button data-ri="${i}" class="${i === ri ? "on" : ""}" style="background:${x.k}" aria-label="${x.ad}"></button>`).join("")}</div></div><span class="fy">${tl(u.f)}${u.e ? `<s>${tl(u.e)}</s>` : ""}</span></div>
     </article>`;
@@ -329,11 +329,11 @@
     const u = penU, r = u.r[penR], yok = u.yok || [];
     $("#urun-pen").innerHTML = `<div class="up-gorsel" style="--bg:${PASTEL[URUN.indexOf(u) % 4]}"><div class="ic"><img src="f/${r.i}.webp" alt="${u.ad}" style="object-position:${r.op || "50% 50%"}"></div></div>
       <div class="up-bilgi"><button class="kapat" data-kapat aria-label="Kapat">✕</button>
-        <span class="mono">Pıtır · ${yasAraligi(u.s)} · ${r.ad}</span><h3>${u.ad}</h3>
+        <span class="ufak">Pıtır · ${yasAraligi(u.s)} · ${r.ad}</span><h3>${u.ad}</h3>
         <span class="yildiz"><i>★</i> <b>4,${7 + (u.f % 3)}</b> · ${40 + (u.f % 90)} ebeveyn yorumu</span>
         <div class="fiyat">${tl(u.f)}${u.e ? `<s>${tl(u.e)}</s>` : ""}</div>
         ${u.r.length > 1 ? `<div class="renk-n" style="margin:0 0 18px">${u.r.map((x, i) => `<button data-pr="${i}" class="${i === penR ? "on" : ""}" style="background:${x.k}" aria-label="${x.ad}"></button>`).join("")}</div>` : ""}
-        <div class="up-bas"><span class="mono">Yaş · beden (boy cm)</span>${S.beden ? `<span class="oneri">Rehber önerisi: <b>${S.beden} cm</b></span>` : ""}</div>
+        <div class="up-bas"><span class="ufak">Yaş · beden (boy cm)</span>${S.beden ? `<span class="oneri">Rehber önerisi: <b>${S.beden} cm</b></span>` : ""}</div>
         <div class="up-bedenler">${urunBedenleri(u).map((b) => `<button data-b="${b}" class="${b === penB ? "on" : ""}${b === S.beden ? " tercih" : ""}" ${yok.includes(b) ? "disabled" : ""}><b>${b} cm</b><small>${BEDEN_YAS[b]}</small></button>`).join("")}</div>
         <button class="link" data-rehber>Bedenini bilmiyor musun? Boyunu gir →</button>
         <button class="btn koyu tam" data-pekle>Sepete ekle · ${tl(u.f)}</button>
@@ -531,11 +531,11 @@
     $("#hd-kutu").dataset.p = h.paket;
     $$("#hd-paket button").forEach((b) => b.classList.toggle("on", b.dataset.p === h.paket));
     $("#nk-kime").textContent = `Sevgili ${h.kime.trim() || "minik"},`;
-    const m = $("#nk-metin"); m.textContent = h.not.trim() || "Notun burada el yazısıyla görünecek. İyi ki doğdun!"; m.classList.toggle("bos", !h.not.trim());
+    const m = $("#nk-metin"); m.textContent = h.not.trim() || "Notun burada görünecek. İyi ki doğdun!"; m.classList.toggle("bos", !h.not.trim());
     $("#nk-kimden").textContent = `— ${h.kimden.trim() || "seni sevenler"}`;
     $("#hd-say").textContent = h.not.length;
     $("#fis").classList.toggle("gizli", !h.fatura);
-    $("#hd-ozet").innerHTML = `<span class="mono">Sepete eklenecek</span><div><span>Hediye paketi · ${p.ad}</span><b>${p.f ? tl(p.f) : "Ücretsiz"}</b></div><div><span>Not kartı${h.not.trim() ? "" : " (boş)"}</span><b>Ücretsiz</b></div><div><span>Hediye faturası</span><b>${h.fatura ? "Fiyatsız" : "Yok"}</b></div>${h.acik ? "" : "<em>Hediye modunu açınca bu ekler sepete düşer.</em>"}`;
+    $("#hd-ozet").innerHTML = `<span class="ufak">Sepete eklenecek</span><div><span>Hediye paketi · ${p.ad}</span><b>${p.f ? tl(p.f) : "Ücretsiz"}</b></div><div><span>Not kartı${h.not.trim() ? "" : " (boş)"}</span><b>Ücretsiz</b></div><div><span>Hediye faturası</span><b>${h.fatura ? "Fiyatsız" : "Yok"}</b></div>${h.acik ? "" : "<em>Hediye modunu açınca bu ekler sepete düşer.</em>"}`;
     sepetCiz();
   }
   function hediyeAc(on) {

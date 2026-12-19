@@ -138,11 +138,11 @@
     const ind = sepet.reduce((t, s) => t + (s.liste ? (s.liste - s.f) * s.adet : 0), 0);
     $("#sepet-say").textContent = adet;
     const kalan = Math.max(0, UCRETSIZ - top);
-    $("#ck-kargo").innerHTML = `<div class="ck-k-ust"><span>${kalan ? `Ücretsiz kargoya <b>${tl(kalan)}</b> kaldı` : `<b>Kargo bedava!</b> Çiftin yola hazır.`}</span><span class="mono">${tl(UCRETSIZ)}</span></div><div class="ck-pist"><i style="width:${Math.min(100, (top / UCRETSIZ) * 100)}%"></i></div>`;
+    $("#ck-kargo").innerHTML = `<div class="ck-k-ust"><span>${kalan ? `Ücretsiz kargoya <b>${tl(kalan)}</b> kaldı` : `<b>Kargo bedava!</b> Çiftin yola hazır.`}</span><span class="etiket">${tl(UCRETSIZ)}</span></div><div class="ck-pist"><i style="width:${Math.min(100, (top / UCRETSIZ) * 100)}%"></i></div>`;
     $("#ck-liste").innerHTML = sepet.length
       ? sepet.map((s, i) => `<div class="ck-s"><div class="ck-r">${s.img ? `<img src="f/${s.img}.webp" alt="" style="object-position:${s.pos || "50% 50%"}">` : `<span class="ck-ik">${IKON[s.ik] || ""}</span>`}</div><div class="ck-orta"><b>${s.ad}</b><small>${s.alt || ""}</small><span class="adet"><button data-a="${i}" data-d="-1" aria-label="Azalt">−</button><span>${s.adet}</span><button data-a="${i}" data-d="1" aria-label="Arttır">+</button></span></div><b class="ck-f">${tl(s.f * s.adet)}</b></div>`).join("")
-      : `<div class="ck-bos"><svg viewBox="0 0 30 20" aria-hidden="true"><path d="M7 1h7L8 19H1zM18 1h7l-6 18h-7z"/></svg><p>Sepetin boş</p><span class="mono">Yörüngeden bir çift seç</span></div>`;
-    $("#ck-alt").innerHTML = sepet.length ? `${ind > 0 ? `<div class="ind"><span>Kit indirimi</span><span>−${tl(ind)}</span></div>` : ""}<div class="t"><span>Toplam</span><span>${tl(top)}</span></div><button class="btn tur tam" id="odeme">Güvenli ödemeye geç <span>→</span></button><p class="mono ck-not">Ücretsiz numara değişimi · 30 gün iade</p>` : "";
+      : `<div class="ck-bos"><svg viewBox="0 0 30 20" aria-hidden="true"><path d="M7 1h7L8 19H1zM18 1h7l-6 18h-7z"/></svg><p>Sepetin boş</p><span class="etiket">Yörüngeden bir çift seç</span></div>`;
+    $("#ck-alt").innerHTML = sepet.length ? `${ind > 0 ? `<div class="ind"><span>Kit indirimi</span><span>−${tl(ind)}</span></div>` : ""}<div class="t"><span>Toplam</span><span>${tl(top)}</span></div><button class="btn tur tam" id="odeme">Güvenli ödemeye geç <span>→</span></button><p class="etiket ck-not">Ücretsiz numara değişimi · 30 gün iade</p>` : "";
   }
   $("#ck-liste").addEventListener("click", (e) => {
     const b = e.target.closest("[data-a]"); if (!b) return;
@@ -194,22 +194,22 @@
     const u = st.u, t = kitHesap(st), cok = u.img.length > 1;
     return `<div class="dt-galeri${cok ? "" : " tek"}">
       <div class="dt-buyuk">${u.img.map((x, j) => `<img src="f/${x}.webp" alt="${j ? "" : u.ad}" class="${j === st.gi ? "on" : ""}" style="object-position:${u.pos || "50% 50%"}" draggable="false">`).join("")}
-        <span class="dt-say mono">${u.seri ? u.seri + " · " : ""}<b data-gs>${pad(st.gi + 1)}</b> / ${pad(u.img.length)}</span>${u.genis ? `<span class="dt-genis mono">Geniş kalıp mevcut</span>` : ""}</div>
+        <span class="dt-say etiket">${u.seri ? u.seri + " · " : ""}<b data-gs>${pad(st.gi + 1)}</b> / ${pad(u.img.length)}</span>${u.genis ? `<span class="dt-genis etiket">Geniş kalıp mevcut</span>` : ""}</div>
       ${cok ? `<div class="dt-kucuk">${u.img.map((x, j) => `<button data-g="${j}" class="${j === st.gi ? "on" : ""}" aria-label="Görsel ${j + 1}"><img src="f/${x}.webp" alt=""></button>`).join("")}</div>` : ""}
     </div>
     <div class="dt-bilgi">
-      <span class="mono">${KB[u.kat]} · ${CINS[u.cins]}${u.seri ? " · " + u.seri : ""}</span>
+      <span class="etiket">${KB[u.kat]} · ${CINS[u.cins]}${u.seri ? " · " + u.seri : ""}</span>
       <h3 class="disp">${u.ad}</h3>
-      <div class="dt-satir"><span class="dt-yildiz">★ ${u.puan}<small>${u.yorum} değerlendirme</small></span><span class="mono">${u.renk}</span></div>
+      <div class="dt-satir"><span class="dt-yildiz">★ ${u.puan}<small>${u.yorum} değerlendirme</small></span><span class="etiket">${u.renk}</span></div>
       <div class="dt-fiyat">${tl(u.f)}${u.e ? `<s>${tl(u.e)}</s><em>−%${Math.round((1 - u.f / u.e) * 100)}</em>` : ""}</div>
-      <div class="dt-num-ust"><span class="mono">Numara · EU</span><button class="dt-olcer" data-olcer>${olcerMetin()}</button></div>
+      <div class="dt-num-ust"><span class="etiket">Numara · EU</span><button class="dt-olcer" data-olcer>${olcerMetin()}</button></div>
       <div class="dt-numaralar" data-nums>${numaraHTML(u, st.n)}</div>
       <div class="dt-stok" data-stok>${stokMesaj(u, st.n)}</div>
       <div class="kit">
         <div class="kit-ust"><div><b>Bakım kiti çifti</b><span>Bu çiftle iyi gider · 2+ üründe %15</span></div><span class="kit-rozet disp${t.kitler.length >= 2 ? " on" : ""}">%15</span></div>
-        <div class="kit-cipler">${KIT[kitGrubu(u)].map((k) => `<button class="cip${st.kit.has(k.id) ? " on" : ""}" data-kit="${k.id}" aria-pressed="${st.kit.has(k.id)}"><span class="cip-ik">${IKON[k.ik]}</span><span class="cip-ad">${k.ad}</span><span class="cip-f mono">+${tl(k.f)}</span><span class="cip-tik"></span></button>`).join("")}</div>
+        <div class="kit-cipler">${KIT[kitGrubu(u)].map((k) => `<button class="cip${st.kit.has(k.id) ? " on" : ""}" data-kit="${k.id}" aria-pressed="${st.kit.has(k.id)}"><span class="cip-ik">${IKON[k.ik]}</span><span class="cip-ad">${k.ad}</span><span class="cip-f etiket">+${tl(k.f)}</span><span class="cip-tik"></span></button>`).join("")}</div>
         <div class="kit-ilerleme"><i style="width:${Math.min(100, t.kitler.length * 50)}%"></i></div>
-        <div class="kit-ipucu mono" data-ipucu>${kitIpucu(t)}</div>
+        <div class="kit-ipucu etiket" data-ipucu>${kitIpucu(t)}</div>
         <div class="kit-toplam" data-toplam>${kitToplamHTML(u, t)}</div>
       </div>
       <button class="btn tur tam dt-ekle" data-ekle>Sepete ekle · <b data-cta>${tl(t.top)}</b></button>
@@ -373,7 +373,7 @@
     $("#yr-bilgi").innerHTML = `<div class="yr-b-ic${anim ? "" : " sabit"}">
       <div class="yr-b-sol"><span class="yr-tag">${KB[u.kat]}<i></i>${CINS[u.cins]}${stokT ? `<i></i><em class="${ks ? (ks <= 2 ? "az" : "") : "yok"}">${stokT}</em>` : ""}</span>
         <b class="disp">${u.ad}</b>
-        <div class="yr-meta"><span class="yr-fiyat">${tl(u.f)}${u.e ? `<s>${tl(u.e)}</s>` : ""}</span><span class="mono">${u.renk}</span></div></div>
+        <div class="yr-meta"><span class="yr-fiyat">${tl(u.f)}${u.e ? `<s>${tl(u.e)}</s>` : ""}</span><span class="etiket">${u.renk}</span></div></div>
       <div class="yr-btn"><button class="btn tur" data-incele>İncele <span>→</span></button><button class="btn hat-a" data-yr-hizli>${kayit && ks ? `Hızlı ekle · EU ${kayit.eu}` : "Numara seç"}</button></div></div>`;
     $("#yr-sayac").innerHTML = `<b>${pad(onde + 1)}</b> / ${pad(N)}`;
     $$("#yr-kat button").forEach((b) => b.classList.toggle("on", b.dataset.k === u.kat));
@@ -552,7 +552,7 @@
   }
   function olEslesen(eu) {
     const es = URUN.filter((u) => u.stok[eu] > 0), en = 6;
-    $("#ol-eslesen").innerHTML = `<div class="es-ust"><span class="mono">EU ${eu} numarada stokta</span><b>${es.length} model</b></div><div class="es-liste">${es.slice(0, en).map((u) => `<button data-es="${u.id}" aria-label="${u.ad} incele"><img src="f/${u.img[0]}.webp" alt=""></button>`).join("")}${es.length > en ? `<span class="es-fazla mono">+${es.length - en}</span>` : ""}</div>`;
+    $("#ol-eslesen").innerHTML = `<div class="es-ust"><span class="etiket">EU ${eu} numarada stokta</span><b>${es.length} model</b></div><div class="es-liste">${es.slice(0, en).map((u) => `<button data-es="${u.id}" aria-label="${u.ad} incele"><img src="f/${u.img[0]}.webp" alt=""></button>`).join("")}${es.length > en ? `<span class="es-fazla etiket">+${es.length - en}</span>` : ""}</div>`;
   }
   $("#ol-eslesen").addEventListener("click", (e) => { const b = e.target.closest("[data-es]"); if (b) urunAc(bul(b.dataset.es)); });
   function kaydetDurum(h) {
@@ -627,13 +627,13 @@
   let stil = 45;
   const liste = $("#ku-liste");
   const OZ = [["yas", "Yastık"], ["haf", "Hafiflik"], ["sik", "Şıklık"], ["day", "Dayanım"]];
-  $("#ku-karolar").innerHTML = KULLANIM.map((k, i) => `<button class="ku-karo${secili.has(k.k) ? " on" : ""}" data-k="${k.k}" aria-pressed="${secili.has(k.k)}"><span class="tik"></span>${k.ik}<small>${pad(i + 1)} · ${k.alt}</small><b>${k.ad}</b></button>`).join("");
+  $("#ku-karolar").innerHTML = KULLANIM.map((k) => `<button class="ku-karo${secili.has(k.k) ? " on" : ""}" data-k="${k.k}" aria-pressed="${secili.has(k.k)}"><span class="tik"></span>${k.ik}<small>${k.alt}</small><b>${k.ad}</b></button>`).join("");
   liste.innerHTML = URUN.map((u) => `<div class="ku-s gizli" data-id="${u.id}" data-sira="99" role="button" tabindex="0" aria-label="${u.ad} incele">
       <span class="ku-sira disp">--</span>
       <div class="ku-r"><img src="f/${u.img[0]}.webp" alt="" loading="lazy"></div>
-      <div class="ku-orta"><b>${u.ad}</b><small class="mono">${KB[u.kat]} · ${tl(u.f)}</small>
+      <div class="ku-orta"><b>${u.ad}</b><small class="etiket">${KB[u.kat]} · ${tl(u.f)}</small>
         <div class="ku-barlar">${OZ.map(([k, a]) => `<div class="b-${k}"><em>${a}<b>${u.d[k]}</b></em><span><i></i></span></div>`).join("")}</div></div>
-      <div class="ku-yuzde"><b class="disp">0</b><small class="mono">% uyum</small><em class="ku-oy mono"></em></div>
+      <div class="ku-yuzde"><b class="disp">0</b><small class="etiket">% uyum</small><em class="ku-oy etiket"></em></div>
     </div>`).join("");
   const kuSatirH = () => parseFloat(getComputedStyle(liste).getPropertyValue("--kh")) || 106;
   function kuGuncelle() {
@@ -657,7 +657,7 @@
       el.dataset.p = s.p;
       if (gor) say($(".ku-yuzde b", el), oncedenGor ? eskiP : 0, s.p);
       const oy = $(".ku-oy", el);
-      const rozet = (txt, sinif) => { oy.textContent = txt; oy.className = "ku-oy mono " + sinif; clearTimeout(el._t); el._t = setTimeout(() => (oy.className = "ku-oy mono"), 1700); };
+      const rozet = (txt, sinif) => { oy.textContent = txt; oy.className = "ku-oy etiket " + sinif; clearTimeout(el._t); el._t = setTimeout(() => (oy.className = "ku-oy etiket"), 1700); };
       if (gor && oncedenGor && once !== sira) rozet(once > sira ? `▲${once - sira}` : `▼${sira - once}`, once > sira ? "yukari" : "asagi");
       else if (gor && !oncedenGor && once !== 99) rozet("Yeni", "yeni");
       if (gor && !oncedenGor) {
@@ -698,7 +698,7 @@
   const numNoktaHTML = (u) => u.numaralar.map((n) => { const s = u.stok[n] || 0; return `<span class="${s ? (s <= 2 ? "az" : "") : "yok"}${kayit && kayit.eu === n ? " benim" : ""}" title="EU ${n}: ${s ? (s <= 2 ? "son " + s + " çift" : "stokta") : "tükendi"}">${n}</span>`; }).join("");
   function hizliHTML(u) {
     if (kayit && u.stok[kayit.eu] > 0) return `<button class="k-hk" data-hk><span>Hızlı ekle</span><b>EU ${kayit.eu}</b></button>`;
-    return `<div class="k-hn"><span class="mono">Hızlı ekle · numara seç</span><div>${u.numaralar.map((n) => `<button data-hn="${n}" ${u.stok[n] ? "" : "disabled"} aria-label="EU ${n}">${n}</button>`).join("")}</div></div>`;
+    return `<div class="k-hn"><span class="etiket">Hızlı ekle · numara seç</span><div>${u.numaralar.map((n) => `<button data-hn="${n}" ${u.stok[n] ? "" : "disabled"} aria-label="EU ${n}">${n}</button>`).join("")}</div></div>`;
   }
   function kartHTML(u, i) {
     const rz = [];
@@ -712,7 +712,7 @@
         <div class="k-hizli" data-hizli>${hizliHTML(u)}</div>
         <button class="k-arti" data-hk aria-label="Hızlı ekle">+</button>
       </div>
-      <div class="k-bilgi"><div><b>${u.ad}</b><span class="mono">${KB[u.kat]} · ${CINS[u.cins]}</span></div><span class="k-fiyat">${tl(u.f)}${u.e ? `<s>${tl(u.e)}</s>` : ""}</span></div>
+      <div class="k-bilgi"><div><b>${u.ad}</b><span class="etiket">${KB[u.kat]} · ${CINS[u.cins]}</span></div><span class="k-fiyat">${tl(u.f)}${u.e ? `<s>${tl(u.e)}</s>` : ""}</span></div>
       <div class="k-num" data-num aria-label="Stoktaki numaralar">${numNoktaHTML(u)}</div>
     </article>`;
   }
@@ -758,7 +758,7 @@
   $("#lb-serit").innerHTML = LOOK.map((u, i) => `<figure class="lb-k">
       <div class="lb-g"><img src="f/${u.img[0]}.webp" alt="${u.b}: ${u.ad}" loading="lazy" draggable="false"><span class="lb-no disp">${pad(i + 1)}</span>
         <button class="lb-nokta${u.x > 55 ? " sol" : ""}" data-lb="${u.id}" style="left:${u.x}%;top:${u.y}%" aria-label="${u.ad}, ${tl(u.f)}"><span class="lb-et"><b>${u.ad}</b><em>${tl(u.f)}</em></span></button></div>
-      <figcaption><span class="mono">Look ${pad(i + 1)} · ${u.b}</span><button data-lb="${u.id}">${u.ad}<b>${tl(u.f)} →</b></button></figcaption>
+      <figcaption><span class="etiket">${u.b}</span><button data-lb="${u.id}">${u.ad}<b>${tl(u.f)} →</b></button></figcaption>
     </figure>`).join("");
   $("#lb-serit").addEventListener("click", (e) => { const b = e.target.closest("[data-lb]"); if (b) urunAc(bul(b.dataset.lb)); });
   const lbKaydir = (y) => { const s = $("#lb-serit"), k = $(".lb-k", s); s.scrollBy({ left: y * (k ? k.offsetWidth + 16 : 300), behavior: "smooth" }); };
