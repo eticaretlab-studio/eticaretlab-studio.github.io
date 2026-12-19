@@ -2,453 +2,141 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Atelier · Kadın giyim demo tasarımı | E-Ticaret Lab</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--krem:#f6f1ea;--krem2:#ede5da;--murekkep:#1f1b17;--gri:#7a7168;--kil:#9c5b36;--cizgi:#e2d8cb}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--krem);color:var(--murekkep);font-family:Manrope,system-ui,sans-serif;font-size:15px;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-img{display:block;width:100%;height:100%;object-fit:cover}
-.serif{font-family:"Cormorant Garamond",Georgia,serif}
-.w{max-width:1320px;margin:0 auto;padding:0 32px}
-.ft{position:relative;overflow:hidden}
-.k.ft:after,.kalem .ft:after,.kucuk .ft:after{display:none}
-.ft:after{content:"Örnek görsel";position:absolute;right:10px;bottom:10px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:rgba(31,27,23,.45);color:#fff;padding:3px 7px;border-radius:4px;pointer-events:none}
-.demo-serit{background:#0E1116;color:#F4F5F0;font-size:12px;text-align:center;padding:7px 10px}
-.demo-serit a{color:#C8F031;font-weight:700}
-.duyuru{background:var(--murekkep);color:var(--krem);font-size:12px;letter-spacing:.06em;overflow:hidden;white-space:nowrap;padding:9px 0}
-.duyuru div{display:inline-block;animation:kay 28s linear infinite}.duyuru span{margin:0 40px}
-@keyframes kay{to{transform:translateX(-50%)}}
-header{position:sticky;top:0;z-index:30;background:rgba(246,241,234,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--cizgi)}
-header .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px}
-nav.menu{display:flex;gap:22px;font-size:14px;white-space:nowrap}
-nav.menu a{position:relative;padding:4px 0}
-nav.menu a:after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:currentColor;transition:width .3s}
-nav.menu a:hover:after{width:100%}
-nav.menu a.ind{color:var(--kil);font-weight:600}
-.marka{font-family:"Cormorant Garamond",serif;font-size:34px;letter-spacing:.28em;font-weight:600}
-.ikonlar{display:flex;justify-content:flex-end;gap:18px;align-items:center}
-.ikonlar svg{width:21px;height:21px}
-.sepet-ikon{position:relative}
-.sepet-ikon b{position:absolute;top:-6px;right:-9px;background:var(--kil);color:#fff;font-size:10px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center}
-.hamburger{display:none}
-/* Ana sayfa */
-.hero{position:relative;height:calc(100vh - 140px);min-height:560px;display:grid;grid-template-columns:1.05fr 1fr}
-.hero .sol{display:flex;flex-direction:column;justify-content:center;padding:0 7vw 0 max(32px,calc((100vw - 1320px)/2 + 32px))}
-.hero .ust{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gri)}
-.hero h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(48px,6.4vw,96px);line-height:.95;margin:18px 0 22px}
-.hero h1 em{color:var(--kil)}
-.hero p{color:var(--gri);max-width:420px;line-height:1.7}
-.hero .dugmeler{display:flex;gap:12px;margin-top:32px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:16px 28px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;transition:all .25s}
-.btn.dolu{background:var(--murekkep);color:var(--krem)}.btn.dolu:hover{background:var(--kil)}
-.btn.cizgi{border:1px solid var(--murekkep)}.btn.cizgi:hover{background:var(--murekkep);color:var(--krem)}
-.hero .sag{position:relative}
-.hero .sag img{animation:yaklas 14s ease-out both}
-@keyframes yaklas{from{transform:scale(1.12)}to{transform:scale(1)}}
-.hero .etiket{position:absolute;left:-40px;bottom:60px;background:var(--krem);padding:16px 18px;display:flex;gap:14px;align-items:center;box-shadow:0 20px 50px rgba(0,0,0,.12);width:270px}
-.hero .etiket .k{width:56px;height:72px;flex:none}
-.hero .etiket small{color:var(--gri);font-size:12px}
-.bolum{padding:100px 0}
-.bb{display:flex;justify-content:space-between;align-items:end;margin-bottom:40px;gap:20px}
-.bb h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(34px,4vw,54px);line-height:1}
-.bb a{font-size:13px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid;padding-bottom:3px}
-.kategoriler{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.kategoriler a{position:relative;aspect-ratio:3/4}
-.kategoriler a img{transition:transform .8s}
-.kategoriler a:hover img{transform:scale(1.06)}
-.kategoriler span{position:absolute;left:18px;bottom:18px;background:var(--krem);padding:10px 16px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;z-index:2}
-/* Kabin */
-.kabin{background:var(--krem2)}
-.kabin .w{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
-.kabin .sahne{position:relative;aspect-ratio:4/5;background:#ddd}
-.kabin .sahne img{position:absolute;inset:0;opacity:0;transition:opacity .7s,transform 1.2s}
-.kabin .sahne img.on{opacity:1;transform:scale(1.02)}
-.kabin .ust{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--kil);font-weight:700}
-.kabin h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(40px,4.6vw,64px);line-height:1;margin:14px 0 16px}
-.kabin p{color:var(--gri);line-height:1.7;max-width:440px}
-.renkler{display:flex;gap:14px;margin:30px 0 8px}
-.renk{width:46px;height:46px;border-radius:50%;border:2px solid transparent;padding:4px;transition:transform .2s}
-.renk i{display:block;width:100%;height:100%;border-radius:50%}
-.renk.on{border-color:var(--murekkep)}.renk:hover{transform:scale(1.08)}
-.renk-ad{font-size:14px;color:var(--gri)}.renk-ad b{color:var(--murekkep)}
-.fiyat{font-size:26px;font-weight:600;margin:20px 0}
-.fiyat s{color:var(--gri);font-weight:400;font-size:17px;margin-left:10px}
-.bedenler{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
-.beden{min-width:50px;height:46px;border:1px solid var(--cizgi);background:#fff;font-size:14px}
-.beden.on{background:var(--murekkep);color:#fff;border-color:var(--murekkep)}
-.beden.yok{color:#bbb;text-decoration:line-through;pointer-events:none}
-/* Ürün ızgarası */
-.urunler{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 18px}
-.urun .kutu{position:relative;aspect-ratio:3/4;background:#e8e0d4;overflow:hidden}
-.urun .resim{display:block;width:100%;height:100%}
-.urun .resim img{transition:transform 1s,object-position 1s}
-.urun:hover .resim img{transform:scale(1.18);object-position:50% 15%}
-.urun .rozet{position:absolute;top:12px;left:12px;background:var(--krem);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:6px 9px;z-index:2}
-.urun .rozet.ind{background:var(--kil);color:#fff}
-.urun .fav{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;background:rgba(246,241,234,.9);display:grid;place-items:center;z-index:2}
-.urun .fav svg{width:17px}.urun .fav.on svg{fill:var(--kil);stroke:var(--kil)}
-.urun .hizli{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(246,241,234,.96);padding:12px;transform:translateY(120%);transition:transform .35s;z-index:2}
-.urun:hover .hizli{transform:none}
-.urun .hizli small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gri);margin-bottom:8px}
-.urun .hizli div{display:flex;gap:5px}.urun .hizli button{flex:1;border:1px solid var(--cizgi);background:#fff;padding:7px 0;font-size:12px}
-.urun .hizli button:hover{background:var(--murekkep);color:#fff}
-.urun h3{font-size:14px;font-weight:500;margin:14px 0 4px}
-.urun .alt{display:flex;justify-content:space-between;align-items:center}
-.urun .f{font-weight:700}.urun .f s{color:var(--gri);font-weight:400;margin-left:6px;font-size:13px}
-.urun .noktalar{display:flex;gap:4px}.urun .noktalar i{width:11px;height:11px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
-.urun .puan{font-size:12px;color:var(--gri);margin-top:5px}.urun .puan b{color:#c08a2b}
-/* Lookbook */
-.lookbook{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 32px 20px;scrollbar-width:none;cursor:grab}
-.lookbook::-webkit-scrollbar{display:none}
-.look{flex:0 0 min(420px,78vw);aspect-ratio:3/4;position:relative;scroll-snap-align:start}
-.look .nokta{position:absolute;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.9);z-index:3;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:nabiz 2s infinite}
-.look .nokta:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--murekkep)}
-@keyframes nabiz{70%{box-shadow:0 0 0 14px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
-.look .bilgi{position:absolute;z-index:4;background:var(--krem);padding:12px 14px;font-size:13px;width:190px;opacity:0;transform:translateY(6px);transition:all .25s;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.15)}
-.look .nokta:hover+.bilgi,.look .nokta:focus+.bilgi{opacity:1;transform:none}
-.look .bilgi b{display:block;margin-top:3px}
-.guven{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--cizgi);border-bottom:1px solid var(--cizgi)}
-.guven div{padding:34px 26px;border-right:1px solid var(--cizgi);display:flex;gap:14px;align-items:center}
-.guven div:last-child{border:0}
-.guven svg{width:28px;flex:none}.guven b{display:block;font-size:14px}.guven small{color:var(--gri);font-size:13px}
-.bulten{text-align:center;padding:100px 20px}
-.bulten h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:48px}
-.bulten p{color:var(--gri);margin:10px 0 26px}
-.bulten form{display:flex;max-width:460px;margin:0 auto;border-bottom:1px solid var(--murekkep)}
-.bulten input{flex:1;border:0;background:none;padding:14px 4px;font:inherit;outline:none}
-footer{background:var(--murekkep);color:#cfc6bb;padding:70px 0 40px;font-size:14px}
-footer .w{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}
-footer h4{color:#fff;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:16px}
-footer a{display:block;margin-bottom:9px}
-footer .marka{color:#fff;font-size:28px}
-/* Kategori sayfası */
-.kat-bas{padding:60px 0 30px}
-.kat-bas small{color:var(--gri);font-size:13px}
-.kat-bas h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:64px;margin-top:8px}
-.filtre{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--cizgi);border-bottom:1px solid var(--cizgi);padding:14px 0;margin-bottom:34px;gap:12px;flex-wrap:wrap;position:sticky;top:72px;background:var(--krem);z-index:10}
-.filtre .cipler{display:flex;gap:8px;flex-wrap:wrap}
-.cip{border:1px solid var(--cizgi);padding:9px 15px;font-size:13px;background:#fff}
-.cip.on{background:var(--murekkep);color:#fff;border-color:var(--murekkep)}
-.filtre select{border:0;background:none;font:inherit;font-size:13px}
-/* Ürün sayfası */
-.urun-sayfa{display:grid;grid-template-columns:1.25fr 1fr;gap:60px;padding:40px 0 100px}
-.galeri{display:grid;grid-template-columns:86px 1fr;gap:14px;position:sticky;top:96px;align-self:start}
-.galeri .kucuk{display:flex;flex-direction:column;gap:10px}
-.galeri .kucuk button{aspect-ratio:3/4;opacity:.55;transition:opacity .2s}
-.galeri .kucuk button.on{opacity:1;outline:1px solid var(--murekkep)}
-.galeri .buyuk{aspect-ratio:3/4;cursor:zoom-in}
-.galeri .buyuk img{transition:transform .3s}
-.bilgi-kol small.yol{color:var(--gri);font-size:13px}
-.bilgi-kol h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:46px;line-height:1.05;margin:10px 0}
-.bilgi-kol .puan{font-size:13px;color:var(--gri)}.bilgi-kol .puan b{color:#c08a2b}
-.kargo-bilgi{background:var(--krem2);padding:14px 16px;font-size:13px;margin:18px 0;display:flex;gap:10px;align-items:center}
-.akordeon details{border-top:1px solid var(--cizgi);padding:18px 0}
-.akordeon details:last-child{border-bottom:1px solid var(--cizgi)}
-.akordeon summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;font-weight:600;font-size:14px}
-.akordeon summary:after{content:"+"}.akordeon details[open] summary:after{content:"–"}
-.akordeon p,.akordeon table{margin-top:12px;color:var(--gri);line-height:1.7;font-size:14px}
-.akordeon table{border-collapse:collapse;width:100%}.akordeon td{border:1px solid var(--cizgi);padding:6px 8px;text-align:center}
-.yapiskan{display:none}
-/* Sepet çekmecesi */
-.perde{position:fixed;inset:0;background:rgba(31,27,23,.4);opacity:0;pointer-events:none;transition:opacity .3s;z-index:60}
-.cekmece{position:fixed;top:0;right:0;bottom:0;width:min(420px,92vw);background:var(--krem);z-index:61;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
-body.sepet-acik .perde{opacity:1;pointer-events:auto}body.sepet-acik .cekmece{transform:none}
-.cekmece .bas{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--cizgi)}
-.cekmece .bas h3{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:500}
-.ilerleme{padding:16px 24px;font-size:13px;border-bottom:1px solid var(--cizgi)}
-.ilerleme .cubuk{height:4px;background:var(--cizgi);margin-top:10px;border-radius:4px;overflow:hidden}
-.ilerleme .cubuk i{display:block;height:100%;background:var(--kil);transition:width .5s}
-.kalemler{flex:1;overflow:auto;padding:10px 24px}
-.kalem{display:grid;grid-template-columns:76px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--cizgi);font-size:14px}
-.kalem .r{aspect-ratio:3/4}
-.kalem small{color:var(--gri);display:block;margin:3px 0 8px}
-.adet{display:inline-flex;border:1px solid var(--cizgi)}.adet button{width:28px;height:28px}.adet span{width:28px;display:grid;place-items:center}
-.cekmece .alt{padding:20px 24px;border-top:1px solid var(--cizgi)}
-.cekmece .alt .t{display:flex;justify-content:space-between;font-weight:700;font-size:17px;margin-bottom:14px}
-.bos-sepet{text-align:center;color:var(--gri);padding:60px 0}
-.bildirim{position:fixed;left:50%;bottom:30px;transform:translate(-50%,30px);background:var(--murekkep);color:#fff;padding:14px 22px;font-size:14px;opacity:0;transition:all .3s;z-index:70}
-.bildirim.on{opacity:1;transform:translate(-50%,0)}
-.gor{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s}.gor.on{opacity:1;transform:none}
-@media (max-width:1180px) and (min-width:901px){
-  header .w{grid-template-columns:auto 1fr auto;gap:28px}
-  .marka{order:-1;font-size:28px}
-  nav.menu{justify-content:center;gap:18px;font-size:13px}
-}
-@media (max-width:900px){
-  .w{padding:0 18px}
-  header .w{grid-template-columns:auto 1fr auto;height:62px}
-  nav.menu{display:none}.hamburger{display:block}.marka{font-size:26px;text-align:center}
-  .menu-acik nav.menu{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--krem);padding:20px 18px;border-bottom:1px solid var(--cizgi);font-size:17px}
-  .hero{grid-template-columns:1fr;height:auto}
-  .hero .sag{height:62vh;order:-1}.hero .sol{padding:34px 18px 50px}
-  .hero .etiket{left:14px;bottom:14px;width:240px}
-  .kategoriler{grid-template-columns:1fr 1fr}
-  .kabin .w{grid-template-columns:1fr;gap:30px}
-  .urunler{grid-template-columns:1fr 1fr;gap:26px 12px}
-  .urun .hizli{display:none}
-  .guven{grid-template-columns:1fr 1fr}.guven div{border-bottom:1px solid var(--cizgi);padding:22px 16px}
-  footer .w{grid-template-columns:1fr 1fr}
-  .bolum{padding:64px 0}
-  .urun-sayfa{grid-template-columns:1fr;gap:26px;padding-top:16px}
-  .galeri{position:static;grid-template-columns:1fr}.galeri .kucuk{flex-direction:row;order:2}.galeri .kucuk button{width:64px}
-  .bilgi-kol h1{font-size:36px}
-  .yapiskan{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--krem);border-top:1px solid var(--cizgi);padding:10px 14px;gap:10px;align-items:center;z-index:40}
-  .yapiskan .btn{flex:1}
-  .kat-bas h1{font-size:46px}
-  .filtre{top:62px}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="atelier.css?v=3">
 </head>
 <body>
 <div class="demo-serit">Bu bir <a href="../../" target="_top">E-Ticaret Lab</a> demo tasarımıdır · Görseller örnektir</div>
-<div class="duyuru"><div id="duyuru"></div></div>
-<header id="header">
-  <div class="w">
-    <div style="display:flex;align-items:center;gap:18px">
-      <button class="hamburger" aria-label="Menü" onclick="document.body.classList.toggle('menu-acik')"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
-      <nav class="menu"><a href="#/kategori/yeni">Yeni gelenler</a><a href="#/kategori/elbise">Elbise</a><a href="#/kategori/dis-giyim">Dış giyim</a><a href="#/kategori/takim">Takım & blazer</a><a class="ind" href="#/kategori/indirim">İndirim</a></nav>
-    </div>
-    <a class="marka" href="#/">ATELIER</a>
-    <div class="ikonlar">
-      <button aria-label="Ara"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
-      <button aria-label="Favoriler"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-9C1.4 7.6 3.6 4 7 4c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.6 3.6 4.2 7-2.2 4.6-9.2 9-9.2 9z"/></svg></button>
-      <button class="sepet-ikon" aria-label="Sepet" onclick="sepetAc()"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="sepet-say">0</b></button>
-    </div>
+
+<header class="bas">
+  <nav class="sol"><a href="#podyum">Podyum</a><a href="#vitrin">Vitrin</a><a href="#kabin">Beden kabini</a><a href="#hikaye">Hikâyeler</a></nav>
+  <a class="marka" href="#podyum">ATELIER<sup>®</sup></a>
+  <div class="sag">
+    <span class="mono saat" id="saat">İST --:--</span>
+    <button class="sepet-btn" id="sepet-btn" aria-label="Sepet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="sepet-say">0</b></button>
   </div>
 </header>
 
-<main id="sayfa"></main>
-
-<footer>
-  <div class="w">
-    <div><div class="marka">ATELIER</div><p style="margin-top:14px;max-width:300px;line-height:1.7">Sakin tonlar, zamansız kesimler. Her sezon küçük, özenli koleksiyonlar.</p></div>
-    <div><h4>Alışveriş</h4><a href="#/kategori/yeni">Yeni gelenler</a><a href="#/kategori/elbise">Elbise</a><a href="#/kategori/dis-giyim">Dış giyim</a><a href="#/kategori/indirim">İndirim</a></div>
-    <div><h4>Yardım</h4><a href="#/">Kargo ve teslimat</a><a href="#/">İade ve değişim</a><a href="#/">Beden rehberi</a></div>
-    <div><h4>Bize ulaşın</h4><a href="#/">Instagram</a><a href="#/">WhatsApp destek</a></div>
+<!-- 1. PODYUM -->
+<section class="podyum" id="podyum">
+  <div class="pd-ust">
+    <span class="mono">[ SS26 · Podyum ]</span>
+    <h1>Kombini <em>dene.</em></h1>
+    <p class="mono ipucu">Sürükle · Ok tuşları · Görünüme dokun</p>
   </div>
-</footer>
+  <div class="sahne" id="sahne"></div>
+  <div class="pd-alt">
+    <button class="ok" id="geri" aria-label="Önceki">←</button>
+    <div class="look-bilgi" id="look-bilgi"></div>
+    <button class="ok" id="ileri" aria-label="Sonraki">→</button>
+  </div>
+  <div class="cizelge" id="cizelge"></div>
+  <aside class="kombin" id="kombin" aria-hidden="true">
+    <div class="kb-bas"><div><span class="mono" id="kb-no"></span><h3 id="kb-ad"></h3></div><button class="kapat" id="kb-kapat" aria-label="Kapat">✕</button></div>
+    <div class="kb-liste" id="kb-liste"></div>
+    <div class="kb-alt" id="kb-alt"></div>
+  </aside>
+</section>
 
-<div class="perde" onclick="sepetKapat()"></div>
-<aside class="cekmece" aria-label="Sepet">
-  <div class="bas"><h3>Sepetim</h3><button onclick="sepetKapat()" aria-label="Kapat"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l12 12M17 5 5 17"/></svg></button></div>
-  <div class="ilerleme" id="ilerleme"></div>
-  <div class="kalemler" id="kalemler"></div>
-  <div class="alt" id="sepet-alt"></div>
-</aside>
-<div class="bildirim" id="bildirim"></div>
+<div class="kayan"><div id="kayan"></div></div>
 
-<script>
-const URUNLER = [
-  { id: "kaban", ad: "Yün karışımlı uzun kaban", kat: ["dis-giyim", "yeni"], fiyat: 3490, eski: 4290, puan: 4.8, yorum: 126, rozet: "Yeni",
-    renkler: [{ ad: "Camel", kod: "#b07a4f", img: "kaban-camel" }, { ad: "Bej", kod: "#d8c3a5", img: "kaban-bej" }, { ad: "Siyah", kod: "#1f1f1f", img: "kaban-siyah" }, { ad: "Pudra", kod: "#e2b8b5", img: "kaban-pembe" }], yok: ["XL"] },
-  { id: "elbise-mavi", ad: "Desenli midi elbise", kat: ["elbise", "yeni"], fiyat: 1890, puan: 4.7, yorum: 88, rozet: "Yeni", renkler: [{ ad: "Mavi", kod: "#5b8fc9", img: "elbise-mavi" }] },
-  { id: "elbise-beyaz", ad: "Keten görünümlü yazlık elbise", kat: ["elbise", "indirim"], fiyat: 1290, eski: 1790, puan: 4.6, yorum: 64, renkler: [{ ad: "Beyaz", kod: "#f2efe8", img: "elbise-beyaz" }, { ad: "Krem", kod: "#e9dcc6", img: "elbise-yazlik" }] },
-  { id: "trenckot", ad: "Kemerli trençkot", kat: ["dis-giyim"], fiyat: 2790, puan: 4.9, yorum: 203, renkler: [{ ad: "Bej", kod: "#cdb58f", img: "trenckot" }] },
-  { id: "blazer", ad: "Oversize blazer ceket", kat: ["takim", "yeni"], fiyat: 2190, puan: 4.7, yorum: 97, rozet: "Yeni", renkler: [{ ad: "Beyaz", kod: "#f4f2ee", img: "blazer-beyaz" }, { ad: "Siyah", kod: "#222", img: "takim-siyah" }] },
-  { id: "elbise-mor", ad: "Fırfır detaylı uzun elbise", kat: ["elbise"], fiyat: 2290, puan: 4.5, yorum: 41, renkler: [{ ad: "Mürdüm", kod: "#4b2a45", img: "elbise-mor" }] },
-  { id: "kurk", ad: "Peluş kısa kaban", kat: ["dis-giyim", "indirim"], fiyat: 2490, eski: 3290, puan: 4.6, yorum: 72, renkler: [{ ad: "Pudra", kod: "#d9b9a4", img: "kurk-kaban" }, { ad: "Siyah", kod: "#1c1c1c", img: "siyah-kurk" }] },
-  { id: "tulum", ad: "Çiçek desenli tulum", kat: ["elbise", "indirim"], fiyat: 1390, eski: 1890, puan: 4.4, yorum: 35, renkler: [{ ad: "Ekru", kod: "#efe6d6", img: "tulum-cicek" }] },
-  { id: "takim", ad: "Kruvaze takım elbise", kat: ["takim"], fiyat: 3290, puan: 4.8, yorum: 58, renkler: [{ ad: "Siyah", kod: "#1d1d1d", img: "takim-siyah" }] },
-  { id: "denim", ad: "Crop denim gömlek", kat: ["yeni"], fiyat: 990, puan: 4.5, yorum: 112, rozet: "Yeni", renkler: [{ ad: "Mavi", kod: "#4f6f8f", img: "denim" }] },
-  { id: "elbise-kirmizi", ad: "Saten kokteyl elbisesi", kat: ["elbise"], fiyat: 1990, puan: 4.7, yorum: 49, renkler: [{ ad: "Gül", kod: "#c2657a", img: "elbise-kirmizi" }] },
-  { id: "tulum-siyah", ad: "Kolsuz siyah tulum", kat: ["elbise", "indirim"], fiyat: 1490, eski: 1990, puan: 4.6, yorum: 57, renkler: [{ ad: "Siyah", kod: "#191919", img: "tulum-siyah" }] },
-];
-const KATLAR = { yeni: "Yeni gelenler", elbise: "Elbise", "dis-giyim": "Dış giyim", takim: "Takım & blazer", indirim: "İndirim" };
-const BEDENLER = ["XS", "S", "M", "L", "XL"];
-const UCRETSIZ = 1500;
-const tl = (n) => n.toLocaleString("tr-TR") + " TL";
-const img = (a) => `img/${a}.jpg`;
-const $ = (s) => document.querySelector(s);
-let sepet = [];
+<!-- 2. VİTRİN -->
+<section class="bolum" id="vitrin">
+  <div class="bb"><span class="mono">[ Vitrin ]</span><h2>Rengine dokun,<br><em>görünümü değiştir.</em></h2></div>
+  <div class="vitrin" id="vitrin-izgara"></div>
+</section>
 
-document.getElementById("duyuru").innerHTML = Array(2).fill(["1.500 TL üzeri ücretsiz kargo", "14 gün ücretsiz iade", "Kapıda ödeme seçeneği", "Yeni sezon koleksiyonu yayında"].map((s) => `<span>${s}</span>`).join("")).join("");
-
-const yildiz = (u) => `<b>★ ${u.puan}</b> (${u.yorum})`;
-const kart = (u) => `
-  <article class="urun gor">
-    <div class="kutu ft">
-    <a class="resim" href="#/urun/${u.id}">
-      <img src="${img(u.renkler[0].img)}" alt="${u.ad}" loading="lazy"></a>
-      ${u.eski ? `<span class="rozet ind">%${Math.round((1 - u.fiyat / u.eski) * 100)} indirim</span>` : u.rozet ? `<span class="rozet">${u.rozet}</span>` : ""}
-    <button class="fav" aria-label="Favorilere ekle" onclick="this.classList.toggle('on')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-9.2-9C1.4 7.6 3.6 4 7 4c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.6 3.6 4.2 7-2.2 4.6-9.2 9-9.2 9z"/></svg></button>
-    <div class="hizli"><small>Hızlı ekle · beden seç</small><div>${BEDENLER.map((b) => `<button onclick="ekle('${u.id}','${b}',0)" ${u.yok && u.yok.includes(b) ? "disabled style='opacity:.35'" : ""}>${b}</button>`).join("")}</div></div>
-    </div>
-    <h3><a href="#/urun/${u.id}">${u.ad}</a></h3>
-    <div class="alt"><span class="f">${tl(u.fiyat)}${u.eski ? `<s>${tl(u.eski)}</s>` : ""}</span><span class="noktalar">${u.renkler.map((r) => `<i style="background:${r.kod}"></i>`).join("")}</span></div>
-    <div class="puan">${yildiz(u)}</div>
-  </article>`;
-// .urun'ün fav butonu resmin üstünde dursun diye konumlandırma
-const ana = () => {
-  const k = URUNLER[0];
-  return `
-  <section class="hero">
-    <div class="sol">
-      <span class="ust">Sonbahar · Kış koleksiyonu</span>
-      <h1>Sezonun<br><em>sakin</em> tonları</h1>
-      <p>Yün, keten ve saten. Uzun süre giyeceğin, kolay kombinlenen parçalar. Ücretsiz kargo ve 14 gün kolay iade.</p>
-      <div class="dugmeler"><a class="btn dolu" href="#/kategori/yeni">Koleksiyonu keşfet</a><a class="btn cizgi" href="#kabin">Kabine gir</a></div>
-    </div>
-    <div class="sag ft"><img src="${img("hero")}" alt="Yeni sezon kombini">
-      <a class="etiket" href="#/urun/kaban"><span class="k ft"><img src="${img("kaban-camel")}" alt=""></span><span><small>Haftanın parçası</small><br><b>${k.ad}</b><br>${tl(k.fiyat)}</span></a>
-    </div>
-  </section>
-  <section class="bolum"><div class="w">
-    <div class="bb"><h2>Kategoriler</h2><a href="#/kategori/yeni">Tümünü gör</a></div>
-    <div class="kategoriler">
-      ${[["elbise", "elbise-mavi"], ["dis-giyim", "trenckot"], ["takim", "blazer-beyaz"], ["indirim", "tulum-cicek"]].map(([c, i]) => `<a class="ft gor" href="#/kategori/${c}"><img src="${img(i)}" alt="${KATLAR[c]}" loading="lazy"><span>${KATLAR[c]}</span></a>`).join("")}
-    </div>
-  </div></section>
-  <section class="bolum kabin" id="kabin"><div class="w">
-    <div class="sahne ft" id="sahne">${k.renkler.map((r, i) => `<img class="${i ? "" : "on"}" src="${img(r.img)}" alt="${k.ad} ${r.ad}">`).join("")}</div>
-    <div>
-      <span class="ust">Kabin</span>
-      <h2>Rengini seç,<br>üstünde gör.</h2>
-      <p>Aynı kabanın dört rengi. Bir renge dokun, kabin anında değişsin; bedenini seç ve sepete ekle.</p>
-      <div class="renkler" id="renkler">${k.renkler.map((r, i) => `<button class="renk ${i ? "" : "on"}" data-i="${i}" aria-label="${r.ad}"><i style="background:${r.kod}"></i></button>`).join("")}</div>
-      <div class="renk-ad">Renk: <b id="renk-ad">${k.renkler[0].ad}</b></div>
-      <div class="fiyat">${tl(k.fiyat)}<s>${tl(k.eski)}</s></div>
-      <div class="bedenler" id="kabin-beden">${BEDENLER.map((b) => `<button class="beden ${k.yok.includes(b) ? "yok" : ""} ${b === "M" ? "on" : ""}">${b}</button>`).join("")}</div>
-      <button class="btn dolu" onclick="kabinEkle()">Sepete ekle</button>
-      <a class="btn cizgi" href="#/urun/kaban" style="margin-left:8px">Detaylar</a>
-    </div>
-  </div></section>
-  <section class="bolum"><div class="w">
-    <div class="bb"><h2>Yeni gelenler</h2><a href="#/kategori/yeni">Tümünü gör</a></div>
-    <div class="urunler">${URUNLER.slice(1, 9).map(kart).join("")}</div>
-  </div></section>
-  <section style="padding-bottom:90px">
-    <div class="w"><div class="bb"><h2>Lookbook</h2><span style="color:var(--gri);font-size:14px">Noktalara dokun, parçayı gör</span></div></div>
-    <div class="lookbook" id="lookbook">
-      ${[["hero", [[38, 30, "blazer"], [62, 70, "elbise-beyaz"]]], ["kapak", [[40, 45, "kaban"]]], ["lookbook-1", [[55, 50, "takim"]]], ["kaban-bej", [[45, 48, "trenckot"]]], ["lookbook-2", [[50, 40, "blazer"]]], ["elbise-mor", [[52, 56, "elbise-mor"]]]]
-        .map(([i, ns]) => `<div class="look ft"><img src="${img(i)}" alt="Lookbook kombini" loading="lazy" draggable="false">${ns.map(([x, y, id]) => { const u = URUNLER.find((q) => q.id === id); return `<button class="nokta" style="left:${x}%;top:${y}%" aria-label="${u.ad}"></button><a class="bilgi" href="#/urun/${id}" style="left:calc(${x}% + 20px);top:calc(${y}% - 10px)">${u.ad}<b>${tl(u.fiyat)}</b></a>`; }).join("")}</div>`).join("")}
-    </div>
-  </section>
-  ${guven()}
-  <section class="bulten"><h2>Yeni sezondan ilk sen haberdar ol</h2><p>Bültene katıl, ilk siparişinde %10 indirim kazan.</p><form onsubmit="event.preventDefault();bildir('Demo: bülten kaydı alındı')"><input type="email" placeholder="E-posta adresin" required><button class="btn" style="padding:14px 6px">Katıl →</button></form></section>`;
-};
-const guven = () => `<section class="guven">
-  <div><svg fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><span><b>Ücretsiz kargo</b><small>1.500 TL ve üzeri</small></span></div>
-  <div><svg fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg><span><b>14 gün kolay iade</b><small>Kargo bedava</small></span></div>
-  <div><svg fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><b>Güvenli ödeme</b><small>256-bit SSL</small></span></div>
-  <div><svg fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg><span><b>Kapıda ödeme</b><small>Nakit veya kart</small></span></div>
-</section>`;
-
-let katFiltre = { beden: null, siralama: "onerilen" };
-const kategori = (c) => {
-  let l = URUNLER.filter((u) => u.kat.includes(c));
-  if (katFiltre.beden) l = l.filter((u) => !(u.yok || []).includes(katFiltre.beden));
-  if (katFiltre.siralama === "artan") l = [...l].sort((a, b) => a.fiyat - b.fiyat);
-  if (katFiltre.siralama === "azalan") l = [...l].sort((a, b) => b.fiyat - a.fiyat);
-  return `<div class="w">
-    <div class="kat-bas"><small><a href="#/">Ana sayfa</a> / ${KATLAR[c]}</small><h1>${KATLAR[c]}</h1></div>
-    <div class="filtre"><div class="cipler">${BEDENLER.map((b) => `<button class="cip ${katFiltre.beden === b ? "on" : ""}" onclick="katFiltre.beden=katFiltre.beden==='${b}'?null:'${b}';ciz()">${b}</button>`).join("")}<span style="align-self:center;color:var(--gri);font-size:13px;margin-left:6px">${l.length} ürün</span></div>
-    <select onchange="katFiltre.siralama=this.value;ciz()"><option value="onerilen">Önerilen</option><option value="artan" ${katFiltre.siralama === "artan" ? "selected" : ""}>Fiyat: artan</option><option value="azalan" ${katFiltre.siralama === "azalan" ? "selected" : ""}>Fiyat: azalan</option></select></div>
-    <div class="urunler" style="margin-bottom:100px">${l.map(kart).join("")}</div></div>`;
-};
-
-let secim = { renk: 0, beden: null, foto: 0 };
-const urunSayfa = (id) => {
-  const u = URUNLER.find((q) => q.id === id) || URUNLER[0];
-  const r = u.renkler[secim.renk] || u.renkler[0];
-  const fotolar = [r.img, ...u.renkler.filter((x) => x !== r).map((x) => x.img)].slice(0, 4);
-  const benzer = URUNLER.filter((q) => q.id !== u.id && q.kat.some((k) => u.kat.includes(k))).slice(0, 4);
-  return `<div class="w"><div class="urun-sayfa">
-    <div class="galeri">
-      <div class="kucuk">${fotolar.map((f, i) => `<button class="ft ${i === secim.foto ? "on" : ""}" onclick="secim.foto=${i};ciz(false)"><img src="${img(f)}" alt=""></button>`).join("")}</div>
-      <div class="buyuk ft" onmousemove="yakin(event,this)" onmouseleave="this.firstChild.style.transform=''"><img src="${img(fotolar[secim.foto] || fotolar[0])}" alt="${u.ad}"></div>
-    </div>
-    <div class="bilgi-kol">
-      <small class="yol"><a href="#/">Ana sayfa</a> / <a href="#/kategori/${u.kat[0]}">${KATLAR[u.kat[0]]}</a></small>
-      <h1>${u.ad}</h1>
-      <div class="puan">${yildiz(u)} değerlendirme</div>
-      <div class="fiyat">${tl(u.fiyat)}${u.eski ? `<s>${tl(u.eski)}</s>` : ""}</div>
-      <div class="renk-ad">Renk: <b>${r.ad}</b></div>
-      <div class="renkler" style="margin:12px 0 22px">${u.renkler.map((x, i) => `<button class="renk ${i === secim.renk ? "on" : ""}" onclick="secim.renk=${i};secim.foto=0;ciz(false)" aria-label="${x.ad}"><i style="background:${x.kod}"></i></button>`).join("")}</div>
-      <div class="renk-ad" style="display:flex;justify-content:space-between">Beden <a href="#rehber" style="text-decoration:underline;font-size:13px" onclick="document.getElementById('rehber').open=true">Beden rehberi</a></div>
-      <div class="bedenler" style="margin-top:10px">${BEDENLER.map((b) => `<button class="beden ${(u.yok || []).includes(b) ? "yok" : ""} ${secim.beden === b ? "on" : ""}" onclick="secim.beden='${b}';ciz(false)">${b}</button>`).join("")}</div>
-      <button class="btn dolu" style="width:100%" onclick="ekle('${u.id}',secim.beden,secim.renk)">Sepete ekle · ${tl(u.fiyat)}</button>
-      <div class="kargo-bilgi"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24" style="flex:none"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><span><b>Yarın kargoda.</b> 1.500 TL üzeri ücretsiz kargo, 14 gün kolay iade.</span></div>
-      <div class="akordeon">
-        <details open><summary>Ürün açıklaması</summary><p>Yumuşak dokulu kumaş, rahat kalıp. Günlük ve özel günlerde kolayca kombinlenir. Modelin boyu 1,76 m, üzerindeki beden S.</p></details>
-        <details id="rehber"><summary>Beden rehberi</summary><table><tr><td></td>${BEDENLER.map((b) => `<td><b>${b}</b></td>`).join("")}</tr><tr><td>Göğüs</td><td>82</td><td>86</td><td>90</td><td>96</td><td>102</td></tr><tr><td>Bel</td><td>64</td><td>68</td><td>72</td><td>78</td><td>84</td></tr><tr><td>Basen</td><td>90</td><td>94</td><td>98</td><td>104</td><td>110</td></tr></table></details>
-        <details><summary>Kargo ve iade</summary><p>Siparişlerin 1 iş günü içinde kargoya verilir. 14 gün içinde ücretsiz iade edebilirsin.</p></details>
+<!-- 3. BEDEN KABİNİ -->
+<section class="bolum kabin" id="kabin">
+  <div class="bb"><span class="mono">[ Beden kabini ]</span><h2>Bedenini tahmin etme,<br><em>kabin söylesin.</em></h2></div>
+  <div class="kb-izgara">
+    <div class="ayna"><div class="ayna-ic"><img id="ayna-img" src="f/l12.webp" alt="Kabin"><div class="olcu" id="olcu"></div></div></div>
+    <div class="kabin-panel">
+      <div class="adim-bar" id="adim-bar"><i class="on"></i><i></i><i></i></div>
+      <div class="adim on" data-a="0">
+        <span class="mono">01 / 03</span><h3>Ölçülerin</h3>
+        <label class="kaydir"><span>Boy <b id="boy-d">165</b> cm</span><input type="range" id="boy" min="145" max="190" value="165"></label>
+        <label class="kaydir"><span>Kilo <b id="kilo-d">60</b> kg</span><input type="range" id="kilo" min="40" max="110" value="60"></label>
+        <div class="canli mono">Anlık tahmin <b id="anlik">M</b></div>
+        <button class="btn koyu tam" data-ileri>Devam →</button>
+      </div>
+      <div class="adim" data-a="1">
+        <span class="mono">02 / 03</span><h3>Vücut tipin</h3>
+        <div class="secim3" id="tip">
+          <button data-v="-1"><svg viewBox="0 0 40 60"><path d="M15 6h10l2 16-3 10 3 22H13l3-22-3-10z"/></svg>İnce</button>
+          <button data-v="0" class="on"><svg viewBox="0 0 40 60"><path d="M13 6h14l3 16-4 10 4 22H10l4-22-4-10z"/></svg>Orta</button>
+          <button data-v="1"><svg viewBox="0 0 40 60"><path d="M12 6h16l5 16-6 10 6 22H7l6-22-6-10z"/></svg>Kıvrımlı</button>
+        </div>
+        <div class="satir"><button class="btn cizgi" data-geri>←</button><button class="btn koyu" data-ileri style="flex:1">Devam →</button></div>
+      </div>
+      <div class="adim" data-a="2">
+        <span class="mono">03 / 03</span><h3>Nasıl giymeyi seversin?</h3>
+        <div class="secim-liste" id="kalip">
+          <button data-v="-1"><b>Dar</b><small>Vücudu saran</small></button>
+          <button data-v="0" class="on"><b>Tasarlandığı gibi</b><small>Modelin kendi kalıbı</small></button>
+          <button data-v="1"><b>Rahat</b><small>Bir tık bol</small></button>
+        </div>
+        <div class="satir"><button class="btn cizgi" data-geri>←</button><button class="btn koyu" id="sonuc-btn" style="flex:1">Bedenimi göster</button></div>
+      </div>
+      <div class="adim" data-a="3">
+        <div class="sonuc"><div class="halka"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/><circle id="halka-dolu" cx="60" cy="60" r="54"/></svg><b id="sonuc-beden">M</b></div>
+          <div><span class="mono" id="sonuc-uyum">%92 uyum</span><p id="sonuc-not"></p></div></div>
+        <div class="cubuklar" id="cubuklar"></div>
+        <div class="satir"><button class="btn cizgi" id="yeniden">Yeniden</button><button class="btn koyu" id="beden-vitrin" style="flex:1">Bu bedenle alışverişe başla</button></div>
       </div>
     </div>
   </div>
-  <div class="bb"><h2>Birlikte iyi gider</h2></div>
-  <div class="urunler" style="margin-bottom:100px">${benzer.map(kart).join("")}</div></div>
-  <div class="yapiskan"><div><b>${tl(u.fiyat)}</b><br><small style="color:var(--gri)">${secim.beden ? "Beden " + secim.beden : "Beden seç"}</small></div><button class="btn dolu" onclick="ekle('${u.id}',secim.beden,secim.renk)">Sepete ekle</button></div>`;
-};
+</section>
 
-function yakin(e, el) {
-  const r = el.getBoundingClientRect();
-  el.firstChild.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`;
-  el.firstChild.style.transform = "scale(1.7)";
-}
+<!-- 4. HİKÂYELER -->
+<section class="bolum hikaye" id="hikaye">
+  <div class="bb"><span class="mono">[ Alışveriş hikâyeleri ]</span><h2>Dokun, geç,<br><em>hikâyeden al.</em></h2></div>
+  <div class="hk-izgara">
+    <div class="telefon"><div class="ekran" id="ekran">
+      <div class="hk-bar" id="hk-bar"></div>
+      <div class="hk-ust"><span class="hk-av">A</span><b>atelier</b><span class="mono" id="hk-baslik"></span><button class="hk-dur" id="hk-dur" aria-label="Durdur">❚❚</button></div>
+      <div class="hk-medya" id="hk-medya"></div>
+      <button class="hk-dokun sol" id="hk-sol" aria-label="Önceki hikâye"></button><button class="hk-dokun sag" id="hk-sag" aria-label="Sonraki hikâye"></button>
+      <div class="hk-urun" id="hk-urun"></div>
+      <div class="hk-sheet" id="hk-sheet"></div>
+      <div class="hk-toast" id="hk-toast">✓ Sepete eklendi</div>
+    </div></div>
+    <div class="hk-yan">
+      <div class="halkalar" id="halkalar"></div>
+      <p>Müşteri Instagram'dan alıştığı hareketle geziyor: dokun, geç. Fark şu: ürün hikâyenin içinde etiketli, beden seçip sepete eklemek iki dokunuş.</p>
+      <ul class="tik"><li>Ürün hikâyede etiketli</li><li>Beden seçimi alttan açılır</li><li>Sayfadan çıkmadan sepete ekler</li></ul>
+    </div>
+  </div>
+</section>
 
-let sonYol = null;
-function ciz(basaDon = true) {
-  const yol = location.hash.replace(/^#\/?/, "").split("/");
-  const anahtar = location.hash;
-  if (anahtar !== sonYol && yol[0] === "urun") secim = { renk: 0, beden: null, foto: 0 };
-  if (anahtar !== sonYol && yol[0] === "kategori") katFiltre = { beden: null, siralama: "onerilen" };
-  const y = window.scrollY;
-  $("#sayfa").innerHTML = yol[0] === "kategori" && KATLAR[yol[1]] ? kategori(yol[1]) : yol[0] === "urun" ? urunSayfa(yol[1]) : ana();
-  document.body.classList.remove("menu-acik");
-  if (anahtar !== sonYol && basaDon) window.scrollTo(0, 0); else window.scrollTo(0, y);
-  sonYol = anahtar;
-  baglan();
-}
-function baglan() {
-  const ren = document.getElementById("renkler");
-  if (ren) ren.onclick = (e) => {
-    const b = e.target.closest(".renk"); if (!b) return;
-    const i = +b.dataset.i;
-    ren.querySelectorAll(".renk").forEach((x, j) => x.classList.toggle("on", j === i));
-    document.querySelectorAll("#sahne img").forEach((x, j) => x.classList.toggle("on", j === i));
-    document.getElementById("renk-ad").textContent = URUNLER[0].renkler[i].ad;
-  };
-  const kb = document.getElementById("kabin-beden");
-  if (kb) kb.onclick = (e) => { const b = e.target.closest(".beden"); if (!b) return; kb.querySelectorAll(".beden").forEach((x) => x.classList.toggle("on", x === b)); };
-  const lb = document.getElementById("lookbook");
-  if (lb) { let d = false, x0 = 0, s0 = 0; lb.onmousedown = (e) => { d = true; x0 = e.pageX; s0 = lb.scrollLeft; lb.style.scrollSnapType = "none"; }; window.onmouseup = () => { d = false; lb.style.scrollSnapType = ""; }; lb.onmousemove = (e) => { if (d) lb.scrollLeft = s0 - (e.pageX - x0); }; }
-  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("on")), { threshold: 0.1 });
-  document.querySelectorAll(".gor").forEach((el) => io.observe(el));
-}
-function kabinEkle() {
-  const i = [...document.querySelectorAll("#renkler .renk")].findIndex((x) => x.classList.contains("on"));
-  const b = document.querySelector("#kabin-beden .on");
-  ekle("kaban", b ? b.textContent : null, i);
-}
-function ekle(id, beden, renk) {
-  if (!beden) return bildir("Lütfen beden seç");
-  const u = URUNLER.find((q) => q.id === id);
-  const v = sepet.find((k) => k.id === id && k.beden === beden && k.renk === renk);
-  v ? v.adet++ : sepet.push({ id, beden, renk, adet: 1 });
-  sepetCiz();
-  sepetAc();
-}
-function sepetCiz() {
-  const top = sepet.reduce((t, k) => t + URUNLER.find((u) => u.id === k.id).fiyat * k.adet, 0);
-  $("#sepet-say").textContent = sepet.reduce((t, k) => t + k.adet, 0);
-  const kalan = Math.max(0, UCRETSIZ - top);
-  $("#ilerleme").innerHTML = (kalan ? `Ücretsiz kargoya <b>${tl(kalan)}</b> kaldı` : "<b>Ücretsiz kargo kazandın!</b>") + `<div class="cubuk"><i style="width:${Math.min(100, (top / UCRETSIZ) * 100)}%"></i></div>`;
-  $("#kalemler").innerHTML = sepet.length ? sepet.map((k, i) => { const u = URUNLER.find((q) => q.id === k.id); const r = u.renkler[k.renk] || u.renkler[0]; return `<div class="kalem"><div class="r ft"><img src="${img(r.img)}" alt=""></div><div>${u.ad}<small>${r.ad} · ${k.beden}</small><span class="adet"><button onclick="adet(${i},-1)">−</button><span>${k.adet}</span><button onclick="adet(${i},1)">+</button></span></div><b>${tl(u.fiyat * k.adet)}</b></div>`; }).join("") : `<div class="bos-sepet">Sepetin şu an boş.</div>`;
-  $("#sepet-alt").innerHTML = sepet.length ? `<div class="t"><span>Toplam</span><span>${tl(top)}</span></div><button class="btn dolu" style="width:100%" onclick="bildir('Demo: ödeme sayfası bu tasarımda gösterilmiyor')">Güvenli ödemeye geç</button>` : `<a class="btn cizgi" style="width:100%" href="#/kategori/yeni" onclick="sepetKapat()">Alışverişe başla</a>`;
-}
-function adet(i, d) { sepet[i].adet += d; if (sepet[i].adet < 1) sepet.splice(i, 1); sepetCiz(); }
-function sepetAc() { document.body.classList.add("sepet-acik"); }
-function sepetKapat() { document.body.classList.remove("sepet-acik"); }
-let bt;
-function bildir(m) { const b = $("#bildirim"); b.textContent = m; b.classList.add("on"); clearTimeout(bt); bt = setTimeout(() => b.classList.remove("on"), 2200); }
-window.addEventListener("hashchange", () => { if (location.hash === "#kabin" || location.hash === "#rehber") return; ciz(); });
-sepetCiz();
-ciz();
-</script>
+<!-- 5. KAZI KAZAN -->
+<section class="bolum kazi" id="kazi">
+  <div class="kz-izgara">
+    <div><span class="mono">[ Kazı kazan ]</span><h2>İlk siparişe<br><em>kazıyarak indirim.</em></h2><p>Ziyaretçi oyuna davet edilir, kazıdığı kod ilk siparişte geçerli olur. Sıkıcı açılır pencere yerine oynanan bir indirim.</p></div>
+    <div class="kart-kazi" id="kart-kazi"><div class="kk-alt"><span class="mono">Tebrikler</span><b>%15</b><code>ATELIER15</code><button class="btn koyu" id="kod-kopya">Kodu kopyala</button></div><canvas id="kazi-tuval"></canvas><span class="kk-ipucu mono" id="kk-ipucu">Parmağınla kazı ✦</span></div>
+  </div>
+</section>
+
+<footer class="alt">
+  <div class="marka">ATELIER<sup>®</sup></div>
+  <div class="mono">1.500 TL üzeri ücretsiz kargo · 14 gün iade · Kapıda ödeme</div>
+  <a class="mono" href="../../" target="_top">E-Ticaret Lab tasarımıdır ↗</a>
+</footer>
+
+<div class="perde" id="perde"></div>
+<div class="urun-pen" id="urun-pen" aria-hidden="true"></div>
+<aside class="cekmece" id="cekmece" aria-hidden="true">
+  <div class="ck-bas"><h3>Sepet</h3><button class="kapat" id="ck-kapat" aria-label="Kapat">✕</button></div>
+  <div class="ck-kargo" id="ck-kargo"></div>
+  <div class="ck-liste" id="ck-liste"></div>
+  <div class="ck-alt" id="ck-alt"></div>
+</aside>
+<div class="bildirim" id="bildirim"></div>
+
+<script src="atelier.js?v=3"></script>
 </body>
 </html>
