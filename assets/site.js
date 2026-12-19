@@ -83,7 +83,7 @@
   const demoSec = (t) => {
     $("#demo-sekme").innerHTML = hazir.map((h) => `<button class="sekme ${h === t ? "on" : ""}" style="${h === t ? "background:#F4F5F0;color:#0E1116" : "color:#b5bac1;border-color:#2b323c"}" data-d="${h.slug}">${esc(h.ad)}</button>`).join("");
     $("#demo").src = `tasarimlar/${t.slug}/`;
-    $("#detay").innerHTML = `<span class="mono">[ ${esc(t.alt)} teması ]</span><h3>${esc(t.ad)}</h3><p>${esc(t.ozet)}</p>
+    $("#detay").innerHTML = `<span class="mono">${esc(t.alt)}</span><h3>${esc(t.ad)}</h3><p>${esc(t.ozet)}</p>
       <ul>${(t.ozellikler || []).map((o) => `<li>${esc(o)}</li>`).join("")}</ul>
       <a class="btn lime" href="#" data-wa="Merhaba, ${esc(t.ad)} (${esc(t.alt)}) tasarımını mağazam için istiyorum.">Bu tasarımı mağazama kur</a>
       <a class="btn cizgi" href="tasarimlar/${t.slug}/" target="_blank">Tam ekran aç ↗</a>`;
@@ -122,7 +122,7 @@
       .map(
         (t, i) => `<a class="dk ${i > 3 ? "gizli" : ""}" data-p="${Math.min(i, 3)}" href="${t.hazir ? `tasarimlar/${t.slug}/` : "#tasarimlar"}" ${t.hazir ? 'target="_blank"' : ""} data-imlec="${t.hazir ? "Demoyu aç ↗" : "Yakında"}">
         <img src="${foto(t, 0)}" alt="${esc(t.ad)} · ${esc(t.alt)} örnek görseli" ${i > 2 ? 'loading="lazy"' : ""}>
-        <div class="et"><div><small class="mono">${String(i + 1).padStart(2, "0")} / ${String(dListe.length).padStart(2, "0")} · ${esc(t.alt)}</small><strong>${esc(t.ad)}</strong></div><em class="${t.hazir ? "" : "gri"}">${t.hazir ? "Canlı demo" : "Yakında"}</em></div>
+        <div class="et"><div><small class="mono">${esc(t.alt)}</small><strong>${esc(t.ad)}</strong></div><em class="${t.hazir ? "" : "gri"}">${t.hazir ? "Canlı demo" : "Yakında"}</em></div>
       </a>`,
       )
       .join("") + `<span class="ipucu mono">Sıradaki <i></i></span>`;
@@ -180,7 +180,7 @@
         ${t.galeri ? `<span class="tel"><img src="${foto(t, 1)}" alt="" loading="lazy"></span>` : ""}
       </a>
       <div class="op-y">
-        <span class="mono">${String(i + 1).padStart(2, "0")} · ${esc(t.alt)}</span>
+        <span class="mono">${esc(t.alt)}</span>
         <h3>${esc(t.ad)}</h3>
         <p>${esc(t.ozet)}</p>
         <ul>${(t.kisa || (t.ozellikler || []).map((o) => o.split(/[:,]/)[0])).slice(0, 4).map((o) => `<li>${esc(o)}</li>`).join("")}</ul>
