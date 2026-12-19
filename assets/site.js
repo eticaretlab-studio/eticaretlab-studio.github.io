@@ -42,7 +42,7 @@
   };
   const kartCiz = () => {
     let l = TASARIMLAR.filter((t) => (sektor === "hepsi" || t.sektor === sektor) && (!alt || t.alt === alt));
-    l = l.sort((a, b) => (b.hazir - a.hazir) || ((b.one_cikan ? 1 : 0) - (a.one_cikan ? 1 : 0)));
+    l = l.sort((a, b) => b.hazir - a.hazir);
     $("#izgara").innerHTML = l.length
       ? l.map((t) => `
       <article class="kart gor ${t.hazir ? "" : "yakinda"}">
@@ -50,7 +50,7 @@
           ${t.kapak ? `<img src="${t.kapak}" alt="${esc(t.ad)} tasarımı" loading="lazy">` : t.galeri ? `<img src="${foto(t, 0)}" alt="${esc(t.ad)} tasarımı" loading="lazy">` : `<span class="bos">${esc(t.ad)}</span>`}
           ${t.galeri ? `<div class="slayt">${t.galeri.map((g, i) => `<img data-src="${foto(t, i)}" alt="">`).join("")}</div><div class="cubuk">${t.galeri.map(() => "<i></i>").join("")}</div>` : ""}
           <span class="filigran">Örnek görsel</span>
-          ${t.hazir ? (t.one_cikan ? `<span class="rozet">Öne çıkan</span>` : "") : `<span class="rozet gri">Yakında</span>`}
+          ${t.hazir ? (t.one_cikan ? `<span class="rozet">Öne çıkan</span>` : t.varyant ? `<span class="rozet acik">${esc(t.varyant)}</span>` : "") : `<span class="rozet gri">Yakında</span>`}
         </a>
         <div class="bas"><h3>${esc(t.ad)}</h3><span class="tur">${esc(t.alt)}</span></div>
         <p>${esc(t.ozet)}</p>
@@ -80,8 +80,13 @@
 
   // Canlı önizleme
   const hazir = TASARIMLAR.filter((t) => t.hazir);
+  const anaListe = hazir.filter((t) => !t.varyant);
   const demoSec = (t) => {
-    $("#demo-sekme").innerHTML = hazir.map((h) => `<button class="sekme ${h === t ? "on" : ""}" style="${h === t ? "background:#F4F5F0;color:#0E1116" : "color:#b5bac1;border-color:#2b323c"}" data-d="${h.slug}">${esc(h.ad)}</button>`).join("");
+    const ana = t.varyant ? hazir.find((h) => h.slug === t.ana) || t : t;
+    const v = hazir.find((h) => h.ana === ana.slug);
+    $("#demo-sekme").innerHTML = anaListe.map((h) => `<button class="sekme ${h === ana ? "on" : ""}" style="${h === ana ? "background:#F4F5F0;color:#0E1116" : "color:#b5bac1;border-color:#2b323c"}" data-d="${h.slug}">${esc(h.ad)}</button>`).join("");
+    $("#stil").innerHTML = v ? `<button class="${t === ana ? "on" : ""}" data-d="${ana.slug}">Orijinal</button><button class="${t === v ? "on" : ""}" data-d="${v.slug}">${esc(v.varyant)}</button>` : "";
+    $("#stil").hidden = !v;
     $("#demo").src = `tasarimlar/${t.slug}/`;
     $("#detay").innerHTML = `<span class="mono">${esc(t.alt)}</span><h3>${esc(t.ad)}</h3><p>${esc(t.ozet)}</p>
       <ul>${(t.ozellikler || []).map((o) => `<li>${esc(o)}</li>`).join("")}</ul>
@@ -89,10 +94,12 @@
       <a class="btn cizgi" href="tasarimlar/${t.slug}/" target="_blank">Tam ekran aç ↗</a>`;
     waBagla($("#detay"));
   };
-  $("#demo-sekme").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-d]");
-    if (b) demoSec(hazir.find((h) => h.slug === b.dataset.d));
-  });
+  ["#demo-sekme", "#stil"].forEach((k) =>
+    $(k).addEventListener("click", (e) => {
+      const b = e.target.closest("[data-d]");
+      if (b) demoSec(hazir.find((h) => h.slug === b.dataset.d));
+    }),
+  );
   const olcekle = () => {
     const c = $("#cerceve .kap");
     c.style.setProperty("--o", Math.min(1, c.clientWidth / 1280));
@@ -100,9 +107,9 @@
   };
   window.addEventListener("resize", olcekle);
   olcekle();
-  $$(".cihaz button").forEach((b) =>
+  $$(".cihaz [data-cihaz]").forEach((b) =>
     b.addEventListener("click", () => {
-      $$(".cihaz button").forEach((x) => x.classList.toggle("on", x === b));
+      $$(".cihaz [data-cihaz]").forEach((x) => x.classList.toggle("on", x === b));
       $("#cerceve").classList.toggle("mobil", b.dataset.cihaz === "mobil");
       olcekle();
     }),
@@ -111,12 +118,12 @@
 
 
   // Sayılar
-  $("#say-tema").textContent = TASARIMLAR.length;
+  $("#say-tema").textContent = new Set(TASARIMLAR.map((t) => t.alt)).size;
   $("#say-hazir").textContent = hazirlar.length;
 
   // Deste (giriş)
   const deste = $("#deste");
-  const dListe = [...hazirlar, ...TASARIMLAR.filter((t) => !t.hazir)].filter((t) => t.galeri);
+  const dListe = [...hazirlar.filter((t) => !t.varyant), ...TASARIMLAR.filter((t) => !t.hazir)].filter((t) => t.galeri);
   deste.innerHTML =
     dListe
       .map(
@@ -171,7 +178,7 @@
   // Öne çıkanlar: dikey kaydırmayla yatay ilerleyen sahne
   const one = $("#one-cikan");
   const ray = $("#one-ray");
-  const oListe = hazirlar.length ? hazirlar : TASARIMLAR.slice(0, 1);
+  const oListe = hazirlar.some((t) => !t.varyant) ? hazirlar.filter((t) => !t.varyant) : TASARIMLAR.slice(0, 1);
   ray.innerHTML = oListe
     .map(
       (t, i) => `<article class="op">

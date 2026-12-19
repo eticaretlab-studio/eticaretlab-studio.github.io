@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ridge · Erkek giyim demo tasarımı | E-Ticaret Lab</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#111110">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ridge.css?v=2">
+</head>
+<body>
+<div class="demo-serit">Bu bir <a href="../../" target="_top">E-Ticaret Lab</a> demo tasarımıdır · Görseller örnektir</div>
+<div class="duyuru">2.500 TL üzeri ücretsiz kargo<span class="ek"> · Ücretsiz paça tadilatı · 30 gün iade</span></div>
+
+<header class="bas" id="bas">
+  <button class="menu-ac" id="menu-ac" type="button" aria-label="Menü" aria-expanded="false"><span></span><span></span></button>
+  <nav class="menu" id="menu" aria-label="Ana menü">
+    <a href="#yeni">Yeni gelenler</a>
+    <a href="#kategoriler">Koleksiyon</a>
+    <a href="#lookbook">Lookbook</a>
+    <a href="#kapsul">Kapsül</a>
+    <a href="#atolye">Atölye</a>
+  </nav>
+  <a class="marka" href="#" aria-label="Ridge ana sayfa">RIDGE</a>
+  <div class="arac">
+    <a href="#" class="masaustu">Ara</a>
+    <a href="#" class="masaustu">Hesap</a>
+    <button class="sepet-btn" id="sepet-btn" type="button">Sepet (<span id="sepet-say">0</span>)</button>
+  </div>
+</header>
+
+<main>
+<section class="kahraman" id="kahraman" aria-label="Kış 26">
+  <a class="kh-pano" href="#yeni">
+    <img src="f/l9.webp" alt="Pas rengi yün palto giymiş model" style="object-position:50% 26%">
+    <span class="kh-yazi"><small>Kış 26</small><b>Yün paltolar</b><u>Alışverişe başla</u></span>
+  </a>
+  <a class="kh-pano" href="#lookbook">
+    <img src="f/l10.webp" alt="Gri yün blazer ve atkı giymiş model" style="object-position:62% 24%">
+    <span class="kh-yazi"><small>Lookbook</small><b>Şehirde ceket</b><u>Görünümleri incele</u></span>
+  </a>
+</section>
+
+<section class="yeni" id="yeni">
+  <div class="bas-satir rv"><h2>Yeni gelenler</h2><a href="#" class="ince-link">Tümünü gör</a></div>
+  <div class="izgara" id="izgara"></div>
+</section>
+
+<section class="kategoriler" id="kategoriler">
+  <div class="bas-satir rv"><h2>Koleksiyon</h2><span class="soluk">Kış 26</span></div>
+  <ul class="kat-liste" id="kat-liste">
+    <li><a href="#yeni" data-k="0"><img class="kat-kucuk" src="f/l7.webp" alt="" loading="lazy" style="object-position:50% 30%"><span class="kat-ad">Ceketler</span><span class="kat-say">38 ürün</span></a></li>
+    <li><a href="#yeni" data-k="1"><img class="kat-kucuk" src="f/l6.webp" alt="" loading="lazy" style="object-position:50% 30%"><span class="kat-ad">Gömlekler</span><span class="kat-say">26 ürün</span></a></li>
+    <li><a href="#yeni" data-k="2"><img class="kat-kucuk" src="f/l14.webp" alt="" loading="lazy" style="object-position:50% 40%"><span class="kat-ad">Triko</span><span class="kat-say">31 ürün</span></a></li>
+    <li><a href="#yeni" data-k="3"><img class="kat-kucuk" src="f/l2.webp" alt="" loading="lazy" style="object-position:55% 55%"><span class="kat-ad">Pantolon</span><span class="kat-say">24 ürün</span></a></li>
+  </ul>
+  <div class="kat-onizleme" id="kat-onizleme" aria-hidden="true"><div class="ic">
+    <img src="f/l7.webp" alt="" loading="lazy" style="object-position:50% 30%">
+    <img src="f/l6.webp" alt="" loading="lazy" style="object-position:50% 30%">
+    <img src="f/l14.webp" alt="" loading="lazy" style="object-position:50% 40%">
+    <img src="f/l2.webp" alt="" loading="lazy" style="object-position:55% 55%">
+  </div></div>
+</section>
+
+<section class="lookbook" id="lookbook">
+  <div class="bas-satir rv">
+    <div class="lb-baslik"><h2>Lookbook</h2><span class="soluk">Kış 26</span></div>
+    <div class="lb-kontrol">
+      <button class="ok" id="lb-geri" type="button" aria-label="Önceki görünüm"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M10 3 5 8l5 5"/></svg></button>
+      <button class="ok" id="lb-ileri" type="button" aria-label="Sonraki görünüm"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="m6 3 5 5-5 5"/></svg></button>
+    </div>
+  </div>
+  <div class="serit" id="serit"><div class="looklar" id="looklar"></div></div>
+  <div class="lb-cubuk" id="lb-cubuk"><i id="lb-cubuk-i"></i></div>
+</section>
+
+<section class="kapsul" id="kapsul">
+  <div class="ks-izgara">
+    <div class="ks-sahne rv-img" id="ks-sahne">
+      <div class="ks-pano p0" data-g="ceket"></div>
+      <div class="ks-pano p1" data-g="ust"></div>
+      <div class="ks-pano p2" data-g="alt"></div>
+    </div>
+    <div class="ks-panel">
+      <h2 class="rv">Kapsül gardırop</h2>
+      <p class="ks-giris rv">Bir ceket, bir üst, bir pantolon. Birbiriyle uyumlu parçalar; üçü birlikte %10 indirimli.</p>
+      <div id="ks-secim"></div>
+      <div class="ks-beden"><span>Beden</span><div class="bedenler" id="ks-ust"></div></div>
+      <div class="ks-beden"><span>Bel</span><div class="bedenler" id="ks-alt"></div></div>
+      <div class="ks-toplam" id="ks-toplam"></div>
+      <button class="btn tam" id="ks-ekle" type="button">Kapsülü sepete ekle</button>
+      <button class="metin-btn" id="ks-karistir" type="button">Başka bir kombin göster</button>
+    </div>
+  </div>
+</section>
+
+<section class="atolye" id="atolye">
+  <figure class="at-foto rv-img"><img src="f/p3-genis.webp" alt="Ahşap sandalyede glen check ceket ve deri bot" loading="lazy"></figure>
+  <div class="at-yazi rv">
+    <h2>Atölyeden</h2>
+    <p>Ceketlerimizi İstanbul'daki atölyemizde yarım astarlı, yakası elde dikilmiş olarak hazırlıyoruz. Kumaşlar Biella ve Bursa'dan geliyor; her model kesime girmeden önce dört provadan geçiyor.</p>
+    <a href="#" class="ince-link">Hikâyeyi oku</a>
+  </div>
+</section>
+</main>
+
+<footer class="alt">
+  <div class="alt-ust">
+    <form class="bulten" id="bulten" novalidate>
+      <h3>Bülten</h3>
+      <p>Yeni sezon, atölye haberleri ve özel satışlar. Ayda bir <span class="nw">e-posta</span>.</p>
+      <div class="bulten-satir"><input type="email" id="bulten-eposta" placeholder="E-posta adresin" aria-label="E-posta adresi" autocomplete="email"><button type="submit">Kaydol</button></div>
+    </form>
+    <div class="alt-kol"><h4>Mağaza</h4><a href="#yeni">Yeni gelenler</a><a href="#kategoriler">Ceketler</a><a href="#kategoriler">Triko</a><a href="#kategoriler">Pantolon</a></div>
+    <div class="alt-kol"><h4>Yardım</h4><a href="#">Kargo ve teslimat</a><a href="#">İade ve değişim</a><a href="#">Beden rehberi</a><a href="#">İletişim</a></div>
+    <div class="alt-kol"><h4>Ridge</h4><a href="#atolye">Atölye</a><a href="#">Mağazalar</a><a href="#">Instagram</a></div>
+  </div>
+  <div class="dev-marka" aria-hidden="true"><span>RIDGE</span></div>
+  <div class="alt-alt"><span>© 2026 Ridge · İstanbul</span><a href="../../" target="_top">E-Ticaret Lab tasarımıdır ↗</a></div>
+</footer>
+
+<!-- Görünümü al -->
+<div class="stl" id="stl" aria-hidden="true" role="dialog" aria-label="Görünümü al">
+  <div class="stl-sahne" id="stl-sahne">
+    <div class="stl-foto" id="stl-foto"><img id="stl-img" src="f/l1.webp" alt=""><div id="stl-nokta"></div></div>
+    <button class="ok stl-ok sol" id="stl-geri" type="button" aria-label="Önceki görünüm"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M10 3 5 8l5 5"/></svg></button>
+    <button class="ok stl-ok sag" id="stl-ileri" type="button" aria-label="Sonraki görünüm"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="m6 3 5 5-5 5"/></svg></button>
+  </div>
+  <aside class="stl-panel">
+    <div class="stl-bas"><div><span class="soluk" id="stl-no"></span><h3 id="stl-ad"></h3></div><button class="kapat" id="stl-kapat" type="button" aria-label="Kapat"><svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.2"><path d="m3 3 10 10M13 3 3 13"/></svg></button></div>
+    <div class="stl-liste" id="stl-liste"></div>
+    <div class="stl-alt" id="stl-alt"></div>
+  </aside>
+</div>
+
+<div class="perde" id="perde"></div>
+<div class="urun-pen" id="urun-pen" aria-hidden="true" role="dialog" aria-label="Ürün"></div>
+<aside class="cekmece" id="cekmece" aria-hidden="true" aria-label="Sepet">
+  <div class="ck-bas"><h3>Sepet <span id="ck-adet"></span></h3><button class="kapat" id="ck-kapat" type="button" aria-label="Kapat"><svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.2"><path d="m3 3 10 10M13 3 3 13"/></svg></button></div>
+  <div class="ck-kargo" id="ck-kargo"></div>
+  <div class="ck-liste" id="ck-liste"></div>
+  <div class="ck-alt" id="ck-alt"></div>
+</aside>
+<div class="bildirim" id="bildirim" role="status" aria-live="polite"></div>
+
+<script src="ridge.js?v=2"></script>
+</body>
+</html>

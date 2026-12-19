@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Karat · Takı ve mücevher demo tasarımı | E-Ticaret Lab</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0D0A08">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&display=swap&subset=latin-ext" rel="stylesheet">
-<link rel="stylesheet" href="karat.css?v=5">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Jost:wght@300;400;500;600&family=DM+Mono:wght@400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="karat.css?v=4">
 </head>
 <body>
 <!-- Metal tonu filtreleri: yalnızca altın/gümüş tonlu pikselleri boyar, taş ve zemin rengini korur -->
@@ -46,129 +46,244 @@
       <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="k"/></feMerge>
     </filter>
   </defs>
+  <symbol id="i-elmas" viewBox="0 0 24 24"><path d="M6.5 4h11L21 9l-9 11L3 9z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M3 9h18M9 4l-1.6 5L12 20l4.6-11L15 4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-muhur" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="20" cy="20" r="14.5" fill="none" stroke="currentColor" stroke-width=".6" stroke-dasharray="1.2 1.6"/><path d="M14.5 17h11L28 20.5 20 29l-8-8.5z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><path d="M12 20.5h16M17.5 17l-1.2 3.5L20 29l3.7-8.5-1.2-3.5" fill="none" stroke="currentColor" stroke-width=".8"/></symbol>
+  <symbol id="i-kalp" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
 </svg>
 
 <div class="demo-serit">Bu bir <a href="../../" target="_top">E-Ticaret Lab</a> demo tasarımıdır · Görseller örnektir</div>
-<div class="duyuru"><span>Ücretsiz hediye paketi</span><span class="ayrac"> · </span><span class="uzun">10.000 TL üzeri ücretsiz sigortalı kargo</span><span class="ayrac"> · </span><span>30 gün ücretsiz iade</span></div>
 
-<header class="bas" id="bas">
-  <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
-  <nav class="menu" id="menu" aria-label="Ana menü">
-    <a href="#koleksiyon" data-kat="Tümü">Yeni gelenler</a>
-    <a href="#koleksiyon" data-kat="Kolye">Kolyeler</a>
-    <a href="#koleksiyon" data-kat="Yüzük">Yüzükler</a>
-    <a href="#koleksiyon" data-kat="Küpe">Küpeler</a>
-    <a href="#hediye">Hediye</a>
-  </nav>
-  <a class="marka" href="#vitrin" aria-label="Karat ana sayfa">KARAT</a>
-  <div class="bas-sag">
-    <button type="button" class="gizli-m" data-demo="Arama">Ara</button>
-    <button type="button" class="gizli-m" data-demo="Hesap">Hesap</button>
-    <button type="button" id="sepet-btn">Sepet (<span id="sepet-say">0</span>)</button>
+<header class="bas">
+  <a class="marka" href="#isik" aria-label="Karat ana sayfa"><svg><use href="#i-elmas"/></svg><span>Karat</span></a>
+  <nav class="menu"><a href="#yakindan">Yakından bak</a><a href="#uzerinde">Üzerinde gör</a><a href="#koleksiyon">Koleksiyon</a><a href="#hediye">Hediye kutusu</a><a href="#olcer">Yüzük ölçer</a></nav>
+  <div class="sag">
+    <span class="randevu">Nişantaşı atölye · Randevuyla</span>
+    <button class="sepet-btn" id="sepet-btn" aria-label="Sepet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5.5 8.5h13l-1 11.5h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg><b id="sepet-say">0</b></button>
   </div>
 </header>
 
-<main>
-  <h1 class="gorunmez">Karat ince mücevher: altın kolye, yüzük, küpe ve bileklik</h1>
-
-  <section class="vitrin" id="vitrin" aria-label="Kış 26 koleksiyonu">
-    <figure class="v-sol">
-      <img src="f/m14.webp" alt="İnce pırlanta kolye takan model" fetchpriority="high">
-      <figcaption>Kış 26 koleksiyonu<a href="#koleksiyon" data-kat="Tümü">Yeni gelenler</a></figcaption>
-    </figure>
-    <figure class="v-sag">
-      <img src="f/m13.webp" alt="Pırlanta kolye ve yüzük takan model, profilden">
-      <figcaption>Pırlanta<a href="#yakindan">Alışverişe başla</a></figcaption>
-    </figure>
-  </section>
-
-  <section class="kol" id="koleksiyon">
-    <div class="kol-bas rv">
-      <h2 class="baslik">Çok satanlar</h2>
-      <div class="sekme" id="sekme" role="tablist" aria-label="Kategoriler"></div>
+<!-- 0. VİTRİN IŞIĞI -->
+<section class="isik" id="isik">
+  <canvas class="toz" id="toz" aria-hidden="true"></canvas>
+  <div class="isik-ic">
+    <div class="is-metin">
+      <span class="etiket"><i></i>İnce mücevher atölyesi · İstanbul, 1987</span>
+      <h1>Işığı<br><em>üzerinde</em><br>taşı.</h1>
+      <p>18 ayar damgalı altın, sertifikalı pırlanta. Her parça atölyemizde elde bitirilir. Yakından bak, üzerinde gör, hediye kutusunu kendin kur.</p>
+      <div class="is-cta"><a class="btn altin" href="#koleksiyon">Koleksiyonu keşfet</a><a class="btn hat" href="#olcer">Yüzük ölçünü bul</a></div>
+      <ul class="is-guven"><li><b>18K</b><span>Damgalı altın</span></li><li><b>%100</b><span>Sertifikalı taş</span></li><li><b>Ömür boyu</b><span>Ücretsiz bakım</span></li></ul>
     </div>
-    <div class="izgara" id="izgara"></div>
-  </section>
+    <div class="kemerler" id="kemerler">
+      <figure class="kemer yan kemer-sol" data-derin="1.6"><div class="kemer-ic"><img src="f/p6.webp" alt="Taç kolye"><div class="parilti-kat" id="kemer-par-1"></div></div><figcaption>Taç kolye</figcaption></figure>
+      <figure class="kemer orta" data-derin="0.8"><div class="kemer-ic" id="kemer-orta"></div><button class="is-cip" id="is-cip" type="button"></button></figure>
+      <figure class="kemer yan kemer-sag" data-derin="2.2"><div class="kemer-ic"><img src="f/p13.webp" alt="Kar çiçeği yüzük"><div class="parilti-kat" id="kemer-par-2"></div></div><figcaption>Kar çiçeği</figcaption></figure>
+      <div class="is-sayac"><span id="is-no">01</span><i><b id="is-cubuk"></b></i><span>04</span></div>
+    </div>
+  </div>
+  <a class="is-asagi" href="#yakindan" aria-label="Aşağı kaydır"><span>Kaydır</span><i></i></a>
+</section>
 
-  <section class="blok ters" id="kisiye-ozel">
-    <div class="blok-metin koyu-kahve">
-      <div class="rv">
-        <h2>Kişiye özel</h2>
-        <p>Baş harfler, bir tarih ya da kısa bir söz. Yüzüğün iç yüzeyine ya da madalyonun arkasına atölyemizde elde kazıyoruz.</p>
-        <a class="cizgili" href="#koleksiyon" data-kat="Yüzük">Kazımalı parçalar</a>
+<div class="kayan" aria-hidden="true"><div id="kayan"></div></div>
+
+<!-- 1. YAKINDAN BAK -->
+<section class="bolum lup-b" id="yakindan">
+  <div class="bb"><span class="etiket"><i></i>01 · Yakından bak</span><h2>Her taşı<br><em>büyüteçle incele.</em></h2><p>İmleci ya da parmağını ürünün üzerinde gezdir: kuyumcu büyüteci 2,5× yakınlaştırır, taşlar ışığı yakalar. Metali ve ayarı değiştir, fiyat anında güncellensin.</p></div>
+  <div class="lup-izgara">
+    <div class="lup-sol">
+      <div class="lup-sahne" id="lup-sahne" tabindex="0" aria-label="Büyüteçli ürün görseli. Ok tuşlarıyla büyüteci gezdirebilirsin.">
+        <img id="lup-ana" src="f/p6.webp" alt="Taç kolye yakın çekim" draggable="false">
+        <div class="parilti-kat" id="lup-par"></div>
+        <div class="lup-isilti" id="lup-isilti"></div>
+        <div class="lup" id="lup">
+          <div class="lup-ic"><div class="lup-zoom" id="lup-zoom"><img id="lup-img" src="f/p6.webp" alt="" draggable="false"><div class="parilti-kat buyuk" id="lup-par-b"></div></div><i class="lup-cam"></i><i class="lup-arti"></i></div>
+          <span class="lup-x">2,5×</span>
+        </div>
+        <span class="lup-ipucu" id="lup-ipucu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span id="lup-ipucu-m">İmleci ürünün üzerinde gezdir</span></span>
+        <span class="lup-ref" id="lup-ref">Ref. KR-0612</span>
+      </div>
+      <div class="lup-kucuk" id="lup-kucuk"></div>
+    </div>
+    <aside class="lup-panel">
+      <span class="etiket" id="lup-kat">Kolye</span>
+      <h3 id="lup-ad">Taç kolye</h3>
+      <div class="lup-fiyat"><b id="lup-fiyat">16.750 TL</b><small id="lup-taksit">Peşin fiyatına 6 taksit</small></div>
+      <div class="secici">
+        <div class="secici-bas"><span class="etiket">Metal</span><span class="secici-deger" id="lup-metal-ad">Sarı altın</span></div>
+        <div class="metal-sec" id="lup-metal"><button type="button" data-metal="sari" aria-label="Sarı altın"></button><button type="button" data-metal="beyaz" aria-label="Beyaz altın"></button><button type="button" data-metal="rose" aria-label="Rose altın"></button></div>
+      </div>
+      <div class="secici">
+        <div class="secici-bas"><span class="etiket">Ayar</span><span class="secici-deger" id="lup-ayar-ad">14 ayar · 585</span></div>
+        <div class="seg" id="lup-ayar"><i></i><button type="button" data-ayar="14" class="on">14K</button><button type="button" data-ayar="18">18K</button></div>
+      </div>
+      <dl class="spec">
+        <div><dt>Ayar</dt><dd id="sp-ayar">14K</dd></div>
+        <div><dt>Gram</dt><dd id="sp-gram">6,40 gr</dd></div>
+        <div><dt>Taş</dt><dd id="sp-tas">Pırlanta</dd></div>
+        <div><dt>Karat</dt><dd id="sp-karat">0,42 ct</dd></div>
+      </dl>
+      <div class="lup-btn"><button class="btn altin" id="lup-ekle" type="button">Sepete ekle</button><button class="btn hat" id="lup-detay" type="button">Tüm detaylar</button></div>
+      <p class="lup-not"><svg><use href="#i-muhur"/></svg><span>Taş sertifikası ve 2 yıl garanti belgesiyle, sigortalı kargoda.</span></p>
+    </aside>
+  </div>
+</section>
+
+<!-- 2. ÜZERİNDE GÖR -->
+<section class="bolum uz-b" id="uzerinde">
+  <div class="bb"><span class="etiket"><i></i>02 · Üzerinde gör</span><h2>Vitrinde değil,<br><em>boyunda gör.</em></h2><p>Ürünün üzerine gel, aynı parça modelin üzerinde belirsin. Zincir boyunu seç; boyun şeması kolyenin tam nereye düşeceğini çizsin.</p></div>
+  <div class="uz-izgara">
+    <div class="uz-ray" id="uz-ray"></div>
+    <div class="uz-sahne" id="uz-sahne">
+      <img class="uz-urun" id="uz-urun" src="f/p1.webp" alt="">
+      <img class="uz-model" id="uz-model" src="f/m14.webp" alt="">
+      <button class="uz-nokta" id="uz-nokta" type="button" aria-label="Takı detayı"><span class="uz-et" id="uz-et"></span></button>
+      <div class="uz-mod seg" id="uz-mod"><i></i><button type="button" data-mod="urun" class="on">Ürün</button><button type="button" data-mod="model">Üzerinde</button></div>
+      <span class="uz-ipucu" id="uz-ipucu">Ürünlerin üzerine gel</span>
+    </div>
+    <aside class="uz-panel">
+      <div class="uz-ust"><span class="etiket">Zincir boyu</span><div class="uz-boy"><b id="uz-cm">40</b><span>cm</span></div></div>
+      <svg class="boyun" id="boyun" viewBox="0 0 300 300" aria-hidden="true">
+        <defs><linearGradient id="g-altin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4DDA6"/><stop offset=".5" stop-color="#D4AE6A"/><stop offset="1" stop-color="#9C7638"/></linearGradient></defs>
+        <g class="siluet">
+          <ellipse cx="150" cy="62" rx="36" ry="46"/>
+          <path d="M132 100c1 18-1 32-6 46M168 100c-1 18 1 32 6 46"/>
+          <path d="M126 146c-16 10-54 14-80 26-20 9-30 28-34 58v70M174 146c16 10 54 14 80 26 20 9 30 28 34 58v70"/>
+          <path class="kopru" d="M136 172c-16-6-38-4-58 4M164 172c16-6 38-4 58 4"/>
+        </g>
+        <g id="zincirler"></g>
+        <g id="cm-etiket"></g>
+        <g id="kolye-ucu" class="kolye-ucu"><circle r="5.5"/><circle r="2" class="ic"/></g>
+      </svg>
+      <div class="seg uz-cmler" id="uz-cmler"><i></i><button type="button" data-cm="40">40 · Gerdan</button><button type="button" data-cm="45">45 · Prenses</button><button type="button" data-cm="50">50 · Matine</button></div>
+      <h3 id="uz-ad">Lina pırlanta set</h3>
+      <p id="uz-acik"></p>
+      <div class="uz-alt"><b id="uz-fiyat">18.900 TL</b><button class="btn altin" id="uz-ekle" type="button">Sepete ekle</button></div>
+    </aside>
+  </div>
+</section>
+
+<!-- 3. KOLEKSİYON -->
+<section class="bolum kol-b" id="koleksiyon">
+  <div class="bb"><span class="etiket"><i></i>03 · Koleksiyon</span><h2>Altının üç tonu,<br><em>tek dokunuşta.</em></h2><p>Noktalara dokun, metal tonu fotoğrafın üzerinde değişsin. Kayıtlı yüzük ölçün varsa hızlı eklemede hazır gelir.</p></div>
+  <div class="filtre" id="filtre"></div>
+  <div class="izgara" id="izgara"></div>
+</section>
+
+<!-- 4. HEDİYE KUTUSU -->
+<section class="bolum hd-b" id="hediye">
+  <div class="bb"><span class="etiket"><i></i>04 · Hediye kutusu</span><h2>Kutusunu seç,<br><em>içini sen doldur.</em></h2><p>Kadife, deri ya da ahşap. Üç parçaya kadar ekle; iki parçada %8, üç parçada %15 indirim. El yazılı notunu yaz, teslim gününü seç.</p></div>
+  <div class="hd-izgara">
+    <div class="hd-sahne" id="hd-sahne">
+      <div class="hd-isik"></div>
+      <div class="parilti-kat" id="hd-par"></div>
+      <div class="kutu-yer">
+        <div class="kutu-3d kadife kapali" id="kutu-3d">
+          <div class="k-golge"></div>
+          <div class="k-zemin"><span class="yuva" data-y="0"></span><span class="yuva" data-y="1"></span><span class="yuva" data-y="2"></span></div>
+          <div class="k-duvar k-arka"></div><div class="k-duvar k-sol"></div><div class="k-duvar k-sag"></div>
+          <div class="k-astar k-arka-ic"></div><div class="k-astar k-sol-ic"></div><div class="k-astar k-sag-ic"></div>
+          <div class="k-duvar k-on"><span class="k-plaka">KARAT</span></div>
+          <div class="k-parcalar" id="k-parcalar"></div>
+          <div class="k-kapak">
+            <div class="kp-ic"><span>KARAT</span><small>İstanbul · 1987</small></div>
+            <div class="kp-dudak kp-on"></div><div class="kp-dudak kp-sol"></div><div class="kp-dudak kp-sag"></div>
+            <div class="kp-ust"><i class="kurdele-y"></i><i class="kurdele-d"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="not-kart" id="not-kart"><p id="not-onizleme">Her ışıltısında beni hatırla.</p><span id="not-imza">Sevgiyle</span></div>
+      <span class="hd-rozet" id="hd-rozet"><svg><use href="#i-kalp"/></svg>Sevgililer günü öncesi teslim</span>
+      <span class="hd-bos" id="hd-bos">Sağdan parça ekle, kutuya düşsün</span>
+    </div>
+    <div class="hd-panel">
+      <div class="hd-adim"><div class="hd-bas"><span class="no">1</span><h4>Kutu</h4></div><div class="kutu-sec" id="kutu-sec"></div></div>
+      <div class="hd-adim"><div class="hd-bas"><span class="no">2</span><h4>Parçalar</h4><small id="hd-adet">0 / 3</small></div>
+        <div class="hd-parcalar" id="hd-parcalar"></div>
+        <div class="hd-indirim" id="hd-indirim"><div class="hi-cubuk"><b id="hi-dolu"></b></div><div class="hi-etiket"><span data-n="1">1 parça</span><span data-n="2">2 parça · %8</span><span data-n="3">3 parça · %15</span></div></div>
+      </div>
+      <div class="hd-adim"><div class="hd-bas"><span class="no">3</span><h4>Not kartı</h4><small id="not-say">0 / 120</small></div>
+        <textarea id="not-metin" maxlength="120" rows="2" placeholder="Her ışıltısında beni hatırla."></textarea>
+        <input id="not-kimden" maxlength="24" placeholder="İmza (ör. Sevgiyle)">
+      </div>
+      <div class="hd-adim"><div class="hd-bas"><span class="no">4</span><h4>Teslim tarihi</h4></div>
+        <div class="tarih-cip" id="tarih-cip"></div>
+        <div class="tarih-satir"><input type="date" id="teslim" aria-label="Teslim tarihi"><span id="teslim-gun"></span></div>
+        <div class="teslim-rozet" id="teslim-rozet"></div>
+      </div>
+      <div class="hd-ozet" id="hd-ozet"></div>
+      <button class="btn altin tam" id="hd-ekle" type="button">Hepsini sepete ekle</button>
+    </div>
+  </div>
+</section>
+
+<!-- 5. YÜZÜK ÖLÇER -->
+<section class="bolum ol-b" id="olcer">
+  <div class="bb"><span class="etiket"><i></i>05 · Yüzük ölçer</span><h2>Ölçünü ekrandan,<br><em>bir yüzükle bul.</em></h2><p>Önce bir banka kartıyla ekranını kalibre et, sonra kendi yüzüğünü ekrana koy ve daireyi iç kenarına oturt. Türk ölçün hesaplanır ve ürünlerde ön seçili gelir.</p></div>
+  <div class="ol-izgara">
+    <div class="ol-sahne" id="ol-sahne">
+      <div class="ol-alan on" id="ol-kart-alan">
+        <div class="kart-cerceve" id="kart-cerceve">
+          <span class="kc-cip"></span>
+          <span class="kc-yazi">Kartını buraya yasla</span>
+          <span class="kc-olcu kc-en" id="kc-en">85,6 mm</span>
+          <span class="kc-olcu kc-boy" id="kc-boy">54 mm</span>
+        </div>
+      </div>
+      <div class="ol-alan" id="ol-halka-alan">
+        <div class="halka-olcu" id="halka-olcu"><i class="ho-cap"></i><i class="ho-dikey"></i><span id="halka-mm">17,2 mm</span></div>
+        <div class="cetvel" id="cetvel"><i id="cetvel-cizgi"></i><span>0</span><span id="cetvel-son">40 mm</span></div>
+      </div>
+      <span class="ol-not" id="ol-not">Ekrana dik bak, kartı ekrana tam yasla</span>
+    </div>
+    <div class="ol-panel">
+      <div class="ol-sekme" id="ol-sekme"><button type="button" class="on" data-ol="1"><b>1</b>Kalibrasyon</button><button type="button" data-ol="2"><b>2</b>Yüzük</button></div>
+      <div class="ol-icerik on" data-ol="1">
+        <h3>Ekranını kartla eşle</h3>
+        <p>Herhangi bir banka kartını (85,6 × 54 mm) ekrandaki çerçevenin üzerine yasla. Kaydırıcıyla çerçeveyi kartın kenarlarına tam oturt.</p>
+        <label class="kaydir"><span>Çerçeve genişliği</span><input type="range" id="kalib" min="2.4" max="6" step="0.01" value="3.8"></label>
+        <div class="ince-ayar"><button type="button" id="kalib-eksi" aria-label="Küçült">−</button><span id="kalib-deger">3,80 px/mm</span><button type="button" id="kalib-arti" aria-label="Büyüt">+</button></div>
+        <button class="btn altin tam" id="kalib-tamam" type="button">Kart oturdu, devam et</button>
+        <button class="metin-btn" id="kalib-atla" type="button">Kartım yok, tahmini ölçekle devam et</button>
+      </div>
+      <div class="ol-icerik" data-ol="2">
+        <h3>Yüzüğünü daireye koy</h3>
+        <p>Yüzüğü ekrana yatır. Altın çizgiyi yüzüğün iç kenarıyla çakıştır.</p>
+        <label class="kaydir"><span>İç çap</span><input type="range" id="cap" min="14" max="23" step="0.1" value="17.2"></label>
+        <div class="ince-ayar"><button type="button" id="cap-eksi" aria-label="Küçült">−</button><span id="cap-deger">17,2 mm</span><button type="button" id="cap-arti" aria-label="Büyüt">+</button></div>
+        <div class="ol-sonuc">
+          <div class="ol-no"><span class="etiket">TR ölçü</span><b id="ol-tr">14</b></div>
+          <dl><div><dt>İç çap</dt><dd id="ol-cap">17,2 mm</dd></div><div><dt>Çevre</dt><dd id="ol-cevre">54,0 mm</dd></div><div><dt>ABD</dt><dd id="ol-abd">7</dd></div></dl>
+        </div>
+        <div class="ol-skala" id="ol-skala"></div>
+        <button class="btn altin tam" id="ol-kaydet" type="button">Bu ölçüyü kaydet</button>
+        <button class="metin-btn" id="ol-geri" type="button">← Kalibrasyona dön</button>
       </div>
     </div>
-    <div class="blok-foto rv-foto"><img src="f/p12-orta.webp" alt="Mermer kasede altın yüzükler" loading="lazy"></div>
-  </section>
+  </div>
+</section>
 
-  <section class="yakin" id="yakindan" aria-label="Yakından bak">
-    <div class="lup-sahne" id="lup-sahne" tabindex="0" aria-label="Büyüteçli ürün görseli. Ok tuşlarıyla büyüteci gezdirebilirsin.">
-      <img id="lup-ana" src="f/p9.webp" alt="Saray madalyon kolye yakın çekim" draggable="false">
-      <div class="lup" id="lup"><div class="lup-zoom" id="lup-zoom"><img id="lup-img" src="f/p9.webp" alt="" draggable="false"></div></div>
-      <span class="lup-ipucu" id="lup-ipucu">Büyütmek için üzerinde gezdir</span>
-    </div>
-    <div class="lup-panel rv">
-      <p class="ust">Yakından bak</p>
-      <h2 class="lup-ad" id="lup-ad">Saray madalyon kolye</h2>
-      <p class="lup-fiyat"><span id="lup-fiyat">42.900 TL</span><small id="lup-taksit"></small></p>
-      <p class="lup-acik" id="lup-acik"></p>
-      <div class="sec">
-        <div class="sec-bas"><span>Metal</span><b id="lup-metal-ad">Sarı altın</b></div>
-        <div class="metal" id="lup-metal"><button type="button" data-metal="sari" aria-label="Sarı altın"></button><button type="button" data-metal="beyaz" aria-label="Beyaz altın"></button><button type="button" data-metal="rose" aria-label="Rose altın"></button></div>
-      </div>
-      <p class="lup-spec" id="lup-spec"></p>
-      <div class="lup-btn"><button class="btn" id="lup-ekle" type="button">Sepete ekle</button><button class="metin" id="lup-detay" type="button">Ürün detayı</button></div>
-      <div class="lup-kucuk" id="lup-kucuk" aria-label="Diğer parçalar"></div>
-    </div>
-  </section>
-
-  <section class="blok ters" id="hediye">
-    <div class="blok-metin koyu-nar">
-      <div class="rv">
-        <h2>Hediye rehberi</h2>
-        <p>Doğum günü, yıl dönümü ya da sadece içinden geldiği için. Her bütçeye göre seçtiğimiz parçalar.</p>
-        <a class="cizgili" href="#koleksiyon" data-kat="Tümü">Hediyeleri keşfet</a>
-      </div>
-      <p class="blok-not">Ücretsiz hediye paketi · Not kartı ekleyebilirsin</p>
-    </div>
-    <div class="blok-foto rv-foto"><img src="f/m2.webp" alt="Altın zincir ve yüzükler takan model, arkadan" loading="lazy"></div>
-  </section>
-</main>
+<section class="hizmet">
+  <div><svg><use href="#i-muhur"/></svg><b>Sertifikalı taş</b><span>Her pırlanta belgesiyle gelir</span></div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="2.5"/></svg><b>Ömür boyu bakım</b><span>Ücretsiz temizlik ve parlatma</span></div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg><b>Sigortalı kargo</b><span>10.000 TL üzeri ücretsiz</span></div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 9a8 8 0 0 1 14.5-3M20 15a8 8 0 0 1-14.5 3"/><path d="M18.5 2.5V6H15M5.5 21.5V18H9"/></svg><b>30 gün değişim</b><span>Ölçü uymazsa ücretsiz</span></div>
+</section>
 
 <footer class="alt">
-  <ul class="hizmet">
-    <li><b>Ücretsiz hediye paketi</b><span>Her sipariş imzalı kutusunda</span></li>
-    <li><b>Sertifikalı taşlar</b><span>Pırlantalar belgesiyle gelir</span></li>
-    <li><b>30 gün ücretsiz iade</b><span>Ölçü değişimi dahil</span></li>
-    <li><b>Ömür boyu bakım</b><span>Atölyemizde ücretsiz temizlik</span></li>
-  </ul>
-  <div class="alt-ust">
-    <form class="bulten" id="bulten" novalidate>
-      <h3>Bülten</h3>
-      <p>Yeni koleksiyonlardan ve atölyeden haberlerden ilk sen haberdar ol.</p>
-      <div class="bulten-satir"><input type="email" id="bulten-ep" placeholder="E-posta adresin" aria-label="E-posta adresin" autocomplete="email"><button type="submit">Kaydol</button></div>
-    </form>
-    <nav class="alt-kol" aria-label="Alt menü">
-      <div><h3>Alışveriş</h3><a href="#koleksiyon" data-kat="Tümü">Yeni gelenler</a><a href="#koleksiyon" data-kat="Kolye">Kolyeler</a><a href="#koleksiyon" data-kat="Yüzük">Yüzükler</a><a href="#koleksiyon" data-kat="Küpe">Küpeler</a><a href="#koleksiyon" data-kat="Bileklik">Bileklikler</a></div>
-      <div><h3>Yardım</h3><a href="#" data-demo="Sipariş takibi">Sipariş takibi</a><a href="#" data-demo="Kargo ve iade">Kargo ve iade</a><a href="#" data-rehber-ac>Yüzük ölçü rehberi</a><a href="#" data-demo="Bakım önerileri">Bakım önerileri</a></div>
-      <div><h3>Karat</h3><a href="#" data-demo="Hikâyemiz">Hikâyemiz</a><a href="#" data-demo="Atölye">Atölye</a><a href="#" data-demo="Mağaza">Nişantaşı mağaza</a><a href="#" data-demo="İletişim">İletişim</a></div>
-      <div><h3>Takip et</h3><a href="#" data-demo="Instagram">Instagram</a><a href="#" data-demo="Pinterest">Pinterest</a><a href="#" data-demo="TikTok">TikTok</a></div>
-    </nav>
-  </div>
-  <div class="dev" aria-hidden="true"><span id="dev-marka">KARAT</span></div>
-  <div class="alt-son"><span>© 2026 Karat Mücevher · Nişantaşı, İstanbul</span><a href="../../" target="_top">E-Ticaret Lab tasarımıdır ↗</a></div>
+  <div class="marka"><svg><use href="#i-elmas"/></svg><span>Karat</span></div>
+  <div class="alt-orta">18K · 14K altın · Sertifikalı pırlanta · Kapıda ödeme yok, sigortalı teslimat</div>
+  <a class="alt-link" href="../../" target="_top">E-Ticaret Lab tasarımıdır ↗</a>
 </footer>
 
 <div class="perde" id="perde"></div>
-<div class="urun-pen" id="urun-pen" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Ürün detayı"></div>
-<aside class="cekmece" id="cekmece" aria-hidden="true" aria-label="Sepet">
-  <div class="ck-bas"><h3 id="ck-baslik">Sepet</h3><button class="ck-kapat" id="ck-kapat" type="button">Kapat</button></div>
+<div class="urun-pen" id="urun-pen" role="dialog" aria-modal="true" aria-hidden="true"></div>
+<aside class="cekmece" id="cekmece" aria-hidden="true">
+  <div class="ck-bas"><h3>Sepetin</h3><button class="kapat" id="ck-kapat" type="button" aria-label="Kapat">✕</button></div>
   <div class="ck-kargo" id="ck-kargo"></div>
   <div class="ck-liste" id="ck-liste"></div>
   <div class="ck-alt" id="ck-alt"></div>
 </aside>
-<div class="bildirim" id="bildirim" role="status" aria-live="polite"></div>
+<div class="bildirim" id="bildirim"></div>
 
-<script src="karat.js?v=2"></script>
+<script src="karat.js?v=1"></script>
 </body>
 </html>

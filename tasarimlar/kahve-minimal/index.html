@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kavrum · Kahve ve çay demo tasarımı | E-Ticaret Lab</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1E1813">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kavrum.css?v=5">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<div class="demo-serit">Bu bir <a href="../../" target="_top">E-Ticaret Lab</a> demo tasarımıdır · Görseller örnektir</div>
+<div class="duyuru">750 TL üzeri ücretsiz kargo<i>·</i><span class="d2">Salı ve Cuma kavrulur, aynı gün kargoda</span></div>
+
+<header class="bas" id="bas">
+  <nav class="menu" aria-label="Ana menü"><a href="#kahveler">Kahve</a><a href="#cay">Çay</a><a href="#kutu">Abonelik</a><a href="#mensei">Menşei</a><a href="#hane">Kavurmahane</a></nav>
+  <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mmenu">Menü</button>
+  <a class="logo" href="#ust" aria-label="Kavrum ana sayfa">kavrum</a>
+  <div class="bas-sag">
+    <button class="gizli-m" data-demo="Arama">Ara</button>
+    <button class="gizli-m" data-demo="Hesap">Hesap</button>
+    <button id="sepet-btn" aria-label="Sepeti aç">Sepet (<span id="sepet-say">0</span>)</button>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <button class="mm-kapat" id="mm-kapat">Kapat</button>
+  <a href="#kahveler">Kahve</a><a href="#cay">Çay</a><a href="#kutu">Abonelik</a><a href="#mensei">Menşei</a><a href="#hane">Kavurmahane</a>
+  <div class="mm-alt"><button data-demo="Arama">Ara</button><button data-demo="Hesap">Hesap</button></div>
+</div>
+
+<main>
+<!-- GİRİŞ -->
+<section class="giris" id="ust">
+  <div class="g-foto">
+    <figure><img src="f/p22.webp" alt="Cam demlikte V60 ile kahve demlenirken" fetchpriority="high"></figure>
+    <figure><img src="f/w4.webp" alt="Jüt çuvalda kavrulmuş kahve çekirdekleri"></figure>
+  </div>
+  <div class="g-metin">
+    <h1 class="g-baslik">Kış kavrumları</h1>
+    <div class="g-alt">
+      <p>Etiyopya'dan Sumatra'ya sekiz kahve. Salı ve Cuma sabahı kavrulur, aynı gün kargoya verilir.</p>
+      <div class="g-btn"><a class="btn krem" href="#kahveler">Kahvelere bak</a><a class="cizgi-link" href="#kutu">Abonelik</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- BU HAFTA KAVRULANLAR -->
+<section class="bolum" id="kahveler">
+  <div class="b-bas">
+    <div><h2>Bu hafta kavrulanlar</h2><p class="b-not" id="parti-not">Son kavurma · 8 kahve</p></div>
+    <div class="filtre" id="filtre" role="tablist" aria-label="Kavurma derecesine göre süz">
+      <button class="on" data-f="tumu">Tümü</button><button data-f="acik">Açık</button><button data-f="orta">Orta</button><button data-f="koyu">Koyu</button>
+    </div>
+  </div>
+  <div class="izgara" id="izgara"></div>
+</section>
+
+<!-- MENŞEİ -->
+<section class="mensei" id="mensei">
+  <div class="m-gorsel"><img id="m-img" src="f/w3.webp" alt="Koyu beton üzerinde kahve çekirdekleri, ahşap kepçeler ve jüt çuval" loading="lazy"></div>
+  <div class="m-ic yukari">
+    <span class="m-ust">Menşei · Etiyopya</span>
+    <h2>Hambela, 2.100 metre</h2>
+    <p>Bu sezonun ilk partisi Guji'nin yüksek bahçelerinden geldi. Kirazlar yükseltilmiş yataklarda yirmi bir gün güneşte kurudu. Fincanda önce yaban mersini, ardından yasemin.</p>
+    <button class="cizgi-link" data-ac="guji">Guji Hambela'yı incele</button>
+  </div>
+</section>
+
+<!-- KAVRUM KUTUSU -->
+<section class="bolum kutu-b" id="kutu">
+  <div class="kutu-izgara">
+    <div class="kutu-sol">
+      <div class="k-sahne" id="k-sahne"><img class="on" src="f/w1.webp" alt="Açık beton üzerinde kepçe ve jüt çuvaldan dökülen kahve çekirdekleri" loading="lazy" style="object-position:100% 50%"><img src="f/w1.webp" alt="" loading="lazy"><div class="k-yazi" id="k-yazi"></div></div>
+      <div class="yuvalar" id="yuvalar"></div>
+      <div class="kademe" id="kademe"></div>
+    </div>
+    <div class="kutu-bas">
+      <h2>Kavrum kutusu</h2>
+      <p class="b-not">250 g'lık paketlerden üç ya da dört tane seç. Üç pakette %10, dörtte %15 indirim; abonelikte her teslimat %10 daha az.</p>
+    </div>
+    <div class="kutu-sag">
+      <div class="ks-liste" id="ks-liste"></div>
+      <div class="k-grup">
+        <span class="k-etiket">Teslimat</span>
+        <div class="seg" id="seg" role="radiogroup" aria-label="Teslimat sıklığı"><button data-s="0" class="on" role="radio" aria-checked="true">Tek seferlik</button><button data-s="14" role="radio" aria-checked="false">2 haftada bir</button><button data-s="28" role="radio" aria-checked="false">4 haftada bir</button></div>
+        <p class="k-takvim" id="takvim"></p>
+      </div>
+      <div class="k-grup">
+        <span class="k-etiket">Öğütme</span>
+        <div class="cipler" id="kutu-ogutme"></div>
+      </div>
+      <div class="kutu-ozet" id="kutu-ozet"></div>
+      <button class="btn koyu tam" id="kutu-ekle" disabled>3 paket seç</button>
+    </div>
+  </div>
+</section>
+
+<!-- ÇAY RAFI -->
+<section class="bolum cay" id="cay">
+  <div class="b-bas">
+    <div><h2>Çay rafı</h2><p class="b-not">Rize'nin ilk hasadından Alishan'ın sisli bahçelerine. Dökme yaprak, kilitli kraft pakette.</p></div>
+    <div class="raf-ok"><button id="raf-geri" aria-label="Önceki çaylar">←</button><button id="raf-ileri" aria-label="Sonraki çaylar">→</button></div>
+  </div>
+  <div class="raf" id="raf"></div>
+  <div class="raf-cubuk"><i id="raf-cubuk"></i></div>
+</section>
+
+<!-- KAVURMAHANE -->
+<section class="hane" id="hane">
+  <figure class="h-foto"><div class="h-g"><img src="f/p23.webp" alt="Ahşap tezgâhta terazinin üzerinde V60 ile demleme" loading="lazy"></div><figcaption>Demleme barı</figcaption></figure>
+  <figure class="h-foto"><div class="h-g"><img src="f/p16.webp" alt="Chemex ile demleme, arkada sifon demlikler" loading="lazy"></div><figcaption>Cumartesi tadımı</figcaption></figure>
+  <div class="h-metin yukari">
+    <h2>Kavurmahane</h2>
+    <p>Moda'daki atölyemizde on iki kiloluk bir tamburla, her Salı ve Cuma sabahı küçük partiler halinde kavuruyoruz. Her paketin üzerinde parti numarası ve kavurma tarihi yazar.</p>
+    <dl class="h-bilgi">
+      <div><dt>Adres</dt><dd>Moda Caddesi 112, Kadıköy</dd></div>
+      <div><dt>Kavurma</dt><dd>Salı ve Cuma, 07:00</dd></div>
+      <div><dt>Tadım</dt><dd>Cumartesi 11:00, ücretsiz</dd></div>
+      <div><dt>Açık</dt><dd>Her gün 08:00–19:00</dd></div>
+    </dl>
+    <a class="cizgi-link" href="#hane" data-demo="Yol tarifi">Yol tarifi al</a>
+  </div>
+</section>
+</main>
+
+<footer class="alt">
+  <div class="alt-ust">
+    <form class="bulten" id="bulten">
+      <label for="bulten-e">Kavurma günlerinde haber verelim.</label>
+      <div class="b-alan"><input id="bulten-e" type="email" placeholder="E-posta adresin" autocomplete="email" required><button type="submit">Kaydol</button></div>
+      <small>Ayda iki e-posta: yeni partiler ve demleme notları.</small>
+    </form>
+    <div class="alt-kol"><h4>Mağaza</h4><a href="#kahveler">Kahveler</a><a href="#cay">Çaylar</a><a href="#kutu">Kavrum kutusu</a><a href="#kutu">Hediye abonelik</a></div>
+    <div class="alt-kol"><h4>Yardım</h4><span>Kargo ve iade</span><span>Abonelik yönetimi</span><span>Demleme rehberi</span><span>Sıkça sorulanlar</span></div>
+    <div class="alt-kol"><h4>Kavurmahane</h4><span>Moda Caddesi 112, Kadıköy</span><span>Her gün 08:00–19:00</span><span>merhaba@kavrum.com.tr</span><span>Instagram</span></div>
+  </div>
+  <div class="alt-cizgi">
+    <span>© 2026 Kavrum Kahve</span>
+    <span>Ücretsiz iade · Kapıda ödeme · Güvenli ödeme</span>
+    <a class="lab" href="../../" target="_top">E-Ticaret Lab tasarımıdır ↗</a>
+  </div>
+  <div class="alt-dev" id="alt-dev" aria-hidden="true"><span>kavrum</span></div>
+</footer>
+
+<div class="perde" id="perde"></div>
+<div class="urun-pen" id="urun-pen" tabindex="-1" role="dialog" aria-modal="true" aria-label="Ürün detayı" aria-hidden="true"></div>
+<aside class="cekmece" id="cekmece" aria-hidden="true" aria-label="Sepet">
+  <div class="ck-bas"><h3 id="ck-baslik">Sepet</h3><button class="ck-kapat" id="ck-kapat" aria-label="Sepeti kapat">Kapat</button></div>
+  <div class="ck-kargo" id="ck-kargo"></div>
+  <div class="ck-liste" id="ck-liste"></div>
+  <div class="ck-alt" id="ck-alt"></div>
+</aside>
+<div class="bildirim" id="bildirim" role="status"></div>
+
+<script src="kavrum.js?v=2"></script>
+</body>
+</html>

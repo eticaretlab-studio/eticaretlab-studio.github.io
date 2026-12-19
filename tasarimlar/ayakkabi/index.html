@@ -6,144 +6,211 @@
 <title>Adım · Ayakkabı demo tasarımı | E-Ticaret Lab</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="adim.css?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Martian+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="adim.css?v=1">
 </head>
 <body>
 <div class="demo-serit">Bu bir <a href="../../" target="_top">E-Ticaret Lab</a> demo tasarımıdır · Görseller örnektir</div>
-<div class="duyuru">2.000 TL üzeri ücretsiz kargo · 30 gün ücretsiz iade</div>
 
 <header class="bas" id="bas">
-  <button class="menu-btn" id="menu-btn" aria-label="Menü" aria-expanded="false"><i></i><i></i></button>
-  <a class="logo" href="#yorunge" aria-label="Adım ana sayfa">ADIM</a>
-  <nav class="menu" aria-label="Ana menü">
-    <a href="#yeni">Yeni gelenler</a>
-    <a href="#koleksiyon" data-filtre="kadin">Kadın</a>
-    <a href="#koleksiyon" data-filtre="erkek">Erkek</a>
-    <a href="#koleksiyon" data-filtre="kosu">Koşu</a>
-    <a href="#sahnede">Hikâyeler</a>
-  </nav>
+  <a class="logo" href="#yorunge" aria-label="Adım ana sayfa"><svg viewBox="0 0 30 20" aria-hidden="true"><path d="M7 1h7L8 19H1zM18 1h7l-6 18h-7z"/></svg>ADIM</a>
+  <nav class="menu"><a href="#yorunge">Yörünge</a><a href="#olcer">Ayak ölçer</a><a href="#kullanim">Kullanım ölçer</a><a href="#detay">Bakım kiti</a><a href="#koleksiyon">Koleksiyon</a></nav>
   <div class="bas-sag">
-    <button class="m-gizle" id="ara-btn">Ara</button>
-    <button class="m-gizle" id="hesap-btn">Hesap</button>
-    <button id="sepet-btn">Sepet (<span id="sepet-say">0</span>)</button>
+    <button class="numaram" id="numaram" aria-label="Kayıtlı numaram"><span class="mono" id="numaram-g">Numaram</span><b id="numaram-d">Bul →</b></button>
+    <button class="sepet-btn" id="sepet-btn" aria-label="Sepet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="sepet-say">0</b></button>
   </div>
 </header>
 
-<div class="mmenu" id="mmenu" aria-hidden="true">
-  <a href="#yeni">Yeni gelenler</a>
-  <a href="#koleksiyon" data-filtre="kadin">Kadın</a>
-  <a href="#koleksiyon" data-filtre="erkek">Erkek</a>
-  <a href="#koleksiyon" data-filtre="kosu">Koşu</a>
-  <a href="#sahnede">Hikâyeler</a>
-  <button data-ara>Ara</button>
-</div>
-
-<div class="ara" id="ara" aria-hidden="true" role="dialog" aria-label="Arama">
-  <div class="ara-ust">
-    <input id="ara-in" type="search" placeholder="Model, renk ya da tür ara" autocomplete="off" aria-label="Ara">
-    <button class="ara-kapat" id="ara-kapat">Kapat</button>
-  </div>
-  <div class="ara-sonuc" id="ara-sonuc"></div>
-</div>
-
-<main>
+<!-- 1. YÖRÜNGE -->
 <section class="yorunge" id="yorunge">
   <div class="yr-pin" id="yr-pin">
-    <h1 class="yr-baslik" id="yr-baslik">Kış 26</h1>
-    <div class="yr-sahne" id="yr-sahne" tabindex="0" role="region" aria-roledescription="döner vitrin" aria-label="Yeni sezon modelleri. Ok tuşlarıyla çevir, Enter ile incele."></div>
+    <div class="yr-kelime" id="yr-kelime" aria-hidden="true"></div>
+    <div class="yr-ust">
+      <div class="yr-baslik"><span class="mono">[ SS27 · Yörünge ]</span><h1 class="disp">Her zemine<br><em>bir adım.</em></h1></div>
+      <div class="yr-kat" id="yr-kat"></div>
+    </div>
+    <div class="yr-sahne" id="yr-sahne" tabindex="0" role="region" aria-roledescription="döner vitrin" aria-label="Ayakkabı yörüngesi. Ok tuşlarıyla çevir, Enter ile incele.">
+      <svg class="yr-pist" id="yr-pist" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="49.6" ry="49.2"/><ellipse class="p2" cx="50" cy="50" rx="45" ry="41"/><ellipse class="p3" cx="50" cy="50" rx="40" ry="33"/></svg>
+      <div class="yr-isik" id="yr-isik"></div>
+    </div>
+    <div class="yr-hud">
+      <button class="yr-ok" id="yr-geri" aria-label="Önceki ayakkabı">←</button>
+      <div class="yr-bilgi" id="yr-bilgi" aria-live="polite"></div>
+      <button class="yr-ok" id="yr-ileri" aria-label="Sonraki ayakkabı">→</button>
+    </div>
     <div class="yr-alt">
-      <p class="yr-not">Yeni sezon<span><a href="#koleksiyon" data-filtre="kadin">Kadın</a><a href="#koleksiyon" data-filtre="erkek">Erkek</a></span></p>
-      <button class="yr-bilgi" id="yr-bilgi" aria-live="polite"></button>
-      <div class="yr-oklar">
-        <button class="ok" id="yr-geri" aria-label="Önceki model"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
-        <button class="ok" id="yr-ileri" aria-label="Sonraki model"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+      <span class="mono">Kaydır · Sürükle · ← →</span>
+      <div class="yr-sag"><span class="mono" id="yr-sayac">01 / 13</span><span class="yr-ilerleme"><i id="yr-cubuk"></i></span></div>
+    </div>
+  </div>
+</section>
+
+<div class="seritler" aria-hidden="true">
+  <div class="serit s2"><div id="kayan2"></div></div>
+  <div class="serit s1"><div id="kayan1"></div></div>
+</div>
+
+<!-- 2. AYAK ÖLÇER -->
+<section class="bolum olcer" id="olcer">
+  <div class="bb">
+    <div class="bb-no"><span class="disp">02</span><span class="mono">Ayak ölçer</span></div>
+    <h2 class="disp">Numaranı tahmin etme.<br><em>Ölç.</em></h2>
+    <p>Ayak uzunluğunu gir ya da başka markadaki numaranı seç. Önerilen numarayı kaydet; mağazadaki her üründe seçili gelsin.</p>
+  </div>
+  <div class="ol-izgara">
+    <div class="ol-sahne">
+      <div class="ol-sahne-ust"><span class="mono">Nasıl ölçülür</span><button class="ol-oynat" id="ol-oynat"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5l7 4.5-7 4.5z"/></svg>Tekrar oynat</button></div>
+      <svg class="ol-svg" id="ol-svg" viewBox="0 0 400 430" aria-hidden="true">
+        <defs>
+          <pattern id="ol-desen" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V26" stroke="rgba(0,0,0,.07)" stroke-width="1.2"/></pattern>
+          <filter id="ol-golge" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#5a1d00" flood-opacity=".38"/></filter>
+        </defs>
+        <rect width="400" height="430" fill="url(#ol-desen)"/>
+        <rect class="ol-duvar" x="0" y="0" width="400" height="40"/>
+        <rect x="0" y="35" width="400" height="5" fill="#F1EEE8" opacity=".85"/>
+        <text class="ol-duvar-y" x="14" y="24">DUVAR</text>
+        <g class="ol-kagit-g"><rect class="ol-kagit" x="84" y="40" width="232" height="372" rx="2" filter="url(#ol-golge)"/><path class="ol-kagit-k" d="M296 412l20-20v20z"/></g>
+        <g class="ol-ayak-kap"><g id="ol-ayak">
+          <path class="ol-taban" d="M50 4C63 4 73 14 74 34C75 54 70 72 65 92C61 108 59 126 63 144C67 162 84 172 89 190C93 204 91 220 84 228C72 238 34 236 20 226C11 218 10 204 12 188C15 166 21 148 23 126C25 104 25 70 26 40C27 18 37 4 50 4Z"/>
+          <ellipse class="ol-taban" cx="77" cy="251" rx="11" ry="15"/><ellipse class="ol-taban" cx="59" cy="254.5" rx="7" ry="9.5"/><ellipse class="ol-taban" cx="46" cy="251.5" rx="6.3" ry="8.3"/><ellipse class="ol-taban" cx="34" cy="246" rx="5.8" ry="7.3"/><ellipse class="ol-taban" cx="23.5" cy="237.5" rx="5" ry="6.3"/>
+        </g></g>
+        <g id="ol-cetvel" class="ol-cetvel"></g>
+        <g class="ol-olcu-anim"><path class="ol-ok-u" d="M348 40l-6 10h12z"/><g id="ol-olcu-g"><line class="ol-olcu" x1="348" y1="0" x2="348" y2="1"/></g></g>
+        <g id="ol-isaret-g">
+          <line class="ol-isaret" x1="130" y1="0" x2="270" y2="0"/>
+          <path class="ol-ok-a" d="M348 0l-6-10h12z"/>
+          <text class="ol-etiket" id="ol-etiket" x="348" y="26" text-anchor="middle">26,5 cm</text>
+          <g class="ol-kalem-kap"><g class="ol-kalem"><g transform="rotate(-38)"><path d="M0 0L15 -5.5V5.5Z" fill="#F1EEE8"/><path d="M5.5 -2L0 0L5.5 2Z" fill="#131417"/><rect x="15" y="-5.5" width="52" height="11" rx="1" fill="#3D5BFF"/><rect x="67" y="-5.5" width="11" height="11" rx="2" fill="#131417"/></g></g></g>
+        </g>
+      </svg>
+      <ol class="ol-adimlar" id="ol-adimlar"><li>Kâğıdı duvara daya</li><li>Topuğunu duvara yasla</li><li>En uzun parmağını işaretle</li><li>Duvardan çizgiye ölç</li></ol>
+    </div>
+
+    <div class="ol-panel">
+      <div class="sekme" id="ol-sekme"><i></i><button data-s="cm" class="on">Ayak uzunluğu</button><button data-s="marka">Başka marka numarası</button></div>
+      <div class="ol-s" data-s="cm">
+        <div class="ol-deger">
+          <button class="ol-adim" id="ol-eksi" aria-label="0,1 cm azalt">−</button>
+          <label class="ol-sayi"><input id="ol-cm" type="text" inputmode="decimal" autocomplete="off" maxlength="4" value="26,5" aria-label="Ayak uzunluğu santimetre (20 ile 31 arası)"><span>cm</span></label>
+          <button class="ol-adim" id="ol-arti" aria-label="0,1 cm arttır">+</button>
+        </div>
+        <input type="range" class="kaydir" id="ol-kay" min="20" max="31" step="0.1" value="26.5" aria-label="Ayak uzunluğu">
+        <div class="ol-olcek mono"><span>20</span><span>22,5</span><span>25</span><span>27,5</span><span>31 cm</span></div>
       </div>
+      <div class="ol-s" data-s="marka" hidden>
+        <div class="seg" id="ol-sis"><button data-v="eu">EU</button><button data-v="usm" class="on">US Erkek</button><button data-v="usw">US Kadın</button><button data-v="uk">UK</button></div>
+        <div class="ol-cipler" id="ol-cipler"></div>
+        <span class="mono ol-soru">O markada bu numara sana nasıldı?</span>
+        <div class="seg" id="ol-his"><button data-v="dar">Dar geldi</button><button data-v="tam" class="on">Tam oldu</button><button data-v="bol">Bol geldi</button></div>
+      </div>
+      <div class="ol-gen-kap">
+        <span class="mono">Ayak genişliği</span>
+        <div class="seg seg-gen" id="ol-gen">
+          <button data-v="dar"><svg viewBox="0 0 20 28" aria-hidden="true"><ellipse cx="10" cy="15" rx="4" ry="11"/></svg>Dar</button>
+          <button data-v="normal" class="on"><svg viewBox="0 0 20 28" aria-hidden="true"><ellipse cx="10" cy="15" rx="5.6" ry="11"/></svg>Normal</button>
+          <button data-v="genis"><svg viewBox="0 0 20 28" aria-hidden="true"><ellipse cx="10" cy="15" rx="7.4" ry="11"/></svg>Geniş</button>
+        </div>
+      </div>
+      <div class="ol-sonuc">
+        <div class="ol-num"><span class="mono">Önerilen</span><div><b class="disp" id="ol-eu">42</b><sup class="mono">EU</sup></div></div>
+        <div class="ol-guven">
+          <div class="gv-ust"><span class="mono">Uyum güveni</span><b id="ol-guven">%94</b></div>
+          <div class="gv-bar"><i id="ol-guven-bar"></i></div>
+          <p id="ol-not"></p>
+        </div>
+      </div>
+      <button class="btn mavi tam" id="ol-kaydet">Numaramı kaydet</button>
+      <div class="ol-eslesen" id="ol-eslesen"></div>
+    </div>
+
+    <div class="ol-tablo-kap">
+      <div class="ol-tablo-ust"><b>Numara tablosu</b><span class="mono">Eşleşen satır işaretli</span></div>
+      <div class="tb tb-bas mono"><span>EU</span><span>cm</span><span>US E</span><span>US K</span><span>UK</span><span>Model</span></div>
+      <div class="ol-tablo" id="ol-tablo"><i class="ol-isik" id="ol-isik"></i></div>
+      <p class="mono ol-tablo-not">Model: o numarada stokta olan model sayısı</p>
     </div>
   </div>
 </section>
 
-<section class="kat" id="kategoriler" aria-label="Kategoriler">
-  <div class="kat-izgara">
-    <a class="kat-k" href="#koleksiyon" data-filtre="kadin"><div class="kat-g rv"><img src="f/l3.webp" alt="Siyah slingback topuklu giyen kadın" style="object-position:50% 70%"></div><span>Kadın<i>→</i></span></a>
-    <a class="kat-k" href="#koleksiyon" data-filtre="erkek"><div class="kat-g rv"><img src="f/p11k.webp" alt="Taba deri brogue ayakkabılar"></div><span>Erkek<i>→</i></span></a>
-    <a class="kat-k" href="#koleksiyon" data-filtre="kosu"><div class="kat-g rv"><img src="f/p8.webp" alt="Grafit koşu ayakkabısı"></div><span>Koşu<i>→</i></span></a>
+<!-- 3. KULLANIM ÖLÇER -->
+<section class="bolum kullanim" id="kullanim">
+  <div class="bb">
+    <div class="bb-no"><span class="disp">03</span><span class="mono">Kullanım ölçer</span></div>
+    <h2 class="disp">Nerede<br><em>koşturacaksın?</em></h2>
+    <p>Gününü seç, konfor ile stil arasındaki dengeni ayarla. Modeller yastıklama, hafiflik, şıklık ve dayanıma göre canlı sıralanır.</p>
   </div>
-</section>
-
-<section class="bolum" id="yeni">
-  <div class="b-ust"><h2>Yeni gelenler</h2><a class="b-link" href="#koleksiyon" data-filtre="tumu">Tümünü gör</a></div>
-  <div class="ray" id="ray"></div>
-  <div class="ray-alt">
-    <div class="ray-cubuk"><i id="ray-i"></i></div>
-    <div class="ray-oklar">
-      <button class="ok" id="ray-geri" aria-label="Geri"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
-      <button class="ok" id="ray-ileri" aria-label="İleri"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+  <div class="ku-izgara">
+    <div class="ku-sol">
+      <div class="ku-karolar" id="ku-karolar"></div>
+      <div class="ku-kaydir">
+        <div class="ku-kay-ust"><span>Konfor</span><b id="ku-oran">%55 konfor · %45 stil</b><span>Stil</span></div>
+        <input type="range" class="kaydir" id="ku-stil" min="0" max="100" value="45" aria-label="Konfor ve stil dengesi">
+      </div>
+      <p class="ku-ozet" id="ku-ozet"></p>
+    </div>
+    <div class="ku-sag">
+      <div class="ku-sag-ust"><b>Senin için sıralama</b><span class="mono">13 model · canlı</span></div>
+      <div class="ku-liste" id="ku-liste"></div>
     </div>
   </div>
 </section>
 
-<section class="bolum ed" id="sahnede">
-  <div class="b-ust"><h2>Stüdyodan sokağa</h2><a class="b-link" href="#koleksiyon" data-filtre="topuklu">Topukluları gör</a></div>
-  <div class="ed-iki" id="ed-iki"></div>
-  <div class="ed-uc" id="ed-uc">
-    <div class="ed-metin rv-t">
-      <p>Kış 26 için stüdyoda çektik, sonra sokakta giydik. İnce topuklar, blok topuklar, çorapla da giyilen sandaletler.</p>
-      <a class="b-link" href="#koleksiyon" data-filtre="davet">Davet seçkisi</a>
-    </div>
+<!-- 4. BAKIM KİTİ ÇİFTİ -->
+<section class="bolum detay" id="detay">
+  <div class="bb">
+    <div class="bb-no"><span class="disp">04</span><span class="mono">Bakım kiti çifti</span></div>
+    <h2 class="disp">Çifti tamamla,<br><em>%15 kazan.</em></h2>
+    <p>Ürün sayfasında tamamlayıcı ürünler tek dokunuşla eklenir. İki ve üzeri kit ürününde %15 indirim kendiliğinden düşer.</p>
   </div>
+  <div class="dt" id="dt-sayfa"></div>
 </section>
 
-<section class="bolum ku" id="kullanim">
-  <div class="b-ust"><h2>Nerede giyeceksin?</h2></div>
-  <ul class="ku-liste" id="ku-liste"></ul>
-  <div class="ku-mobil">
-    <div class="ku-sekme" id="ku-sekme" role="tablist" aria-label="Kullanım alanı"></div>
-    <a class="ku-kart" id="ku-kart" href="#koleksiyon"></a>
+<!-- 5. KOLEKSİYON -->
+<section class="bolum koleksiyon" id="koleksiyon">
+  <div class="bb">
+    <div class="bb-no"><span class="disp">05</span><span class="mono">Koleksiyon</span></div>
+    <h2 class="disp">Her numara,<br><em>tek bakışta.</em></h2>
+    <p>Stoktaki numaralar kartın altında. Turuncu nokta son çiftler, üstü çizili numaralar tükendi. Kayıtlı numaran mavi.</p>
   </div>
-  <div class="ku-yuzen" id="ku-yuzen" aria-hidden="true"></div>
-</section>
-
-<section class="bolum ko" id="koleksiyon">
-  <div class="b-ust ko-ust"><h2>Tüm ayakkabılar</h2><div class="filtre" id="filtre" role="tablist" aria-label="Filtre"></div></div>
+  <div class="ko-arac">
+    <div class="filtre" id="filtre"></div>
+    <label class="ko-benim"><input type="checkbox" id="ko-benim"><span>Sadece numaram stokta olanlar</span></label>
+  </div>
   <div class="izgara" id="izgara"></div>
-  <div class="ko-daha"><button class="btn hat" id="ko-daha">Daha fazla göster</button></div>
 </section>
-</main>
+
+<!-- 6. SAHNEDE -->
+<section class="bolum sahnede" id="sahnede">
+  <div class="bb">
+    <div class="bb-no"><span class="disp">06</span><span class="mono">Sahnede</span></div>
+    <h2 class="disp">Stüdyodan<br><em>sokağa.</em></h2>
+    <p>Görünümdeki turuncu noktaya dokun, ayakkabıyı oradan al.</p>
+  </div>
+  <div class="lb-oklar"><button class="yr-ok koyu" id="lb-geri" aria-label="Geri">←</button><button class="yr-ok koyu" id="lb-ileri" aria-label="İleri">→</button></div>
+  <div class="lb-serit" id="lb-serit"></div>
+</section>
 
 <footer class="alt">
-  <div class="alt-ust">
-    <form class="bulten" id="bulten" novalidate>
-      <label for="bulten-e">Yeni modeller ve kampanyalardan ilk sen haberdar ol.</label>
-      <div class="bulten-s"><input id="bulten-e" type="email" placeholder="E-posta adresin" autocomplete="email"><button type="submit">Kaydol</button></div>
-    </form>
-    <div class="alt-kol">
-      <div><h4>Alışveriş</h4><a href="#koleksiyon" data-filtre="kadin">Kadın</a><a href="#koleksiyon" data-filtre="erkek">Erkek</a><a href="#koleksiyon" data-filtre="kosu">Koşu</a><a href="#yeni">Yeni gelenler</a></div>
-      <div><h4>Yardım</h4><a href="#" data-demo>Sipariş takibi</a><a href="#" data-demo>Kargo ve teslimat</a><a href="#" data-demo>İade ve değişim</a><a href="#" data-demo>İletişim</a></div>
-      <div><h4>Adım</h4><a href="#" data-demo>Hakkımızda</a><a href="#" data-demo>Mağazalar</a><a href="#" data-demo>Kariyer</a><a href="#sahnede">Hikâyeler</a></div>
-      <div><h4>Takip et</h4><a href="#" data-demo>Instagram</a><a href="#" data-demo>TikTok</a><a href="#" data-demo>YouTube</a><a href="#" data-demo>Pinterest</a></div>
-    </div>
-  </div>
-  <div class="alt-marka" aria-hidden="true"><span>ADIM</span></div>
+  <div class="alt-marka disp" aria-hidden="true">ADIM</div>
   <div class="alt-satir">
-    <span>© 2026 Adım Ayakkabı</span>
-    <span>Gizlilik · KVKK · Çerez ayarları</span>
-    <a href="../../" target="_top">E-Ticaret Lab tasarımıdır ↗</a>
+    <span class="mono">2.000 TL üzeri ücretsiz kargo · Ücretsiz numara değişimi · 30 gün iade · Kapıda ödeme</span>
+    <a class="mono" href="../../" target="_top">E-Ticaret Lab tasarımıdır ↗</a>
   </div>
 </footer>
 
 <div class="perde" id="perde"></div>
-<div class="pen" id="pen" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Ürün detayı">
-  <div class="pen-ic" id="pen-ic"></div>
+<div class="urun-pen" id="urun-pen" role="dialog" aria-modal="true" aria-hidden="true">
+  <button class="kapat pen-kapat" id="pen-kapat" aria-label="Kapat">✕</button>
+  <div class="dt pen" id="dt-pen"></div>
 </div>
 <aside class="cekmece" id="cekmece" aria-hidden="true" aria-label="Sepet">
-  <div class="ck-bas"><h3>Sepet <span id="ck-say"></span></h3><button class="kapat" id="ck-kapat" aria-label="Sepeti kapat"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>
+  <div class="ck-bas"><h3 class="disp">Sepet</h3><button class="kapat" id="ck-kapat" aria-label="Kapat">✕</button></div>
   <div class="ck-kargo" id="ck-kargo"></div>
   <div class="ck-liste" id="ck-liste"></div>
   <div class="ck-alt" id="ck-alt"></div>
 </aside>
 <div class="bildirim" id="bildirim" role="status"></div>
 
-<script src="adim.js?v=2"></script>
+<script src="adim.js?v=1"></script>
 </body>
 </html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pıtır · Çocuk giyim demo tasarımı | E-Ticaret Lab</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap&subset=latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="pitir.css?v=2">
+</head>
+<body>
+<div class="demo-serit">Bu bir <a href="../../" target="_top">E-Ticaret Lab</a> demo tasarımıdır · Görseller örnektir</div>
+<div class="duyuru">750 TL üzeri ücretsiz kargo · 60 gün ücretsiz beden değişimi</div>
+
+<header class="bas" id="bas">
+  <button class="menu-ac" id="menu-ac" aria-expanded="false" aria-controls="menu">Menü</button>
+  <a class="logo" href="#kampanya" aria-label="Pıtır ana sayfa">pıtır</a>
+  <nav class="menu" id="menu" aria-label="Ana menü">
+    <a href="#yeni">Yeni gelenler</a>
+    <a href="#yas">Yaşa göre</a>
+    <a href="#hikaye">Kış 26</a>
+    <a href="#set">Set oluştur</a>
+    <a href="#bebek">Bebek</a>
+  </nav>
+  <div class="sag">
+    <button class="bas-link gizle-m" id="ara-btn">Ara</button>
+    <button class="bas-link gizle-m" id="hesap-btn">Hesap</button>
+    <button class="bas-link" id="sepet-btn">Sepet (<span id="sepet-say">0</span>)</button>
+  </div>
+</header>
+
+<main>
+<section class="kampanya" id="kampanya">
+  <div class="kp-blok">
+    <span class="kp-ust yuksel">Yeni sezon</span>
+    <h1 class="yuksel">Kış<br>masalı</h1>
+    <div class="kp-alt yuksel">
+      <p>Gece mavisi tül, kuzu peluş ve yumuşak triko. 0–12 yaş için kış koleksiyonu.</p>
+      <div class="kp-link"><a class="hap" href="#yeni">Alışverişe başla</a><a class="alti" href="#hikaye">Koleksiyon</a></div>
+    </div>
+  </div>
+  <figure class="kp-foto acilir">
+    <img src="f/l1.webp" alt="Gece mavisi tül elbiseli kız çocuğu, sarı fon" style="object-position:50% 58%">
+    <figcaption><button class="kp-urun" data-urun="tul">Yıldız tozu tül elbise <span>1.290 TL</span></button></figcaption>
+  </figure>
+</section>
+
+<section class="bolum" id="yeni">
+  <div class="bb yuksel"><h2>Yeni gelenler</h2><a class="alti" href="#yas">Tümünü gör</a></div>
+  <div class="izgara" id="yeni-izgara"></div>
+</section>
+
+<section class="hikaye" id="hikaye">
+  <figure class="hk-buyuk acilir"><img src="f/l4.webp" alt="Peluş kulaklıklı kız çocuğu resim yapıyor" loading="lazy" style="object-position:40% 40%"></figure>
+  <div class="hk-metin">
+    <h2 class="yuksel">Kış 26</h2>
+    <p class="yuksel">Bu kış masal saatinden yola çıktık. Gece mavisi tül etekler, kuzu peluş montlar ve dizde esneyen trikolar; hepsi organik pamuk astarlı, hepsi bütün gün oyuna dayanıklı.</p>
+    <a class="alti yuksel" href="#yeni">Koleksiyonu gör</a>
+    <figure class="hk-kucuk acilir"><img src="f/p6.webp" alt="Yılbaşı ağacının yanında pudra triko elbise" loading="lazy" style="object-position:50% 50%"><figcaption>Yılbaşı hazırlığı</figcaption></figure>
+  </div>
+</section>
+
+<section class="bolum yas" id="yas">
+  <div class="bb yuksel"><h2>Yaşa göre</h2><span class="bb-not" id="yas-say">10 ürün</span></div>
+  <div class="yas-tab" id="yas-serit" role="tablist" aria-label="Yaş aralığı"></div>
+  <div class="yas-ic">
+    <figure class="yas-foto acilir" id="yas-foto">
+      <div class="yf-kutu">
+        <img class="on" id="yas-img-a" src="f/l15.webp" alt="Çizgili tişörtlü yürümeye başlayan çocuk" style="object-position:50% 55%">
+        <img id="yas-img-b" src="f/l15.webp" alt="" aria-hidden="true">
+      </div>
+      <figcaption id="yas-not"></figcaption>
+    </figure>
+    <div class="yas-urun izgara" id="yas-urun" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="bolum set" id="set">
+  <div class="bb yuksel"><h2>Set oluştur</h2><span class="bb-not">3 parçada %20 · 2 parçada %10</span></div>
+  <div class="set-ic">
+    <div class="set-sec" id="set-sec"></div>
+    <aside class="set-ozet" id="set-ozet" aria-label="Setin">
+      <div class="so-bas"><b>Senin setin</b><span id="so-durum">0 / 3 parça</span></div>
+      <div class="so-slot" id="so-slot"></div>
+      <div class="so-adim" id="so-adim"><i></i><i></i><i></i></div>
+      <ul class="so-liste" id="so-liste"></ul>
+      <label class="so-beden"><span>Beden</span><select id="set-beden" aria-label="Set bedeni"></select></label>
+      <div class="so-toplam" id="so-toplam"></div>
+      <button class="btn koyu tam" id="set-ekle" disabled>En az 2 parça seç</button>
+    </aside>
+  </div>
+  <div class="set-mini" id="set-mini"><div class="sm-kutu" id="sm-kutu"></div><span id="sm-yazi">0 / 3 parça</span><button class="btn koyu" id="sm-ekle" disabled>Sepete ekle</button></div>
+</section>
+
+<section class="ikili" id="bebek">
+  <a class="ik-kart acilir" href="#yas" data-yas="0">
+    <img src="f/p3.webp" alt="Askıda pastel bebek kıyafetleri" loading="lazy" style="object-position:50% 40%">
+    <span class="ik-yazi"><b>Bebek</b><small>0–2 yaş</small></span>
+  </a>
+  <a class="ik-kart acilir" href="#yas" data-yas="2">
+    <img src="f/l6.webp" alt="Yelek takımlı iki erkek kardeş" loading="lazy" style="object-position:55% 45%">
+    <span class="ik-yazi"><b>Özel gün</b><small>Bayramlık ve düğün</small></span>
+  </a>
+</section>
+</main>
+
+<footer class="alt">
+  <div class="alt-ust">
+    <form class="bulten" id="bulten">
+      <label for="bulten-eposta">Bültene katıl, ilk siparişinde %10 indirim kazan.</label>
+      <div class="bl-satir"><input type="email" id="bulten-eposta" placeholder="E-posta adresin" required><button type="submit">Kaydol</button></div>
+    </form>
+    <div class="alt-kol">
+      <div><b>Alışveriş</b><a href="#yeni">Yeni gelenler</a><a href="#bebek">Bebek</a><a href="#yas">Kız çocuk</a><a href="#yas">Erkek çocuk</a><a href="#set">Set oluştur</a></div>
+      <div><b>Yardım</b><a href="#yeni">Beden rehberi</a><a href="#yeni">Kargo ve teslimat</a><a href="#yeni">İade ve değişim</a><a href="#yeni">Sıkça sorulanlar</a></div>
+      <div><b>Pıtır</b><a href="#hikaye">Hikâyemiz</a><a href="#hikaye">Organik pamuk</a><a href="#hikaye">Mağazalar</a></div>
+      <div><b>Takip et</b><a href="#kampanya">Instagram</a><a href="#kampanya">Pinterest</a><a href="#kampanya">WhatsApp destek</a></div>
+    </div>
+  </div>
+  <div class="dev-logo" aria-hidden="true"><span>pıtır</span></div>
+  <div class="alt-son">
+    <span>© 2026 Pıtır · Kapıda ödeme · 30 gün kolay iade</span>
+    <a href="../../" target="_top">E-Ticaret Lab tasarımıdır ↗</a>
+  </div>
+</footer>
+
+<div class="perde" id="perde"></div>
+<div class="urun-pen" id="urun-pen" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Ürün"></div>
+<aside class="cekmece" id="cekmece" aria-hidden="true" aria-label="Sepet">
+  <div class="ck-bas"><h3 id="ck-baslik">Sepet</h3><button class="kapat" id="ck-kapat" aria-label="Kapat">Kapat</button></div>
+  <div class="ck-kargo" id="ck-kargo"></div>
+  <div class="ck-liste" id="ck-liste"></div>
+  <div class="ck-alt" id="ck-alt"></div>
+</aside>
+<div class="bildirim" id="bildirim" role="status"></div>
+
+<script src="pitir.js?v=3"></script>
+</body>
+</html>

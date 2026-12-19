@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Atelier · Kadın giyim demo tasarımı | E-Ticaret Lab</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Libre+Caslon+Display&display=swap&subset=latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="atelier.css?v=4">
+</head>
+<body>
+<div class="demo-serit">Bu bir <a href="../../" target="_top">E-Ticaret Lab</a> demo tasarımıdır · Görseller örnektir</div>
+<div class="duyuru">1.500 TL üzeri ücretsiz kargo · 14 gün ücretsiz iade</div>
+
+<header class="bas" id="bas">
+  <button class="menu-btn" id="menu-btn" aria-label="Menüyü aç"><i></i><i></i></button>
+  <nav class="nav" aria-label="Ana menü">
+    <a href="#yeni">Yeni gelenler</a><a href="#kategoriler">Giyim</a><a href="#podyum">Görünümler</a><a href="#hikaye">Hikâyeler</a><a href="#atolye">Atölye</a>
+  </nav>
+  <a class="marka" href="#kampanya" aria-label="Atelier ana sayfa">ATELIER</a>
+  <div class="arac">
+    <button class="masa" id="ara-btn">Ara</button>
+    <button class="masa" id="hesap-btn">Hesap</button>
+    <button id="sepet-btn" class="sepet-btn">Sepet <span>(<b id="sepet-say">0</b>)</span></button>
+  </div>
+</header>
+<div class="ara-sat" id="ara-sat" aria-hidden="true">
+  <form id="ara-form"><input id="ara-girdi" type="search" placeholder="Ürün ya da kategori ara" aria-label="Ara"><button type="button" class="kapat-yazi" id="ara-kapat">Kapat</button></form>
+  <div class="ara-oneri" id="ara-oneri"><span>Popüler</span><button>Trençkot</button><button>Keten elbise</button><button>Midi etek</button><button>Deri ceket</button></div>
+</div>
+
+<main>
+  <section class="kampanya" id="kampanya">
+    <a class="kp" href="#yeni">
+      <span class="kp-img"><img src="f/l1.webp" alt="Kış 26 koleksiyonundan yelek ve midi etek" style="object-position:50% 18%"></span>
+      <span class="kp-yazi"><b>Kış 26</b><u>Koleksiyonu gör</u></span>
+    </a>
+    <a class="kp" href="#yeni">
+      <span class="kp-img"><img src="f/l10.webp" alt="Yeni sezon yün karışımlı takım" style="object-position:50% 6%"></span>
+      <span class="kp-yazi"><b>Yeni sezon</b><u>Alışverişe başla</u></span>
+    </a>
+  </section>
+
+  <section class="kategoriler" id="kategoriler" aria-label="Kategoriler">
+    <a class="kt" href="#yeni" data-r><span class="kt-img"><img src="f/k-elbise.webp" alt="Elbise" loading="lazy"></span><span class="kt-ad">Elbise</span></a>
+    <a class="kt" href="#yeni" data-r><span class="kt-img"><img src="f/k-ceket.webp" alt="Ceket" loading="lazy"></span><span class="kt-ad">Ceket</span></a>
+    <a class="kt" href="#yeni" data-r><span class="kt-img"><img src="f/k-etek.webp" alt="Etek" loading="lazy"></span><span class="kt-ad">Etek</span></a>
+    <a class="kt" href="#yeni" data-r><span class="kt-img"><img src="f/k-pantolon.webp" alt="Pantolon" loading="lazy"></span><span class="kt-ad">Pantolon</span></a>
+  </section>
+
+  <section class="yeni" id="yeni">
+    <div class="b-sat" data-r><h2>Yeni gelenler</h2><a href="#yeni">Tümünü gör</a></div>
+    <div class="izgara" id="izgara"></div>
+  </section>
+
+  <section class="podyum" id="podyum">
+    <div class="b-sat" data-r>
+      <h2>Görünümler</h2>
+      <div class="pd-say"><button id="geri" aria-label="Önceki görünüm">←</button><span id="pd-sayac">1 / 8</span><button id="ileri" aria-label="Sonraki görünüm">→</button></div>
+    </div>
+    <div class="pd-izgara">
+      <div class="pd-serit" id="pd-serit"></div>
+      <div class="pd-sahne" id="sahne">
+        <div class="pd-kart" id="pd-kart" aria-hidden="true"></div>
+      </div>
+      <div class="pd-bilgi" id="pd-bilgi"></div>
+    </div>
+  </section>
+
+  <section class="atolye" id="atolye">
+    <div class="at-img"><img id="at-img" src="f/u10.webp" alt="Atölyeden: yün karışımlı yelek ve etek" loading="lazy"></div>
+    <div class="at-yazi" data-r>
+      <h2>Atölyeden</h2>
+      <p>Kış 26, İstanbul'daki atölyemizde küçük seriler halinde dikildi.</p>
+      <p>Yün karışımlı kumaşlar, el örgüsü kollar, yıllarca giyilecek kesimler.</p>
+      <a href="#yeni">Koleksiyonu keşfet</a>
+    </div>
+  </section>
+
+  <section class="hikaye" id="hikaye">
+    <div class="b-sat" data-r><h2>Hikâyeler</h2><a href="#hikaye">@atelier</a></div>
+    <div class="hk-ray" id="hk-ray"></div>
+  </section>
+</main>
+
+<footer class="alt">
+  <div class="bulten">
+    <p>Yeni koleksiyonlardan ilk sen haberdar ol.</p>
+    <form id="bulten"><input type="email" placeholder="E-posta adresin" aria-label="E-posta adresin" required><button>Kaydol</button></form>
+  </div>
+  <div class="sutunlar">
+    <div><h4>Alışveriş</h4><a href="#yeni">Yeni gelenler</a><a href="#kategoriler">Elbise</a><a href="#kategoriler">Ceket</a><a href="#kategoriler">Pantolon</a><a href="#podyum">Görünümler</a></div>
+    <div><h4>Yardım</h4><a href="#">Kargo ve teslimat</a><a href="#">İade ve değişim</a><a href="#">Beden rehberi</a><a href="#">Sıkça sorulanlar</a></div>
+    <div><h4>Atelier</h4><a href="#atolye">Atölyeden</a><a href="#">Hakkımızda</a><a href="#">Mağazalar</a><a href="#">İletişim</a></div>
+    <div><h4>Takip et</h4><a href="#hikaye">Instagram</a><a href="#">Pinterest</a><a href="#">TikTok</a></div>
+  </div>
+  <div class="dev-marka" aria-hidden="true">ATELIER</div>
+  <div class="alt-sat">
+    <span>© 2026 Atelier İstanbul</span>
+    <span>Kapıda ödeme · Güvenli ödeme · 14 gün iade</span>
+    <a href="../../" target="_top">E-Ticaret Lab tasarımıdır ↗</a>
+  </div>
+</footer>
+
+<nav class="mobil-menu" id="mobil-menu" aria-hidden="true">
+  <button class="kapat-yazi" id="menu-kapat">Kapat</button>
+  <a href="#yeni">Yeni gelenler</a><a href="#kategoriler">Giyim</a><a href="#podyum">Görünümler</a><a href="#hikaye">Hikâyeler</a><a href="#atolye">Atölye</a>
+  <div class="mm-alt"><button id="mm-ara">Ara</button><button id="mm-hesap">Hesap</button></div>
+</nav>
+
+<div class="perde" id="perde"></div>
+<div class="urun-pen" id="urun-pen" role="dialog" aria-modal="true" aria-hidden="true"></div>
+
+<aside class="cekmece" id="cekmece" aria-hidden="true">
+  <div class="ck-bas"><h3>Sepet (<span id="ck-say">0</span>)</h3><button class="kapat-yazi" id="ck-kapat">Kapat</button></div>
+  <div class="ck-kargo" id="ck-kargo"></div>
+  <div class="ck-liste" id="ck-liste"></div>
+  <div class="ck-alt" id="ck-alt"></div>
+</aside>
+
+<div class="izle" id="izle" aria-hidden="true">
+  <button class="iz-ok sol" id="iz-geri" aria-label="Önceki hikâye">←</button>
+  <div class="iz-kart" id="iz-kart">
+    <div class="hk-bar" id="hk-bar"></div>
+    <div class="hk-ust"><span class="hk-av">A</span><b>atelier</b><span id="hk-baslik"></span><span class="hk-zaman">2 sa</span><button class="hk-dur" id="hk-dur" aria-label="Durdur">Durdur</button><button class="hk-x" id="hk-x" aria-label="Kapat">✕</button></div>
+    <div class="hk-medya" id="hk-medya"></div>
+    <button class="hk-dokun sol" id="hk-sol" aria-label="Önceki"></button><button class="hk-dokun sag" id="hk-sag" aria-label="Sonraki"></button>
+    <div class="hk-urun" id="hk-urun"></div>
+    <div class="hk-sheet" id="hk-sheet"></div>
+    <div class="hk-toast" id="hk-toast">Sepete eklendi</div>
+  </div>
+  <button class="iz-ok sag" id="iz-ileri" aria-label="Sonraki hikâye">→</button>
+</div>
+
+<div class="bildirim" id="bildirim" role="status"></div>
+
+<script src="atelier.js?v=4"></script>
+</body>
+</html>

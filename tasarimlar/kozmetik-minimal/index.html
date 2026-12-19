@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lumen · Cilt bakımı demo tasarımı | E-Ticaret Lab</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F3F0EA">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400&family=Newsreader:opsz,wght@6..72,400&display=swap&subset=latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="lumen.css?v=2">
+</head>
+<body>
+<div class="demo-serit">Bu bir <a href="../../" target="_top">E-Ticaret Lab</a> demo tasarımıdır · Görseller örnektir</div>
+<div class="duyuru">750 TL üzeri ücretsiz kargo<span class="uzun"> · Her siparişe 2 deneme boy numune</span></div>
+
+<header class="ust" id="ust">
+  <button class="menu-ac" id="menu-ac" aria-expanded="false" aria-controls="menu">Menü</button>
+  <nav class="menu" id="menu" aria-label="Ana menü">
+    <a href="#urunler" data-tip="hepsi">Tüm ürünler</a>
+    <a href="#urunler" data-tip="serum">Serumlar</a>
+    <a href="#set">Setler</a>
+    <a href="#icerik">İçerikler</a>
+    <a href="#gunluk">Günlük</a>
+  </nav>
+  <a class="logo" href="#isik" aria-label="Lumen ana sayfa">lumen</a>
+  <div class="ust-sag">
+    <button class="metin-btn gizle-m" data-demo="Arama">Ara</button>
+    <button class="metin-btn gizle-m" data-demo="Hesap">Hesap</button>
+    <button class="metin-btn" id="sepet-btn" aria-label="Sepeti aç">Sepet (<span id="sepet-say">0</span>)</button>
+  </div>
+</header>
+
+<main>
+<section class="isik" id="isik" aria-label="Kış 26">
+  <figure class="isik-kare">
+    <img src="f/m6.webp" alt="Çilli, aydınlık tenli bir kadının portresi" fetchpriority="high">
+    <a class="isik-yazi" href="#set"><span>Kış 26</span><span>Bariyer bakımı</span></a>
+  </figure>
+  <figure class="isik-kare">
+    <img src="f/p1.webp" alt="Krem tenli zemin üzerinde nem kremi dokusu">
+    <button class="isik-yazi" data-urun="bulut"><span>Yeni</span><span>Bulut Nem Kremi</span></button>
+  </figure>
+</section>
+
+<section class="ilke" id="ilke">
+  <p class="ilke-et rv">Lumen hakkında</p>
+  <div>
+    <p class="ifade rv">Lumen, hassas ve dengesiz ciltler için az içerikli bakım üretir. Her şişede etkisi kanıtlanmış birkaç aktif ve etikette açıkça yazan oranlar var; parfüm, alkol ya da gereksiz dolgu yok.</p>
+    <a class="alt-cizgi rv" href="#icerik">Formül ilkelerimiz</a>
+  </div>
+</section>
+
+<section class="urunler" id="urunler">
+  <div class="bas">
+    <h2>Formüller</h2>
+    <div class="sekme" id="filtre" role="tablist" aria-label="Kategori"></div>
+  </div>
+  <div class="ray" id="ray"></div>
+  <div class="ray-alt">
+    <div class="ilerleme" aria-hidden="true"><i id="ray-ilerleme"></i></div>
+    <div class="oklar"><button id="ray-geri" aria-label="Önceki ürünler">←</button><button id="ray-ileri" aria-label="Sonraki ürünler">→</button></div>
+  </div>
+</section>
+
+<section class="doku" id="doku">
+  <div class="karsilastir rv-img" id="karsilastir" role="slider" tabindex="0" aria-label="Uygulamadan önce ve sonra" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+    <img class="dk-once" src="f/m5.webp" alt="Çilli cildin yakın çekimi">
+    <div class="dk-sonra"><img src="f/m5.webp" alt=""><img class="bloom" src="f/m5.webp" alt=""><i class="dk-isilti"></i></div>
+    <span class="dk-et sol">Önce</span>
+    <span class="dk-et sag">Sonra</span>
+    <div class="dk-tutamak"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span></div>
+  </div>
+  <div class="dk-metin">
+    <p class="kucuk rv">Önce ve sonra</p>
+    <h2 class="rv">Nem serisi</h2>
+    <p class="rv">Dört hafta boyunca sabah ve akşam Hyalüronik %2 + B5 Serum kullanan cilt daha dolgun ve daha aydınlık görünür. Çizgiyi kaydırarak karşılaştır.</p>
+    <div class="mini rv" id="dk-urun"></div>
+    <p class="not rv">Görsel temsildir; aynı fotoğraf üzerinde ışık düzenlemesi yapılmıştır.</p>
+  </div>
+</section>
+
+<section class="icerik" id="icerik">
+  <div class="ic-sol">
+    <div class="bas"><h2>İçerikler</h2><p>Altı aktif, her biri etkili olduğu oranda.</p></div>
+    <ul class="ic-liste" id="ic-liste"></ul>
+    <p class="seffaf">Etikette ne yazıyorsa şişede o var: her aktifin oranı ön yüzde, tam içerik listesi ürün sayfasında.</p>
+  </div>
+  <div class="ic-foto rv-img" id="ic-foto"></div>
+</section>
+
+<section class="set" id="set">
+  <div class="set-foto rv-img" id="set-foto"></div>
+  <div class="set-metin">
+    <div class="sekme" id="set-sekme" role="tablist" aria-label="Rutin seti"></div>
+    <div id="set-icerik"></div>
+  </div>
+</section>
+
+<section class="gunluk" id="gunluk">
+  <div class="bas">
+    <h2>Cilt günlüğü</h2>
+    <p>4,9 / 5 · 2.140 değerlendirme</p>
+  </div>
+  <div class="ray yorum-ray" id="gunluk-ray"></div>
+</section>
+</main>
+
+<footer class="alt">
+  <div class="alt-ust">
+    <form class="bulten" id="bulten">
+      <p>Yeni formüller, numune günleri ve cilt bakımı notları. Ayda bir e-posta.</p>
+      <div class="bulten-satir"><input type="email" required placeholder="E-posta adresin" aria-label="E-posta adresin"><button>Kaydol</button></div>
+    </form>
+    <div class="sutun"><h4>Mağaza</h4><a href="#urunler" data-tip="temizle">Temizleyiciler</a><a href="#urunler" data-tip="serum">Serumlar</a><a href="#urunler" data-tip="nemlendir">Nemlendiriciler</a><a href="#urunler" data-tip="spf">Güneş koruyucular</a><a href="#set">Setler</a></div>
+    <div class="sutun"><h4>Yardım</h4><a href="#" data-demo="Kargo ve teslimat">Kargo ve teslimat</a><a href="#" data-demo="İade">Ücretsiz iade</a><a href="#" data-demo="Sipariş takibi">Sipariş takibi</a><a href="#" data-demo="Sık sorulanlar">Sık sorulanlar</a></div>
+    <div class="sutun"><h4>Lumen</h4><a href="#icerik">İçerik sözlüğü</a><a href="#gunluk">Cilt günlüğü</a><a href="#" data-demo="Mağazalar">Mağazalar</a><a href="#" data-demo="İletişim">İletişim</a></div>
+  </div>
+  <div class="dev-yazi" aria-hidden="true">lumen</div>
+  <div class="alt-son">
+    <span>© 2026 Lumen · Demo mağaza</span>
+    <a class="imza" href="../../" target="_top">E-Ticaret Lab tasarımıdır ↗</a>
+  </div>
+</footer>
+
+<div class="perde" id="perde"></div>
+<div class="urun-pen" id="urun-pen" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Ürün"></div>
+<aside class="cekmece" id="cekmece" aria-hidden="true" aria-label="Sepet">
+  <div class="ck-bas"><h3>Sepet</h3><button class="metin-btn" id="ck-kapat">Kapat</button></div>
+  <div class="ck-kargo" id="ck-kargo"></div>
+  <div class="ck-liste" id="ck-liste"></div>
+  <div class="ck-alt" id="ck-alt"></div>
+</aside>
+<div class="bildirim" id="bildirim" role="status"></div>
+
+<script src="lumen.js?v=2"></script>
+</body>
+</html>

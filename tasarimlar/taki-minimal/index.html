@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Karat · Takı ve mücevher demo tasarımı | E-Ticaret Lab</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&display=swap&subset=latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="karat.css?v=5">
+</head>
+<body>
+<!-- Metal tonu filtreleri: yalnızca altın/gümüş tonlu pikselleri boyar, taş ve zemin rengini korur -->
+<svg class="filtreler" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="f-s-beyaz" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 4 -4 0 -0.12" result="m"/>
+      <feColorMatrix in="SourceGraphic" type="saturate" values="0.04" result="d"/>
+      <feComponentTransfer in="d" result="t"><feFuncR type="linear" slope="1.06" intercept="0.02"/><feFuncG type="linear" slope="1.08" intercept="0.02"/><feFuncB type="linear" slope="1.12" intercept="0.02"/></feComponentTransfer>
+      <feComposite in="t" in2="m" operator="in" result="k"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="k"/></feMerge>
+    </filter>
+    <filter id="f-s-rose" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 4 -4 0 -0.12" result="m"/>
+      <feColorMatrix in="SourceGraphic" type="hueRotate" values="-24" result="h"/>
+      <feColorMatrix in="h" type="saturate" values="0.85" result="d"/>
+      <feComponentTransfer in="d" result="t"><feFuncR type="linear" slope="1.04"/><feFuncB type="linear" slope="1.03"/></feComponentTransfer>
+      <feComposite in="t" in2="m" operator="in" result="k"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="k"/></feMerge>
+    </filter>
+    <filter id="f-b-sari" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.5 1.5 -2 0 -0.05" result="m"/>
+      <feColorMatrix in="SourceGraphic" type="matrix" values=".393 .769 .189 0 0  .349 .686 .168 0 0  .272 .534 .131 0 0  0 0 0 1 0" result="s"/>
+      <feColorMatrix in="s" type="saturate" values="1.7" result="d"/>
+      <feComponentTransfer in="d" result="t"><feFuncR type="linear" slope="0.98"/><feFuncG type="linear" slope="0.98"/><feFuncB type="linear" slope="0.98"/></feComponentTransfer>
+      <feComposite in="t" in2="m" operator="in" result="k"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="k"/></feMerge>
+    </filter>
+    <filter id="f-b-rose" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.5 1.5 -2 0 -0.05" result="m"/>
+      <feColorMatrix in="SourceGraphic" type="matrix" values=".393 .769 .189 0 0  .349 .686 .168 0 0  .272 .534 .131 0 0  0 0 0 1 0" result="s"/>
+      <feColorMatrix in="s" type="hueRotate" values="-30" result="h"/>
+      <feColorMatrix in="h" type="saturate" values="1.9" result="t"/>
+      <feComposite in="t" in2="m" operator="in" result="k"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="k"/></feMerge>
+    </filter>
+  </defs>
+</svg>
+
+<div class="demo-serit">Bu bir <a href="../../" target="_top">E-Ticaret Lab</a> demo tasarımıdır · Görseller örnektir</div>
+<div class="duyuru"><span>Ücretsiz hediye paketi</span><span class="ayrac"> · </span><span class="uzun">10.000 TL üzeri ücretsiz sigortalı kargo</span><span class="ayrac"> · </span><span>30 gün ücretsiz iade</span></div>
+
+<header class="bas" id="bas">
+  <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
+  <nav class="menu" id="menu" aria-label="Ana menü">
+    <a href="#koleksiyon" data-kat="Tümü">Yeni gelenler</a>
+    <a href="#koleksiyon" data-kat="Kolye">Kolyeler</a>
+    <a href="#koleksiyon" data-kat="Yüzük">Yüzükler</a>
+    <a href="#koleksiyon" data-kat="Küpe">Küpeler</a>
+    <a href="#hediye">Hediye</a>
+  </nav>
+  <a class="marka" href="#vitrin" aria-label="Karat ana sayfa">KARAT</a>
+  <div class="bas-sag">
+    <button type="button" class="gizli-m" data-demo="Arama">Ara</button>
+    <button type="button" class="gizli-m" data-demo="Hesap">Hesap</button>
+    <button type="button" id="sepet-btn">Sepet (<span id="sepet-say">0</span>)</button>
+  </div>
+</header>
+
+<main>
+  <h1 class="gorunmez">Karat ince mücevher: altın kolye, yüzük, küpe ve bileklik</h1>
+
+  <section class="vitrin" id="vitrin" aria-label="Kış 26 koleksiyonu">
+    <figure class="v-sol">
+      <img src="f/m14.webp" alt="İnce pırlanta kolye takan model" fetchpriority="high">
+      <figcaption>Kış 26 koleksiyonu<a href="#koleksiyon" data-kat="Tümü">Yeni gelenler</a></figcaption>
+    </figure>
+    <figure class="v-sag">
+      <img src="f/m13.webp" alt="Pırlanta kolye ve yüzük takan model, profilden">
+      <figcaption>Pırlanta<a href="#yakindan">Alışverişe başla</a></figcaption>
+    </figure>
+  </section>
+
+  <section class="kol" id="koleksiyon">
+    <div class="kol-bas rv">
+      <h2 class="baslik">Çok satanlar</h2>
+      <div class="sekme" id="sekme" role="tablist" aria-label="Kategoriler"></div>
+    </div>
+    <div class="izgara" id="izgara"></div>
+  </section>
+
+  <section class="blok ters" id="kisiye-ozel">
+    <div class="blok-metin koyu-kahve">
+      <div class="rv">
+        <h2>Kişiye özel</h2>
+        <p>Baş harfler, bir tarih ya da kısa bir söz. Yüzüğün iç yüzeyine ya da madalyonun arkasına atölyemizde elde kazıyoruz.</p>
+        <a class="cizgili" href="#koleksiyon" data-kat="Yüzük">Kazımalı parçalar</a>
+      </div>
+    </div>
+    <div class="blok-foto rv-foto"><img src="f/p12-orta.webp" alt="Mermer kasede altın yüzükler" loading="lazy"></div>
+  </section>
+
+  <section class="yakin" id="yakindan" aria-label="Yakından bak">
+    <div class="lup-sahne" id="lup-sahne" tabindex="0" aria-label="Büyüteçli ürün görseli. Ok tuşlarıyla büyüteci gezdirebilirsin.">
+      <img id="lup-ana" src="f/p9.webp" alt="Saray madalyon kolye yakın çekim" draggable="false">
+      <div class="lup" id="lup"><div class="lup-zoom" id="lup-zoom"><img id="lup-img" src="f/p9.webp" alt="" draggable="false"></div></div>
+      <span class="lup-ipucu" id="lup-ipucu">Büyütmek için üzerinde gezdir</span>
+    </div>
+    <div class="lup-panel rv">
+      <p class="ust">Yakından bak</p>
+      <h2 class="lup-ad" id="lup-ad">Saray madalyon kolye</h2>
+      <p class="lup-fiyat"><span id="lup-fiyat">42.900 TL</span><small id="lup-taksit"></small></p>
+      <p class="lup-acik" id="lup-acik"></p>
+      <div class="sec">
+        <div class="sec-bas"><span>Metal</span><b id="lup-metal-ad">Sarı altın</b></div>
+        <div class="metal" id="lup-metal"><button type="button" data-metal="sari" aria-label="Sarı altın"></button><button type="button" data-metal="beyaz" aria-label="Beyaz altın"></button><button type="button" data-metal="rose" aria-label="Rose altın"></button></div>
+      </div>
+      <p class="lup-spec" id="lup-spec"></p>
+      <div class="lup-btn"><button class="btn" id="lup-ekle" type="button">Sepete ekle</button><button class="metin" id="lup-detay" type="button">Ürün detayı</button></div>
+      <div class="lup-kucuk" id="lup-kucuk" aria-label="Diğer parçalar"></div>
+    </div>
+  </section>
+
+  <section class="blok ters" id="hediye">
+    <div class="blok-metin koyu-nar">
+      <div class="rv">
+        <h2>Hediye rehberi</h2>
+        <p>Doğum günü, yıl dönümü ya da sadece içinden geldiği için. Her bütçeye göre seçtiğimiz parçalar.</p>
+        <a class="cizgili" href="#koleksiyon" data-kat="Tümü">Hediyeleri keşfet</a>
+      </div>
+      <p class="blok-not">Ücretsiz hediye paketi · Not kartı ekleyebilirsin</p>
+    </div>
+    <div class="blok-foto rv-foto"><img src="f/m2.webp" alt="Altın zincir ve yüzükler takan model, arkadan" loading="lazy"></div>
+  </section>
+</main>
+
+<footer class="alt">
+  <ul class="hizmet">
+    <li><b>Ücretsiz hediye paketi</b><span>Her sipariş imzalı kutusunda</span></li>
+    <li><b>Sertifikalı taşlar</b><span>Pırlantalar belgesiyle gelir</span></li>
+    <li><b>30 gün ücretsiz iade</b><span>Ölçü değişimi dahil</span></li>
+    <li><b>Ömür boyu bakım</b><span>Atölyemizde ücretsiz temizlik</span></li>
+  </ul>
+  <div class="alt-ust">
+    <form class="bulten" id="bulten" novalidate>
+      <h3>Bülten</h3>
+      <p>Yeni koleksiyonlardan ve atölyeden haberlerden ilk sen haberdar ol.</p>
+      <div class="bulten-satir"><input type="email" id="bulten-ep" placeholder="E-posta adresin" aria-label="E-posta adresin" autocomplete="email"><button type="submit">Kaydol</button></div>
+    </form>
+    <nav class="alt-kol" aria-label="Alt menü">
+      <div><h3>Alışveriş</h3><a href="#koleksiyon" data-kat="Tümü">Yeni gelenler</a><a href="#koleksiyon" data-kat="Kolye">Kolyeler</a><a href="#koleksiyon" data-kat="Yüzük">Yüzükler</a><a href="#koleksiyon" data-kat="Küpe">Küpeler</a><a href="#koleksiyon" data-kat="Bileklik">Bileklikler</a></div>
+      <div><h3>Yardım</h3><a href="#" data-demo="Sipariş takibi">Sipariş takibi</a><a href="#" data-demo="Kargo ve iade">Kargo ve iade</a><a href="#" data-rehber-ac>Yüzük ölçü rehberi</a><a href="#" data-demo="Bakım önerileri">Bakım önerileri</a></div>
+      <div><h3>Karat</h3><a href="#" data-demo="Hikâyemiz">Hikâyemiz</a><a href="#" data-demo="Atölye">Atölye</a><a href="#" data-demo="Mağaza">Nişantaşı mağaza</a><a href="#" data-demo="İletişim">İletişim</a></div>
+      <div><h3>Takip et</h3><a href="#" data-demo="Instagram">Instagram</a><a href="#" data-demo="Pinterest">Pinterest</a><a href="#" data-demo="TikTok">TikTok</a></div>
+    </nav>
+  </div>
+  <div class="dev" aria-hidden="true"><span id="dev-marka">KARAT</span></div>
+  <div class="alt-son"><span>© 2026 Karat Mücevher · Nişantaşı, İstanbul</span><a href="../../" target="_top">E-Ticaret Lab tasarımıdır ↗</a></div>
+</footer>
+
+<div class="perde" id="perde"></div>
+<div class="urun-pen" id="urun-pen" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Ürün detayı"></div>
+<aside class="cekmece" id="cekmece" aria-hidden="true" aria-label="Sepet">
+  <div class="ck-bas"><h3 id="ck-baslik">Sepet</h3><button class="ck-kapat" id="ck-kapat" type="button">Kapat</button></div>
+  <div class="ck-kargo" id="ck-kargo"></div>
+  <div class="ck-liste" id="ck-liste"></div>
+  <div class="ck-alt" id="ck-alt"></div>
+</aside>
+<div class="bildirim" id="bildirim" role="status" aria-live="polite"></div>
+
+<script src="karat.js?v=2"></script>
+</body>
+</html>

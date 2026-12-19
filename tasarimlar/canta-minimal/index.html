@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Carry · Çanta ve aksesuar demo tasarımı | E-Ticaret Lab</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&subset=latin-ext&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="carry.css?v=3">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<div class="demo-serit">Bu bir <a href="../../" target="_top">E-Ticaret Lab</a> demo tasarımıdır · Görseller örnektir</div>
+<div class="duyuru">2.000 TL üzeri ücretsiz kargo<span class="dy-ek"> · 14 gün ücretsiz iade</span></div>
+
+<header class="bas">
+  <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu">Menü</button>
+  <nav class="nav" id="menu" aria-label="Ana menü">
+    <a href="#raf">Yeni gelenler</a><a href="#koleksiyon">Çantalar</a><a href="#aksam">Akşam</a><a href="#atolye">Atölye</a>
+  </nav>
+  <a class="marka" href="#kahraman" aria-label="Carry ana sayfa">Carry</a>
+  <div class="sag">
+    <button class="ara" id="ara-btn">Ara</button>
+    <button class="hesap" id="hesap-btn">Hesap</button>
+    <button id="sepet-btn">Sepet (<span id="sepet-say">0</span>)</button>
+  </div>
+</header>
+
+<main>
+<section class="kahraman" id="kahraman" aria-label="Kış 26 kampanyası">
+  <a class="kh-yari" href="#koleksiyon">
+    <img src="f/l2.webp" alt="Bordo silindir çantayı omzunda taşıyan model" style="object-position:50% 38%" fetchpriority="high">
+    <span class="kh-alt"><b>Kış 26</b><u>Koleksiyonu keşfet</u></span>
+  </a>
+  <a class="kh-yari" href="#raf">
+    <img src="f/l9.webp" alt="Taş rengi Mira tote ile kaide üzerinde oturan model" style="object-position:50% 46%">
+    <span class="kh-alt"><b>Yeni gelenler</b><u>Alışverişe başla</u></span>
+  </a>
+</section>
+
+<section class="raf" id="raf" aria-label="Deri çantalar">
+  <h2 class="dev" data-gor>Deri <br class="mk">çantalar</h2>
+  <p class="raf-alt" data-gor>Bitkisel tabaklanmış deriden, elde dikilen çantalar. <a href="#koleksiyon">Tümünü gör</a></p>
+  <div class="raf-pist" id="raf-pist" tabindex="0" aria-label="Askıdaki çantalar. Ok tuşlarıyla kaydır.">
+    <div class="ray" id="ray"></div>
+  </div>
+  <div class="raf-kontrol">
+    <div class="raf-bar"><i id="raf-bar"></i></div>
+    <div class="raf-ok"><button id="raf-geri" aria-label="Önceki çantalar">←</button><button id="raf-ileri" aria-label="Sonraki çantalar">→</button></div>
+  </div>
+</section>
+
+<section class="aksam" id="aksam" aria-label="Akşam için">
+  <div class="ak-foto"><img id="ak-img" src="f/l10.webp" alt="Kiraz rengi zincirli mini çanta taşıyan model" loading="lazy"></div>
+  <div class="ak-blok">
+    <h2 class="baslik" data-gor>Akşam için</h2>
+    <p data-gor>Zincir askılı mini çantalar, kiraz deri ve krom.</p>
+    <div class="ak-urunler" id="ak-urunler" data-gor></div>
+    <a class="cizgi" href="#koleksiyon" id="ak-link" data-gor>Akşam seçkisini gör</a>
+  </div>
+</section>
+
+<section class="koleksiyon" id="koleksiyon" aria-label="Koleksiyon">
+  <div class="kol-bas">
+    <h2 class="baslik">Tüm çantalar</h2>
+    <div class="filtre" id="filtre" role="group" aria-label="Kategori">
+      <button data-k="hepsi" class="on">Tümü</button><button data-k="el">El çantası</button><button data-k="omuz">Omuz</button><button data-k="capraz">Çapraz</button><button data-k="aksam">Akşam</button>
+    </div>
+  </div>
+  <div class="izgara" id="izgara"></div>
+  <div class="kol-alt"><button class="cizgi-btn" id="daha">Daha fazla göster</button></div>
+</section>
+
+<section class="atolye" id="atolye" aria-label="Atölyeden">
+  <div class="at-ic">
+    <figure class="at-cerceve" id="at-cerceve">
+      <div class="at-katlar" id="at-katlar"></div>
+      <figcaption id="at-alt"></figcaption>
+    </figure>
+    <div class="at-metin">
+      <h2 class="baslik" data-gor>Atölyeden</h2>
+      <p class="at-soz" data-gor>Her çanta Bursa'daki atölyemizde tek bir usta tarafından kesilir, dikilir ve kenarı boyanır.</p>
+      <ul class="at-liste" id="at-liste" data-gor></ul>
+      <p class="at-not" data-gor>Dikişlerini ömür boyu ücretsiz onarıyoruz.</p>
+    </div>
+  </div>
+</section>
+
+<section class="hizmet" aria-label="Hizmetler">
+  <div><b>Ücretsiz kargo</b><span>2.000 TL üzeri siparişlerde</span></div>
+  <div><b>14 gün iade</b><span>Ücretsiz ve kolay</span></div>
+  <div><b>Ömür boyu onarım</b><span>Dikişler atölyemizde</span></div>
+  <div><b>Kapıda ödeme</b><span>Nakit ya da kartla</span></div>
+</section>
+</main>
+
+<footer class="alt">
+  <div class="alt-ust">
+    <form class="bulten" id="bulten">
+      <label for="bulten-e">Yeni koleksiyonlar ve atölyeden haberler için bültene katıl.</label>
+      <div class="bulten-alan"><input id="bulten-e" type="email" placeholder="E-posta adresin" autocomplete="email" required><button type="submit">Kaydol</button></div>
+    </form>
+    <div class="alt-kol">
+      <div><h3>Mağaza</h3><a href="#kahraman">Yeni gelenler</a><a href="#raf">Deri çantalar</a><a href="#aksam">Akşam</a><a href="#koleksiyon">Hediye kartı</a></div>
+      <div><h3>Yardım</h3><a href="#koleksiyon">Kargo ve teslimat</a><a href="#koleksiyon">İade ve değişim</a><a href="#koleksiyon">Sipariş takibi</a><a href="#koleksiyon">İletişim</a></div>
+      <div><h3>Carry</h3><a href="#atolye">Atölye</a><a href="#atolye">Deri bakımı</a><a href="#atolye">Onarım</a><a href="#atolye">Bursa mağazası</a></div>
+      <div><h3>Takip et</h3><a href="#kahraman">Instagram</a><a href="#kahraman">Pinterest</a><a href="#kahraman">Spotify</a></div>
+    </div>
+  </div>
+  <div class="dev-marka" aria-hidden="true"><span>C</span><span>A</span><span>R</span><span>R</span><span>Y</span></div>
+  <div class="alt-son">
+    <span>© 2026 Carry Deri Atölyesi · Bursa</span>
+    <a href="../../" target="_top">E-Ticaret Lab tasarımıdır ↗</a>
+  </div>
+</footer>
+
+<div class="perde" id="perde"></div>
+<div class="urun-pen" id="urun-pen" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Ürün ayrıntısı"></div>
+<aside class="cekmece" id="cekmece" aria-hidden="true" aria-label="Sepet">
+  <div class="ck-bas"><h3>Sepet</h3><button class="kapat" id="ck-kapat" aria-label="Sepeti kapat">Kapat</button></div>
+  <div class="ck-kargo" id="ck-kargo"></div>
+  <div class="ck-liste" id="ck-liste"></div>
+  <div class="ck-alt" id="ck-alt"></div>
+</aside>
+<div class="bildirim" id="bildirim" role="status" aria-live="polite"></div>
+
+<script src="carry.js?v=2"></script>
+</body>
+</html>

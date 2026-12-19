@@ -268,3 +268,5 @@ footer .alt{grid-column:1/-1;display:flex;justify-content:space-between;color:#6
   .ust .wa-mini span{display:none}
   .satir2 .saat{display:none}
 }
+.kart .rozet.acik{background:#F4F5F0;color:#0E1116}
+.cihaz[hidden]{display:none}

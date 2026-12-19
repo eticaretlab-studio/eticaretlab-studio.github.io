@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nest · Ev tekstili demo tasarımı | E-Ticaret Lab</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6F4F0">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500&display=swap&subset=latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="nest.css?v=3">
+</head>
+<body>
+<div class="demo-serit">Bu bir <a href="../../" target="_top">E-Ticaret Lab</a> demo tasarımıdır · Görseller örnektir</div>
+<div class="duyuru">1.250 TL üzeri ücretsiz kargo · 30 gece deneme, ücretsiz iade</div>
+
+<header class="bas" id="bas">
+  <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu">Menü</button>
+  <nav class="menu" id="menu" aria-label="Ana menü">
+    <a href="#koleksiyon" data-git="Nevresim">Nevresim</a>
+    <a href="#koleksiyon" data-git="Havlu">Havlu</a>
+    <a href="#koleksiyon" data-git="Kırlent">Kırlent</a>
+    <a href="#oda">Odalar</a>
+    <a href="#kartela">Kartela</a>
+  </nav>
+  <a class="marka" href="#giris" aria-label="Nest ana sayfa">nest</a>
+  <div class="arac">
+    <button class="gizli-m" data-demo="Arama">Ara</button>
+    <button class="gizli-m" data-demo="Hesap">Hesap</button>
+    <button id="sepet-btn" aria-label="Sepeti aç">Sepet (<span id="sepet-say">0</span>)</button>
+  </div>
+</header>
+
+<section class="giris" id="giris" aria-label="Kış 26">
+  <a class="gr-yarim" href="#koleksiyon" data-git="Nevresim">
+    <img src="f/p2.webp" alt="Çizgili keten kırlentler ve gri yatak örtüsüyle yatak" fetchpriority="high">
+    <span class="gr-alt"><span>Kış 26</span><span class="alt-cizgi">Yatak odası</span></span>
+  </a>
+  <a class="gr-yarim" href="#koleksiyon" data-git="Havlu">
+    <img src="f/p14.webp" alt="Rulo yapılmış gri bukle havlu">
+    <span class="gr-alt"><span>Bükümsüz pamuk</span><span class="alt-cizgi">Banyo</span></span>
+  </a>
+</section>
+
+<section class="soz" aria-label="Nest hakkında">
+  <p class="yuk">Pamuk saten, yıkanmış keten ve bukle. Denizli'deki atölyemizde dokuyor, evin her odası için sade ve uzun ömürlü tekstil üretiyoruz.</p>
+</section>
+
+<section class="koleksiyon" id="koleksiyon">
+  <div class="bolum-bas">
+    <h2>Kış 26</h2>
+    <div class="filtre" id="filtre" role="tablist" aria-label="Kategoriler"></div>
+    <span class="sayi" id="urun-say"></span>
+  </div>
+  <div class="izgara" id="izgara"></div>
+</section>
+
+<section class="oda" id="oda">
+  <div class="bolum-bas">
+    <h2>Odalar</h2>
+    <div class="oda-sekme" id="oda-sekme" role="tablist" aria-label="Odalar"></div>
+  </div>
+  <div class="oda-izgara">
+    <div class="oda-sar">
+      <div class="oda-sahne" id="oda-sahne"><div class="oda-noktalar" id="oda-noktalar"></div></div>
+      <div class="oda-kart" id="oda-kart" role="dialog" aria-label="Ürün"></div>
+    </div>
+    <aside class="oda-yan">
+      <h3 id="oda-ad"></h3>
+      <p class="oda-not">Fotoğraftaki tekstilin hepsi satışta. Odanın tamamını alırsan %10 indirim.</p>
+      <ul class="oda-liste" id="oda-liste"></ul>
+      <div class="oda-alt" id="oda-alt"></div>
+    </aside>
+  </div>
+</section>
+
+<section class="kis" id="kis">
+  <figure class="kis-foto rv"><img src="f/r3.webp" alt="Krem tonlarında yatak, keten ve geometrik desenli kırlentler" loading="lazy"></figure>
+  <div class="kis-metin">
+    <h2 class="yuk">Kış yatak odası</h2>
+    <p class="yuk">Ağır pamuk saten, yün kırlentler ve yatak ucunda bir örgü şal. Soğuk aylar için katman katman, sıcak bir yatak.</p>
+    <a class="yuk alt-cizgi" href="#koleksiyon" data-git="Nevresim">Nevresimleri gör</a>
+    <figure class="kis-kucuk rv"><img src="f/p7.webp" alt="Çizgili yastık ve gri yıkanmış pamuk nevresim" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="kartela" id="kartela">
+  <div class="kt-buyuk" id="kt-buyuk">
+    <img id="kt-a" class="on" src="f/t3.webp" alt="">
+    <img id="kt-b" src="f/t3.webp" alt="" aria-hidden="true">
+  </div>
+  <div class="kt-yan">
+    <h2>Kartela</h2>
+    <p class="kt-giris">Kumaşı önce elinde gör. Üç numuneye kadar 10×10 cm parçaları ücretsiz gönderiyoruz.</p>
+    <div class="kt-dizi" id="kt-dizi" role="radiogroup" aria-label="Kumaşlar"></div>
+    <div class="kt-bilgi" id="kt-bilgi" aria-live="polite"></div>
+    <div class="kt-numune">
+      <button class="btn koyu" id="numune-btn">Ücretsiz numune iste</button>
+      <div class="kt-slot" id="kt-slot"></div>
+    </div>
+    <small class="kt-dip">2 iş gününde kargoda · Numune için ödeme alınmaz</small>
+  </div>
+</section>
+
+<section class="hizmet" aria-label="Hizmetler">
+  <div><b>30 gece deneme</b><span>Uyu, yıka, karar ver. Beğenmezsen ücretsiz iade.</span></div>
+  <div><b>Ücretsiz numune</b><span>Üç kumaşa kadar 10×10 cm parça kapında.</span></div>
+  <div><b>OEKO-TEX® Standard 100</b><span>Cilde değen her ürün zararlı madde testinden geçer.</span></div>
+  <div><b>Kapıda ödeme</b><span>1.250 TL üzeri siparişte kargo bizden.</span></div>
+</section>
+
+<footer class="alt">
+  <div class="alt-ust">
+    <form class="bulten" id="bulten">
+      <label for="eposta">Bülten</label>
+      <p>Yeni koleksiyonlardan ve kampanyalardan ilk sen haberdar ol.</p>
+      <div class="bulten-sat"><input id="eposta" type="email" placeholder="E-posta adresin" autocomplete="email" required><button type="submit">Kaydol</button></div>
+    </form>
+    <div class="alt-kol"><b>Alışveriş</b><a href="#koleksiyon" data-git="Nevresim">Nevresim</a><a href="#koleksiyon" data-git="Havlu">Havlu</a><a href="#koleksiyon" data-git="Kırlent">Kırlent</a><a href="#koleksiyon" data-git="Örtü &amp; perde">Örtü &amp; perde</a></div>
+    <div class="alt-kol"><b>Yardım</b><a href="#kartela">Kumaş numunesi</a><a href="#koleksiyon">Ölçü tablosu</a><a href="#koleksiyon">Kargo ve iade</a><a href="#koleksiyon">Yıkama ve bakım</a></div>
+    <div class="alt-kol"><b>İletişim</b><span>Hafta içi 09.00–18.00</span><span>WhatsApp destek</span><span>Denizli, Türkiye</span></div>
+  </div>
+  <div class="alt-alt"><span>© 2026 Nest Ev Tekstili · Demo mağaza</span><span>Kapıda ödeme · 14 gün iade · Güvenli ödeme</span><a href="../../" target="_top">E-Ticaret Lab tasarımıdır ↗</a></div>
+  <div class="dev-marka" aria-hidden="true">nest</div>
+</footer>
+
+<div class="perde" id="perde"></div>
+<div class="urun-pen" id="urun-pen" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Ürün"></div>
+<aside class="cekmece" id="cekmece" aria-hidden="true" aria-label="Sepet">
+  <div class="ck-bas"><h3>Sepet</h3><button class="kapat" id="ck-kapat" aria-label="Sepeti kapat">Kapat</button></div>
+  <div class="ck-kargo" id="ck-kargo"></div>
+  <div class="ck-liste" id="ck-liste"></div>
+  <div class="ck-alt" id="ck-alt"></div>
+</aside>
+<div class="bildirim" id="bildirim" role="status" aria-live="polite"></div>
+
+<script src="nest.js?v=2"></script>
+</body>
+</html>
