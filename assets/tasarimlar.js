@@ -10,6 +10,19 @@ window.SEKTORLER = [
 
 window.TASARIMLAR = [
   {
+    slug: "podyum",
+    kelime: "kombin giyim", galeri: ["g1", "g2", "g3", "g4"], ad: "Podyum",
+    sektor: "giyim",
+    alt: "Kadın giyim",
+    ozet: "Kombin odaklı bir giyim mağazası: mankenler podyumda yürür, okla sıradaki görünüm öne gelir. Görünümün üç parçası askıda sıralanır; kombini tek dokunuşla sepete ekleyince parçalar poşete uçar.",
+    ozellikler: ["Podyumda yürüyen mankenlerle görünüm vitrini", "Görünüm değişince askıdaki parçalar düşer, yenileri asılır", "Parça parça beden seçimi, tükenen bedenler işaretli", "Kombini tamamla: parçalar poşete uçarak sepete eklenir", "Adet değiştirilebilen yan sepet ve ücretsiz kargo bilgisi"],
+    kisa: ["Yürüyen manken", "Askı rayı", "Poşete uçuş", "Yan sepet"],
+    kapak: "tasarimlar/podyum/kapak.jpg",
+    renk: "linear-gradient(135deg,#F7F5EE 0%,#D9CDB8 60%,#A3121B 100%)",
+    one_cikan: true,
+    hazir: true,
+  },
+  {
     slug: "kadin-giyim",
     kelime: "kadın giyim", galeri: ["l2", "l13", "l8", "l12"], ad: "Atelier",
     sektor: "giyim",

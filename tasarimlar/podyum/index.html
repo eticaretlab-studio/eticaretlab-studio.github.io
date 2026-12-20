@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Podyum · Görünüm alışverişi demo tasarımı | E-Ticaret Lab</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F7F5EE">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="podyum.css?v=1">
+<link rel="preload" as="image" href="v/v1.webp" fetchpriority="high">
+<link rel="preload" as="image" href="f/k1-1.webp">
+<link rel="preload" as="image" href="f/k1-2.webp">
+<link rel="preload" as="image" href="f/k1-3.webp">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<div class="demo-serit">Bu bir <a href="../../" target="_top">E-Ticaret Lab</a> demo tasarımıdır · Görseller örnektir</div>
+
+<header class="bas" id="bas">
+  <a class="logo" href="#ust" aria-label="Podyum ana sayfa">podyum</a>
+  <nav class="menu" aria-label="Ana menü">
+    <a href="#gorunumler">Görünümler</a><a href="#gorunumler" data-filtre="kadin">Kadın</a><a href="#gorunumler" data-filtre="erkek">Erkek</a><a href="#hizmet">Kargo ve iade</a>
+  </nav>
+  <button class="sepet-btn" id="sepet-btn" type="button" aria-label="Sepeti aç">Sepet <b id="sepet-say">0</b></button>
+</header>
+
+<main id="ust">
+  <section class="pist" id="pist" aria-label="Görünüm vitrini">
+    <div class="sahne" id="sahne">
+      <div class="mankenler" id="mankenler"></div>
+      <button class="ileri" id="ileri" type="button" aria-label="Sonraki görünüm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+
+    <div class="panel" id="panel">
+      <div class="panel-ust">
+        <div>
+          <p class="sayac">Görünüm <span id="no">01</span> / <span id="adet">06</span></p>
+          <h1 id="baslik">Keten katmanlar</h1>
+        </div>
+        <div class="oklar">
+          <button type="button" id="geri-ok" aria-label="Önceki görünüm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" id="ileri-ok" aria-label="Sonraki görünüm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+
+      <div class="ray" id="ray">
+        <span class="ray-cizgi" aria-hidden="true"></span>
+        <div class="askilar" id="askilar"></div>
+      </div>
+
+      <div class="urunler" id="urunler"></div>
+
+      <div class="tamamla-kutu">
+        <button class="tamamla" id="tamamla" type="button"><span id="tamamla-yazi">Kombini tamamla</span><span id="toplam">4.470 TL</span></button>
+        <p class="eklendi-not" id="eklendi-not"><span id="not-yazi">3 parça sepete eklendi</span> · <button type="button" id="sepeti-gor">Sepeti gör</button></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="gorunumler" id="gorunumler" aria-labelledby="gor-bas">
+    <div class="bolum-bas">
+      <h2 id="gor-bas">Görünümler</h2>
+      <p>Her görünüm üç parça. Beğendiğini tek dokunuşla sepete ekle ya da parça parça seç.</p>
+    </div>
+    <div class="kartlar" id="kartlar"></div>
+  </section>
+
+  <section class="hizmet" id="hizmet" aria-label="Alışveriş bilgileri">
+    <div><h3>Ücretsiz kargo</h3><p>1.500 TL ve üzeri siparişlerde, 1–3 iş günü içinde kapında.</p></div>
+    <div><h3>30 gün iade</h3><p>Etiketi sökülmemiş ürünleri 30 gün içinde ücretsiz iade et.</p></div>
+    <div><h3>Güvenli ödeme</h3><p>Kredi kartına 6 taksit, kapıda ödeme ve havale seçenekleri.</p></div>
+  </section>
+</main>
+
+<footer class="alt">
+  <div class="alt-ust">
+    <nav aria-label="Alt menü"><a href="#gorunumler">Görünümler</a><a href="#hizmet">Kargo ve iade</a><button type="button" data-demo="İletişim">İletişim</button><button type="button" data-demo="Mağazalar">Mağazalar</button></nav>
+    <p>© 2026 podyum · Tüm hakları saklıdır</p>
+  </div>
+  <div class="alt-marka" aria-hidden="true">podyum</div>
+</footer>
+
+<div class="poset" id="poset" aria-hidden="true"><img src="f/poset.webp" alt="" width="412" height="640"><span>podyum</span></div>
+
+<div class="perde" id="perde"></div>
+<aside class="sepet" id="sepet" aria-hidden="true" aria-label="Sepet" tabindex="-1">
+  <div class="sepet-bas"><h2>Sepetin</h2><button type="button" id="sepet-kapat" aria-label="Sepeti kapat">×</button></div>
+  <ul class="sepet-liste" id="sepet-liste"></ul>
+  <p class="sepet-bos" id="sepet-bos">Sepetin şimdilik boş.</p>
+  <div class="sepet-alt">
+    <div class="ara-toplam"><span>Ara toplam</span><b id="ara-toplam">0 TL</b></div>
+    <p class="kargo-not" id="kargo-not">Ücretsiz kargoya 1.500 TL kaldı</p>
+    <button class="odeme" type="button" data-demo="Ödeme">Ödemeye geç</button>
+  </div>
+</aside>
+<div class="bildirim" id="bildirim" role="status" aria-live="polite"></div>
+
+<script src="podyum.js?v=1"></script>
+</body>
+</html>
