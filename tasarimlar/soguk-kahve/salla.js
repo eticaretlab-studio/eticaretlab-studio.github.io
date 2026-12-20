@@ -332,7 +332,8 @@ $("#bulten-form").addEventListener("submit", e => {
    ================================================================= */
 const Damla = (() => {
   const svg = $("#damla"), yol = $("#damla-yol"), isik = $("#damla-isik"), golgeYol = $("#damla-golge");
-  let W = 0, D = [], t = 0, uz = 1, hedef = 1;
+  /* gen: salınım genliği. Kullanıcı bir süre dokunmayınca damlalar yavaşça durulur (0), döngü uyur */
+  let W = 0, D = [], t = 0, uz = 1, hedef = 1, gen = 1;
   const B = 5;
   function kur() {
     W = document.documentElement.clientWidth;
@@ -355,10 +356,10 @@ const Damla = (() => {
   function ciz() {
     let d = `M-4 -2 L${W + 4} -2 L${W + 4} ${B}`, h = "";
     for (const q of D) {
-      const L = q.L * uz * (.84 + .16 * Math.sin(t * q.f + q.ph)) + 4;
+      const L = q.L * uz * (.84 + .16 * gen * Math.sin(t * q.f + q.ph)) + 4;
       const w = q.w, fl = w * .5, rb = Math.min(w * .44, L * .5), n = Math.min(w * .29, rb * .82);
       const yc = B + L - rb, yn = B + (yc - B) * .42;
-      const wob = Math.sin(t * q.f * 1.6 + q.ph * 2) * w * .09, bx = q.x + wob, x = q.x;
+      const wob = gen * Math.sin(t * q.f * 1.6 + q.ph * 2) * w * .09, bx = q.x + wob, x = q.x;
       d += ` L${f1(x + w / 2 + fl)} ${B} C${f1(x + n + fl * .4)} ${B} ${f1(x + n)} ${f1(B + (yn - B) * .35)} ${f1(x + n + wob * .3)} ${f1(yn)}`
         + ` C${f1(x + n + wob * .6)} ${f1(yc - rb * .9)} ${f1(bx + rb)} ${f1(yc - rb * .75)} ${f1(bx + rb)} ${f1(yc)}`
         + ` C${f1(bx + rb)} ${f1(yc + rb * .56)} ${f1(bx + rb * .56)} ${f1(yc + rb)} ${f1(bx)} ${f1(yc + rb)}`
@@ -376,7 +377,17 @@ const Damla = (() => {
   return {
     kur,
     hedefle(v) { hedef = v; },
-    tik(dt) { t += dt; uz += (hedef - uz) * Math.min(1, dt * 2.5); ciz(); },
+    /* true dönerse bir sonraki karede de çizilmeli */
+    tik(dt, etkin) {
+      const g = etkin ? 1 : 0;
+      gen += (g - gen) * Math.min(1, dt * 2.2);
+      if (Math.abs(g - gen) < .002) gen = g;
+      uz += (hedef - uz) * Math.min(1, dt * 2.5);
+      if (Math.abs(hedef - uz) < 5e-4) uz = hedef;
+      if (gen > 0) t += dt;
+      ciz();
+      return gen > 0 || uz !== hedef;
+    },
     sabit() { uz = hedef; ciz(); },
   };
 })();
@@ -396,6 +407,8 @@ const Sahne = (() => {
   let W = 1, H = 1, S = 1, X = 0, Y = 0, mobil = false, basY = 64;
   const KN = { l: .24, r: 0, t: 0, b: 0 }; /* kenar yumuşatma oranları */
   let P = 0, Pt = 0, T = 0, aktif = 0, gorunur = true, cizilen = 0, statikKare = 0;
+  /* kg: kartların süzülme genliği (boşta durulur); uyandir: uyuyan çizim döngüsünü başlatır */
+  let kg = 1, uyandir = () => {};
   const fare = { x: 0, y: 0, tx: 0, ty: 0 };
 
   /* ---- kaydırma ilerlemesi <-> kare ---- */
@@ -417,7 +430,7 @@ const Sahne = (() => {
   }
 
   /* ---- yükleme: önce ilk kare, sonra her 4. kare, sonra aradakiler ---- */
-  const img = new Array(N + 1), durum = new Uint8Array(N + 1); /* 0 bekliyor, 1 iniyor, 2 hazır, 3 hata */
+  const durum = new Uint8Array(N + 1); /* 0 bekliyor, 1 iniyor, 2 hazır, 3 hata */
   let kuyruk = [], calisan = 0, esz = 0, basladi = false, yuklu = 0;
   const tasarruf = !!(navigator.connection && navigator.connection.saveData);
   function sira() {
@@ -429,18 +442,52 @@ const Sahne = (() => {
     if (!tasarruf) for (let i = 2; i <= N; i += 2) s.push(i);
     return s;
   }
+  /* Bellek: kareler sıkıştırılmış (webp blob) tutulur, yalnızca çizilecek
+     birkaç kare açılır. 349 açık kare ~900 MB eder ve iPhone'da sekmeyi çökertir. */
+  const blob = new Array(N + 1);
+  const acik = new Map(); /* kare -> açılmış görüntü (en çok ACIK_EN adet) */
+  const ACIK_EN = 14;
+  let acilan = 0, istenen = 0;
+  const bitmapVar = typeof createImageBitmap === "function";
+  function ac(i) {
+    if (bitmapVar) return createImageBitmap(blob[i]);
+    return new Promise((tamam, hata) => {
+      const im = new Image(), u = URL.createObjectURL(blob[i]);
+      im.onload = () => { URL.revokeObjectURL(u); tamam(im); };
+      im.onerror = e => { URL.revokeObjectURL(u); hata(e); };
+      im.src = u;
+    });
+  }
+  function birak(i) {
+    const b = acik.get(i);
+    if (b && b.close) b.close();
+    acik.delete(i);
+  }
+  function acKare(i) {
+    if (acik.has(i) || durum[i] !== 2 || acilan >= 2) return;
+    acilan++;
+    acik.set(i, null);
+    ac(i).then(b => {
+      acilan--;
+      if (!acik.has(i)) { if (b.close) b.close(); return; }
+      acik.delete(i); acik.set(i, b);
+      if (i === 1 && !kucukHazir) { kucukYap(b); zeminCiz(cizilen || 1); }
+      while (acik.size > ACIK_EN) {
+        const eski = acik.keys().next().value;
+        if (eski === istenen) { const v = acik.get(eski); acik.delete(eski); acik.set(eski, v); continue; }
+        birak(eski);
+      }
+      if (istenen) { const k = istenen; cizilen = cizilen === k ? 0 : cizilen; ciz(k); }
+    }, () => { acilan--; acik.delete(i); });
+  }
   function indir(i) {
     durum[i] = 1; calisan++;
-    const im = new Image();
-    im.decoding = "async";
-    const bitti = ok => {
+    const bitti = b => {
       calisan--;
-      if (ok) { img[i] = im; durum[i] = 2; yuklu++; geldi(i); } else durum[i] = 3;
+      if (b) { blob[i] = b; durum[i] = 2; yuklu++; geldi(i); } else durum[i] = 3;
       pompala();
     };
-    im.onload = () => (im.decode ? im.decode() : Promise.resolve()).then(() => bitti(true), () => bitti(true));
-    im.onerror = () => bitti(false);
-    im.src = yol(i);
+    fetch(yol(i)).then(r => (r.ok ? r.blob() : null)).then(bitti, () => bitti(null));
   }
   function pompala() {
     if (!basladi) return;
@@ -467,8 +514,10 @@ const Sahne = (() => {
     pompala();
   }
   function geldi(i) {
-    if (i === 1) { zeminCiz(cizilen || 1); if (!AZ) setTimeout(basla, 0); }
+    if (i === 1) { acKare(1); if (!AZ) setTimeout(basla, 0); }
     if (AZ) statik(true);
+    /* döngü uyurken, gösterilenden daha yakın bir kare indiyse bir kez çiz */
+    else if (gorunur) { const h = Math.round(kareOf(P)); if (Math.abs(i - h) < Math.abs(cizilen - h)) uyandir(); }
   }
 
   /* ---- çizim ---- */
@@ -483,10 +532,28 @@ const Sahne = (() => {
   }
   function ciz(f) {
     const i = enYakin(f);
-    if (!i || i === cizilen) return;
+    if (!i) return;
+    istenen = i;
+    if (i === cizilen) return;
+    const b = acik.get(i);
+    if (!b) {
+      acKare(i);
+      /* açılana kadar elde açık olan en yakın kare gösterilir */
+      let en = 0, ed = 1e9;
+      for (const [k, v] of acik) if (v && Math.abs(k - i) < ed) { ed = Math.abs(k - i); en = k; }
+      if (!en || en === cizilen || ed > 6) return;
+      cizilen = en;
+      c.imageSmoothingQuality = "high";
+      c.drawImage(acik.get(en), 0, 0, cv.width, cv.height);
+      if (!cv.classList.contains("hazir")) cv.classList.add("hazir");
+      zeminCiz(en);
+      return;
+    }
     cizilen = i;
     c.imageSmoothingQuality = "high";
-    c.drawImage(img[i], 0, 0, cv.width, cv.height);
+    c.drawImage(b, 0, 0, cv.width, cv.height);
+    /* kaydırma yönündeki sonraki kareleri önceden aç */
+    for (const d of [1, -1, 2, 3]) { const j = i + d; if (j >= 1 && j <= N) acKare(j); }
     if (!cv.classList.contains("hazir")) cv.classList.add("hazir");
     zeminCiz(i);
   }
@@ -496,14 +563,14 @@ const Sahne = (() => {
   let kucukHazir = false;
   /* kenarı bir piksel tekrarlanmış küçük kopya: uzatılan kenar şeritleri
      örneklenirken komşu pikselden renk sızmasın */
-  function kucukYap() {
+  function kucukYap(ilk) {
     const ara = document.createElement("canvas"), ac = ara.getContext("2d");
     const ic = document.createElement("canvas"), icc = ic.getContext("2d"), kc = kucuk.getContext("2d");
     ara.width = ara.height = 160;
     ic.width = ic.height = ZK;
     kucuk.width = kucuk.height = ZK + 2;
     ac.imageSmoothingQuality = icc.imageSmoothingQuality = "high";
-    ac.drawImage(img[1], 0, 0, KAYNAK, KAYNAK, 0, 0, 160, 160);
+    ac.drawImage(ilk, 0, 0, KAYNAK, KAYNAK, 0, 0, 160, 160);
     icc.drawImage(ara, 0, 0, 160, 160, 0, 0, ZK, ZK);
     kc.imageSmoothingEnabled = false;
     kc.drawImage(ic, 1, 1);
@@ -517,8 +584,7 @@ const Sahne = (() => {
      saydamlaştığı bantlarda kenar rengi içeri doğru azalarak bindirilir.
      Böylece video zemine karışırken altında hep aynı duvar rengi kalır. */
   function zeminCiz(f) {
-    if (!img[1]) return;
-    if (!kucukHazir) kucukYap();
+    if (!kucukHazir) return;
     const im = kucuk, zw = zemin.width, zh = zemin.height, kx = zw / W, ky = zh / H, M = ZK;
     const x = Math.round(X * kx), y = Math.round((Y + (ufuk(f) - UFUK[0][1]) / KAYNAK * S) * ky);
     const s = Math.round(S * kx), sy = Math.round(S * ky), sag = x + s, alt = y + sy;
@@ -570,6 +636,7 @@ const Sahne = (() => {
     basY = parseFloat(getComputedStyle(yapis).top) || 0;
     zeminCiz(1);
     kartYerles();
+    uyandir(); /* tuval boyutu değişince temizlenir: uyuyan döngü yeniden çizsin */
   }
 
   /* ---- malzeme kartları (karelerde 170–240 arası, shaker'ın çevresinde) ---- */
@@ -594,9 +661,9 @@ const Sahne = (() => {
     kartlar.forEach((el, i) => {
       const k = KART[i], it = E.o(clamp((f - k.gir) / 16, 0, 1)), ot = E.i(clamp((f - k.cik) / 12, 0, 1)), op = it * (1 - ot);
       if (op <= .002) { if (el._g) { el.style.opacity = "0"; el.style.visibility = "hidden"; el._g = false; } return; }
-      const fl = AZ ? 0 : Math.sin(T * 1.1 + i * 2.1) * 5, par = (f - 205) / 70 * -.05 * S * k.d;
+      const fl = AZ ? 0 : kg * Math.sin(T * 1.1 + i * 2.1) * 5, par = (f - 205) / 70 * -.05 * S * k.d;
       const tx = (1 - it) * k.dx + fare.x * 10 * k.d, ty = (1 - it) * k.dy - ot * 90 + par + fl + fare.y * 6 * k.d;
-      const r = lerp(k.r0, k.r1, it) + ot * (i - 1) * 10 + (AZ ? 0 : Math.sin(T * .8 + i) * 1.2), s = .8 + .2 * it;
+      const r = lerp(k.r0, k.r1, it) + ot * (i - 1) * 10 + (AZ ? 0 : kg * Math.sin(T * .8 + i) * 1.2), s = .8 + .2 * it;
       el.style.transform = `translate3d(${f1(tx)}px,${f1(ty)}px,0) rotate(${f1(r)}deg) scale(${s.toFixed(3)})`;
       el.style.opacity = op.toFixed(3);
       el.style.visibility = "visible";
@@ -645,9 +712,10 @@ const Sahne = (() => {
     const r = alan.getBoundingClientRect();
     fare.tx = clamp(((e.clientX - r.left) / r.width - .5) * 2, -1, 1);
     fare.ty = clamp(((e.clientY - r.top) / r.height - .5) * 2, -1, 1);
+    uyandir();
   });
-  alan.addEventListener("pointerleave", () => { fare.tx = 0; fare.ty = 0; });
-  new IntersectionObserver(es => es.forEach(e => { gorunur = e.isIntersecting; }), { rootMargin: "60px" }).observe(kap);
+  alan.addEventListener("pointerleave", () => { fare.tx = 0; fare.ty = 0; uyandir(); });
+  new IntersectionObserver(es => es.forEach(e => { gorunur = e.isIntersecting; if (gorunur) uyandir(); }), { rootMargin: "60px" }).observe(kap);
 
   /* ilk kare hemen; geri kalanı sayfa yüklendikten sonra */
   kuyruk = sira();
@@ -657,19 +725,29 @@ const Sahne = (() => {
 
   return {
     boyut, olc, statik,
-    tik(dt) {
+    uyandirici(fn) { uyandir = fn; },
+    /* true dönerse bir sonraki karede de çizilmeli: kaydırma oturana, fare izi
+       durulana ve kartlar dinlenene kadar; sonra döngü uyur */
+    tik(dt, etkin) {
       const k = 1 - Math.pow(.0009, dt);
       P += (Pt - P) * k;
       if (Math.abs(Pt - P) < 1e-5) P = Pt;
-      T += dt;
+      const g = etkin ? 1 : 0;
+      kg += (g - kg) * Math.min(1, dt * 2.2);
+      if (Math.abs(g - kg) < .002) kg = g;
+      if (kg > 0) T += dt;
       fare.x += (fare.tx - fare.x) * Math.min(1, dt * 4);
       fare.y += (fare.ty - fare.y) * Math.min(1, dt * 4);
+      if (Math.abs(fare.tx - fare.x) < 1e-3) fare.x = fare.tx;
+      if (Math.abs(fare.ty - fare.y) < 1e-3) fare.y = fare.ty;
+      if (!gorunur) { P = Pt; metinGuncelle(P); return false; }
       metinGuncelle(P);
-      if (!gorunur) return;
       const fk = kareOf(P), f = Math.round(fk);
       if (!durum[f]) oncele(f);
       ciz(f);
       kartGuncelle(fk);
+      const kartVar = kartlar.some(el => el._g);
+      return P !== Pt || fare.x !== fare.tx || fare.y !== fare.ty || (kartVar && (kg > 0 || g > 0));
     },
     /* galeri görselleri ve testler için */
     test: {
@@ -711,14 +789,24 @@ if (AZ) {
     requestAnimationFrame(() => { bek = false; Sahne.statik(false); Damla.sabit(); });
   }, { passive: true });
 } else {
-  let son = performance.now();
+  /* Tek çizim döngüsü; yalnızca bir şey hareket ederken döner. Kullanıcı
+     ETKIN_MS boyunca dokunmazsa damla ve kart salınımı yumuşakça durulur ve
+     döngü uyur (iPhone'da pil ve ısınma). Kaydırma, imleç, dokunma uyandırır. */
+  const ETKIN_MS = 2500;
+  let son = 0, id = 0, sonEtk = performance.now();
   const dongu = now => {
-    const dt = Math.min(.05, Math.max(0, (now - son) / 1000));
+    id = 0;
+    const dt = son ? Math.min(.05, Math.max(0, (now - son) / 1000)) : 1 / 60;
     son = now;
-    Damla.tik(dt);
-    Sahne.tik(dt);
-    requestAnimationFrame(dongu);
+    const etkin = !document.hidden && now - sonEtk < ETKIN_MS;
+    const a = Damla.tik(dt, etkin), b = Sahne.tik(dt, etkin);
+    if (a || b) id = requestAnimationFrame(dongu); else son = 0;
   };
-  requestAnimationFrame(dongu);
+  const uyandir = () => { if (!id) id = requestAnimationFrame(dongu); };
+  const etkinlik = () => { sonEtk = performance.now(); uyandir(); };
+  for (const o of ["scroll", "wheel", "pointermove", "pointerdown", "touchstart", "keydown", "resize"]) addEventListener(o, etkinlik, { passive: true });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) etkinlik(); });
+  Sahne.uyandirici(uyandir);
+  uyandir();
 }
 })();

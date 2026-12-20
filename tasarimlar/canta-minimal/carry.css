@@ -22,8 +22,8 @@ section[id]{scroll-margin-top:52px}
 .nav a:hover:after{transform:none}
 .marka{font-weight:500;font-size:19px;letter-spacing:.42em;text-transform:uppercase;padding-left:.42em;line-height:1}
 .sag{display:flex;justify-content:flex-end;gap:26px}
-.sag button{padding:4px 0}
-.menu-btn{display:none;justify-self:start;padding:6px 0}
+.sag button{padding:12px 0;margin:-8px 0}
+.menu-btn{display:none;justify-self:start;padding:12px 0;margin:-6px 0}
 #sepet-btn.zipla{animation:zipla .5s var(--e)}
 @keyframes zipla{40%{opacity:.35}}
 
@@ -58,13 +58,15 @@ section[id]{scroll-margin-top:52px}
 .raf-pist{position:relative;margin-top:64px;padding-top:6px;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none}
 .raf-pist:focus-visible{outline:1px solid var(--yazi);outline-offset:-1px}
 .raf-pist.tut{cursor:grabbing}
-.ray{position:relative;display:flex;align-items:flex-start;gap:var(--gap);width:max-content;padding:0 var(--pad) 10px;will-change:transform}
+.ray{position:relative;display:flex;align-items:flex-start;gap:var(--gap);width:max-content;padding:0 var(--pad) 10px}
 .cubuk{position:absolute;top:0;left:calc(var(--pad) * .45);right:calc(var(--pad) * .45);height:2px;background:#3A2C23;border-radius:2px}
 .cubuk:before,.cubuk:after{content:"";position:absolute;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#3A2C23}
 .cubuk:before{left:-4px}.cubuk:after{right:-4px}
 .aski{position:relative;flex:none;width:var(--kw);text-align:center}
 .kanca{position:absolute;left:50%;top:-2px;width:14px;height:26px;margin-left:-7px;overflow:visible;fill:none;stroke:var(--pirinc);stroke-width:1.5;stroke-linecap:round}
-.sarkac{position:relative;margin-top:22px;transform-origin:50% 0;will-change:transform}
+.sarkac{position:relative;margin-top:22px;transform-origin:50% 0}
+/* Katman ipucu yalnızca raf ekrandayken (iOS bellek) */
+.raf.canli .ray,.raf.canli .sarkac{will-change:transform}
 .kayis{display:block;overflow:visible;pointer-events:none}
 .kayis path{fill:none;stroke:var(--kayis);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .kayis circle{fill:none;stroke:var(--pirinc);stroke-width:1.5}
@@ -228,15 +230,16 @@ body.pen-acik .urun-pen{transform:translate(-50%,-50%);opacity:1;pointer-events:
 .flip-uc{position:fixed;z-index:70;object-fit:cover;pointer-events:none;transition:left .6s var(--e),top .6s var(--e),width .6s var(--e),height .6s var(--e),opacity .25s}
 
 /* SEPET */
-.cekmece{position:fixed;top:0;right:0;bottom:0;z-index:62;display:flex;flex-direction:column;width:min(420px,100vw);background:var(--zemin);transform:translateX(100%);transition:transform .55s var(--e)}
-body.sepet-acik .cekmece{transform:none}
+.cekmece{position:fixed;top:0;right:0;bottom:0;z-index:62;display:flex;flex-direction:column;width:min(420px,100vw);background:var(--zemin);transform:translateX(100%);visibility:hidden;transition:transform .55s var(--e),visibility 0s .55s}
+body.sepet-acik .cekmece{transform:none;visibility:visible;transition:transform .55s var(--e),visibility 0s}
 .ck-bas{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--cizgi)}
 .ck-bas h3{font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
-.kapat{font-size:12px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:1px}
+.kapat{font-size:12px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:1px;position:relative}
+.kapat:after{content:"";position:absolute;inset:-12px -8px}
 .ck-kargo{padding:16px 24px 18px;font-size:13px;border-bottom:1px solid var(--cizgi)}
 .ck-kargo .c{height:2px;background:var(--cizgi);margin-top:10px}
 .ck-kargo .c i{display:block;height:100%;background:var(--yazi);transition:width .7s var(--e)}
-.ck-liste{flex:1;overflow:auto;padding:0 24px}
+.ck-liste{flex:1;overflow:auto;overscroll-behavior:contain;padding:0 24px}
 .ck-k{display:grid;grid-template-columns:72px 1fr auto;gap:14px;padding:18px 0;border-bottom:1px solid var(--cizgi);font-size:13px}
 .ck-k .r{width:72px;aspect-ratio:4/5;overflow:hidden;background:var(--kart)}
 .ck-k .r img{width:100%;height:100%;object-fit:cover}
@@ -319,6 +322,12 @@ body.sepet-acik .bildirim{bottom:112px}
   .up-b{overflow:visible;padding:26px 16px 30px}
   .up-b h3{font-size:21px;margin-right:0}
   .kapat-x{top:10px;right:10px;background:var(--zemin);border-radius:50%}
+}
+/* Kısa ekranlarda (yatay telefon) sepet listesi ezilmesin: çekmecenin tamamı kayar */
+@media (max-height:720px){
+  .cekmece{overflow-y:auto;overscroll-behavior:contain}
+  .cekmece>*{flex-shrink:0}
+  .ck-liste{flex:1 0 auto;overflow:visible}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

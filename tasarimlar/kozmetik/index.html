@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#FBF8F3">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="lumen.css?v=2">
+<link rel="stylesheet" href="lumen.css?v=3">
 </head>
 <body>
 <div class="demo-serit">Bu bir <a href="../../" target="_top">E-Ticaret Lab</a> demo tasarımıdır · Görseller örnektir</div>
@@ -36,12 +36,12 @@
   <div class="isik-sag">
     <div class="kemer" id="kemer">
       <img src="f/m3.webp" alt="Yüzüne damlalıkla serum uygulayan kadın">
-      <div class="mercek" id="mercek"><img src="f/m3.webp" alt=""></div>
+      <div class="mercek" id="mercek"><img data-src="f/m3.webp" alt=""></div>
       <button class="isaret" data-urun="cvit" style="left:43%;top:46%" aria-label="C Vitamini %15 Serum"><span class="et">Tek damla · C Vitamini %15</span></button>
       <span class="dm kemer-ipucu">İmleci gezdir · dokuya dokun</span>
     </div>
     <div class="one-cikan cam-yuzey" id="one-cikan" data-urun="cvit">
-      <img src="f/p7.webp" alt="">
+      <img src="f/kk/p7.webp" alt="">
       <div><span class="dm">Ayın serumu</span><b>C Vitamini %15 Serum</b><small id="oc-fiyat"></small></div>
       <button class="oc-ekle" id="oc-ekle" aria-label="Sepete ekle">+</button>
     </div>
@@ -105,7 +105,7 @@
     <div class="uyarilar" id="uyarilar" aria-live="polite"></div>
     <div class="rt-alt">
       <div class="tepsi cam-yuzey">
-        <div class="tepsi-bas"><span class="dm">Ürün rafı · sürükle ya da dokun</span><div class="rt-foto" id="rt-foto"><img src="f/m13.webp" alt="" class="on"><img src="f/m14.webp" alt=""></div></div>
+        <div class="tepsi-bas"><span class="dm">Ürün rafı · sürükle ya da dokun</span><div class="rt-foto" id="rt-foto"><img src="f/kk/m13.webp" alt="" class="on"><img src="f/kk/m14.webp" alt=""></div></div>
         <div class="tepsi-izgara" id="tepsi"></div>
       </div>
       <aside class="rt-ozet cam-yuzey" id="rt-ozet"></aside>
@@ -127,10 +127,10 @@
   <div class="bb"><span class="dm">Doku</span><h2>Işıltıyı<br><em>kaydırarak gör.</em></h2><p>Çizgiyi sürükle: aynı fotoğraf, nemli bir parıltıyla. Sağda üç dokunun hissini keşfet.</p></div>
   <div class="dk-levha">
     <div class="karsilastir" id="karsilastir" role="slider" tabindex="0" aria-label="Uygulamadan önce ve sonra karşılaştırması" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-      <img class="dk-once" src="f/m5.webp" alt="Çilli cilt yakın çekim">
+      <img class="dk-once" src="f/m5.webp" alt="Çilli cilt yakın çekim" loading="lazy" decoding="async">
       <div class="dk-sonra">
-        <img src="f/m5.webp" alt="">
-        <img class="bloom" src="f/m5.webp" alt="">
+        <img src="f/m5.webp" alt="" loading="lazy" decoding="async">
+        <img class="bloom" src="f/m5.webp" alt="" loading="lazy" decoding="async">
         <i class="parilti" style="left:60%;top:38%;width:34%;height:15%;--d:0s"></i>
         <i class="parilti" style="left:40%;top:31%;width:16%;height:7%;--d:-1.4s"></i>
         <i class="parilti" style="left:11%;top:53%;width:12%;height:12%;--d:-2.2s"></i>
@@ -184,6 +184,6 @@
 </aside>
 <div class="bildirim" id="bildirim" role="status"></div>
 
-<script src="lumen.js?v=2"></script>
+<script src="lumen.js?v=4"></script>
 </body>
 </html>

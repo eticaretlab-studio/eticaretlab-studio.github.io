@@ -216,8 +216,8 @@ ul{list-style:none}
 .perde{position:fixed;inset:0;z-index:60;background:rgba(20,18,16,.32);opacity:0;pointer-events:none;transition:opacity .45s var(--ease)}
 body.sepet-acik .perde,body.pen-acik .perde,body.menu-acik .perde{opacity:1;pointer-events:auto}
 body.menu-acik .perde{z-index:35}
-.urun-pen{position:fixed;left:50%;top:50%;z-index:70;width:min(960px,calc(100vw - 48px));max-height:calc(100svh - 48px);display:grid;grid-template-columns:1fr 1fr;background:var(--zemin);opacity:0;pointer-events:none;transform:translate(-50%,-48%);transition:opacity .4s var(--ease),transform .6s var(--ease);overflow:hidden}
-body.pen-acik .urun-pen{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.urun-pen{position:fixed;left:50%;top:50%;z-index:70;width:min(960px,calc(100vw - 48px));max-height:calc(100svh - 48px);display:grid;grid-template-columns:1fr 1fr;background:var(--zemin);opacity:0;pointer-events:none;transform:translate(-50%,-48%);transition:opacity .4s var(--ease),transform .6s var(--ease),visibility 0s .6s;visibility:hidden;overflow:hidden}
+body.pen-acik .urun-pen{opacity:1;pointer-events:auto;transform:translate(-50%,-50%);visibility:visible;transition:opacity .4s var(--ease),transform .6s var(--ease)}
 .up-g{position:relative;min-height:min(620px,calc(100svh - 48px));background:var(--kart);overflow:hidden;cursor:zoom-in}
 .up-g img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
 .up-b{position:relative;padding:36px 36px 32px;overflow-y:auto;max-height:calc(100svh - 48px)}
@@ -256,8 +256,8 @@ body.pen-acik .urun-pen{opacity:1;pointer-events:auto;transform:translate(-50%,-
 .up-b details p{color:var(--soluk);padding-bottom:14px}
 .kapat{font-size:12px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .up-b .kapat{position:absolute;top:20px;right:22px}
-.cekmece{position:fixed;top:0;right:0;bottom:0;z-index:72;width:min(420px,100vw);background:var(--zemin);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .6s var(--ease)}
-body.sepet-acik .cekmece{transform:none}
+.cekmece{position:fixed;top:0;right:0;bottom:0;z-index:72;width:min(420px,100vw);background:var(--zemin);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .6s var(--ease),visibility 0s .6s;visibility:hidden}
+body.sepet-acik .cekmece{transform:none;visibility:visible;transition:transform .6s var(--ease)}
 .ck-bas{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 22px;border-bottom:1px solid var(--cizgi)}
 .ck-bas h3{font-size:14px;font-weight:500}
 .ck-kargo{padding:16px 22px;font-size:12px;color:var(--soluk);border-bottom:1px solid var(--cizgi)}
@@ -310,10 +310,10 @@ body.sepet-acik .cekmece{transform:none}
   .menu-btn{display:block}
   .gizli-m{display:none}
   .marka{font-size:23px}
-  .menu{position:fixed;left:0;right:0;top:var(--ust,52px);z-index:38;flex-direction:column;gap:0;padding:6px var(--pad) 18px;background:var(--zemin);border-bottom:1px solid var(--cizgi);font-size:15px;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .3s var(--ease),transform .4s var(--ease)}
+  .menu{position:absolute;left:0;right:0;top:100%;max-height:calc(100vh - var(--ust,52px));max-height:calc(100dvh - var(--ust,52px));overflow-y:auto;overscroll-behavior:contain;z-index:38;flex-direction:column;gap:0;padding:6px var(--pad) 18px;background:var(--zemin);border-bottom:1px solid var(--cizgi);font-size:15px;opacity:0;transform:translateY(-8px);pointer-events:none;visibility:hidden;transition:opacity .3s var(--ease),transform .4s var(--ease),visibility 0s .4s}
   .menu a{padding:12px 0;border-bottom:1px solid var(--cizgi)}
   .menu a:last-child{border-bottom:0}
-  body.menu-acik .menu{opacity:1;transform:none;pointer-events:auto}
+  body.menu-acik .menu{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .3s var(--ease),transform .4s var(--ease)}
   .giris{grid-template-columns:1fr;height:auto}
   .gr-yarim{aspect-ratio:4/5}
   .gr-alt{bottom:24px}
@@ -368,6 +368,7 @@ body.sepet-acik .cekmece{transform:none}
   .up-b .kapat{top:18px;right:18px}
   .ck-liste,.ck-kargo,.ck-alt{padding-left:18px;padding-right:18px}
 }
+@media (pointer:coarse){.ck-k .adet button,.ck-k .kaldir{position:relative}.renkler button:before{content:"";position:absolute;inset:-12px -6px}.ck-k .adet button:before{content:"";position:absolute;inset:-8px -4px}.ck-k .kaldir:before{content:"";position:absolute;inset:-12px -8px}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*:before,*:after{animation:none!important;transition:none!important}

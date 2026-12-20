@@ -5,6 +5,10 @@
   const mobil = () => innerWidth <= 820;
   const azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const foto = (id) => `f/${id}.webp`;
+  // Küçük görünen görseller için hafif kopyalar (f/kk 320px, f/k 640px); büyük kullanımlar f/ aslını alır
+  const fotoK = (id) => `f/kk/${id}.webp`;
+  const SS = (id, sizes) => `src="${foto(id)}" srcset="f/kk/${id}.webp 320w, f/k/${id}.webp 640w, f/${id}.webp 1000w" sizes="${sizes}"`;
+  const fareVar = matchMedia("(hover: hover)").matches; // dokunmatikte üzerine gelme görseli hiç görünmez, yüklenmez
 
   // ---------- VERİ ----------
   const TIP_AD = { temizle: "Temizleyici", tonik: "Tonik", serum: "Serum", nemlendir: "Nemlendirici", spf: "Güneş koruyucu", yag: "Yüz yağı" };
@@ -98,7 +102,7 @@
   }
   function urunuSepete(u, vi) {
     const [ml, f] = u.v[vi];
-    sepeteEkle({ key: `${u.id}-${vi}`, ad: u.ad, ml, f, img: foto(u.img) });
+    sepeteEkle({ key: `${u.id}-${vi}`, ad: u.ad, ml, f, img: fotoK(u.img) });
   }
   function sepetCiz() {
     const top = sepet.reduce((t, s) => t + s.f * s.adet, 0);
@@ -136,6 +140,7 @@
   const secBoy = {};
   const ray = $("#ray");
   $("#filtre").innerHTML = KATEGORI.map(([k, a]) => `<button role="tab" data-k="${k}" class="${k === "hepsi" ? "on" : ""}">${a}</button>`).join("");
+  const KART_S = "(max-width:820px) 68vw, (max-width:1000px) 37vw, 22vw";
   function rayCiz() {
     const liste = URUN.filter((u) => secTip === "hepsi" || u.tip === secTip);
     $$("#filtre button").forEach((b) => { b.classList.toggle("on", b.dataset.k === secTip); b.setAttribute("aria-selected", b.dataset.k === secTip); });
@@ -143,8 +148,8 @@
       const vi = secBoy[u.id] || 0;
       return `<article class="uk" data-id="${u.id}">
         <div class="uk-gorsel" data-ac>
-          <img src="${foto(u.img)}" alt="${u.ad}" loading="lazy" draggable="false">
-          <img class="ikinci" src="${foto(u.h)}" alt="" loading="lazy" draggable="false">
+          <img ${SS(u.img, KART_S)} alt="${u.ad}" loading="lazy" decoding="async" draggable="false">
+          <img class="ikinci" ${fareVar ? SS(u.h, KART_S) : `data-ss="${u.h}"`} alt="" loading="lazy" decoding="async" draggable="false">
           ${u.rz ? `<span class="et">${u.rz}</span>` : ""}
           <button class="hizli" data-ekle>Sepete ekle</button>
           <button class="arti" data-ekle aria-label="${u.ad} sepete ekle">+</button>
@@ -198,6 +203,11 @@
       if (rayKaydi) { el.classList.remove("surukle"); const k = el.firstElementChild; if (k) { const w = k.offsetWidth + 16; el.scrollTo({ left: Math.round(el.scrollLeft / w) * w, behavior: "smooth" }); } setTimeout(() => (rayKaydi = false), 50); }
     });
   }
+  ray.addEventListener("pointerover", (e) => {
+    if (e.pointerType !== "mouse") return;
+    const i = e.target.closest(".uk-gorsel")?.querySelector("img[data-ss]"); if (!i) return;
+    i.sizes = KART_S; i.srcset = `f/kk/${i.dataset.ss}.webp 320w, f/k/${i.dataset.ss}.webp 640w, f/${i.dataset.ss}.webp 1000w`; i.src = foto(i.dataset.ss); i.removeAttribute("data-ss");
+  });
   suruklenebilir(ray);
   rayCiz();
 
@@ -234,7 +244,7 @@
   }), { threshold: 0.6 }).observe(kr);
   dkAyarla(50);
   const dkU = U("ha");
-  $("#dk-urun").innerHTML = `<button class="mini-gorsel" data-urun="ha" aria-label="${dkU.ad}"><img src="${foto(dkU.img)}" alt="" loading="lazy"></button><div><b>${dkU.ad}</b><small>${dkU.v[0][0]} · ${tl(dkU.v[0][1])}</small><button class="alt-cizgi" id="dk-ekle">Sepete ekle</button></div>`;
+  $("#dk-urun").innerHTML = `<button class="mini-gorsel" data-urun="ha" aria-label="${dkU.ad}"><img src="${fotoK(dkU.img)}" alt="" loading="lazy"></button><div><b>${dkU.ad}</b><small>${dkU.v[0][0]} · ${tl(dkU.v[0][1])}</small><button class="alt-cizgi" id="dk-ekle">Sepete ekle</button></div>`;
   $("#dk-ekle").onclick = () => { urunuSepete(dkU, 0); bildir(`${dkU.ad}, ${dkU.v[0][0]} sepete eklendi`); };
 
   // ---------- İÇERİKLER ----------
@@ -275,7 +285,7 @@
     $("#set-icerik").innerHTML = `
       <h2>${s.ad}</h2>
       <p>${s.d}</p>
-      <ul class="set-liste">${s.ic.map(([id, vi]) => { const u = U(id); return `<li data-urun="${id}"><span><img src="${foto(u.img)}" alt="" loading="lazy"></span><span>${u.ad}<small>${TIP_AD[u.tip]} · ${u.v[vi][0]}</small></span><span class="sf">${tl(u.v[vi][1])}</span></li>`; }).join("")}</ul>
+      <ul class="set-liste">${s.ic.map(([id, vi]) => { const u = U(id); return `<li data-urun="${id}"><span><img src="${fotoK(u.img)}" alt="" loading="lazy"></span><span>${u.ad}<small>${TIP_AD[u.tip]} · ${u.v[vi][0]}</small></span><span class="sf">${tl(u.v[vi][1])}</span></li>`; }).join("")}</ul>
       <div class="set-fiyat"><span>${s.ic.length} ürün</span><span><s>${tl(setToplam(s))}</s><b>${tl(setFiyat(s))}</b></span></div>
       <button class="btn" id="set-ekle">Seti sepete ekle</button>
       <p class="set-not">Sette %15 avantaj · Ücretsiz kargo · 30 gün içinde ücretsiz iade</p>`;
@@ -284,14 +294,14 @@
   $("#set-icerik").addEventListener("click", (e) => {
     if (!e.target.closest("#set-ekle")) return;
     const s = SETLER[secSet];
-    sepeteEkle({ key: "set-" + s.id, ad: `Lumen ${s.ad}`, ml: s.ic.map(([id]) => U(id).ad.split(" ")[0]).join(", ") + ` · ${s.ic.length} ürün`, f: setFiyat(s), img: foto(U(s.ic[2][0]).img) });
+    sepeteEkle({ key: "set-" + s.id, ad: `Lumen ${s.ad}`, ml: s.ic.map(([id]) => U(id).ad.split(" ")[0]).join(", ") + ` · ${s.ic.length} ürün`, f: setFiyat(s), img: fotoK(U(s.ic[2][0]).img) });
     sepetAc();
   });
   setCiz();
 
   // ---------- CİLT GÜNLÜĞÜ ----------
   const gRay = $("#gunluk-ray");
-  gRay.innerHTML = GUNLUK.map((g) => `<article class="yorum"><div class="yorum-foto"><img src="${foto(g.img)}" alt="${g.ad.split(",")[0]}" loading="lazy" draggable="false"></div><blockquote>“${g.s}”</blockquote><footer><span>${g.ad} · ${g.tip}</span><button data-urun="${g.u}">${U(g.u).ad}</button></footer></article>`).join("");
+  gRay.innerHTML = GUNLUK.map((g) => `<article class="yorum"><div class="yorum-foto"><img ${SS(g.img, "(max-width:820px) 78vw, 27vw")} alt="${g.ad.split(",")[0]}" loading="lazy" decoding="async" draggable="false"></div><blockquote>“${g.s}”</blockquote><footer><span>${g.ad} · ${g.tip}</span><button data-urun="${g.u}">${U(g.u).ad}</button></footer></article>`).join("");
   suruklenebilir(gRay);
 
   // ---------- ÜRÜN PENCERESİ ----------

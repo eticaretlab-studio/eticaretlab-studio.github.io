@@ -132,7 +132,12 @@
   };
 
   // ---------- YARDIMCILAR ----------
-  const img = (v, cls = "", alt = "") => `<img class="zg ${cls}" src="f/${v.i}.webp" alt="${alt}" loading="lazy" draggable="false" style="object-position:${v.p || "50% 50%"};transform-origin:${v.p || "50% 50%"};--z:${v.z || 1}">`;
+  // Küçük görünen görseller için hafif kopyalar (f/kk 320px, f/k 640px); yakınlaştırma (--z) oranında daha büyüğü seçilir
+  const ssK = (i) => `f/kk/${i}.webp 320w, f/k/${i}.webp 640w, f/${i}.webp ${i[0] === "r" ? 1400 : 1000}w`;
+  const KART_S = (z = 1) => `(max-width:820px) ${Math.round(48 * z)}vw, (max-width:1100px) ${Math.round(23 * z)}vw, ${Math.round(320 * z)}px`;
+  const PT_S = (z = 1) => `(max-width:820px) ${Math.round(55 * z)}vw, ${Math.round(340 * z)}px`;
+  const KUCUK_S = (z = 1) => `${Math.round(72 * z)}px`;
+  const img = (v, cls = "", alt = "", sz = null) => `<img class="zg ${cls}" src="f/${v.i}.webp"${sz ? ` srcset="${ssK(v.i)}" sizes="${sz(v.z || 1)}" decoding="async"` : ""} alt="${alt}" loading="lazy" draggable="false" style="object-position:${v.p || "50% 50%"};transform-origin:${v.p || "50% 50%"};--z:${v.z || 1}">`;
   const kirp = (src, x, y, z = 3, cA = 1, iA = 1.5) => {
     const zy = (z * cA) / iA;
     const p = Math.max(0, Math.min(100, (((x / 100) * z - 0.5) / (z - 1)) * 100));
@@ -241,7 +246,7 @@
   const odaSi = (j) => odaSec[odaKey(j)] ?? ODA[odaI].p[j].v ?? 0;
   const odaFiyat = (j) => { const p = ODA[odaI].p[j]; return p.f + OLCU[p.o][odaSi(j)].d; };
   const odaKirp = (j, cA = 1) => { const o = ODA[odaI], p = o.p[j]; return kirp(`f/${o.img}.webp`, p.x, p.y, p.z || 3, cA); };
-  $("#oda-sekme").innerHTML = ODA.map((o, i) => `<button role="tab" data-i="${i}" aria-selected="${i === 0}"><i style="background-image:url(f/${o.img}.webp)"></i>${o.ad}</button>`).join("");
+  $("#oda-sekme").innerHTML = ODA.map((o, i) => `<button role="tab" data-i="${i}" aria-selected="${i === 0}"><i style="background-image:url(f/kk/${o.img}.webp)"></i>${o.ad}</button>`).join("");
   $("#oda-sahne").insertAdjacentHTML("afterbegin", ODA.map((o, i) => `<img src="f/${o.img}.webp" alt="${o.ad}" data-i="${i}" draggable="false"${i ? ' loading="lazy"' : ""}>`).join(""));
   function odaGit(i) {
     odaI = i; odaKartKapat();
@@ -330,14 +335,14 @@
   // ---------- 2. KOLEKSİYON ----------
   let filtre = "Tümü";
   const renkSec = {};
-  const EDIT = `<a class="uk-edit" href="#oda"><img src="f/r8.webp" alt="Beyaz kapitone yastıklı yatak" loading="lazy" draggable="false"><div><span class="etiket">Oda seti · %10</span><h3>Odanın tamamı <em>tek dokunuşta sepette.</em></h3><span class="ok">Odaları gez →</span></div></a>`;
+  const EDIT = `<a class="uk-edit" href="#oda"><img src="f/r8.webp" srcset="${ssK("r8")}" sizes="(max-width:820px) 94vw, (max-width:1100px) 47vw, 660px" alt="Beyaz kapitone yastıklı yatak" loading="lazy" decoding="async" draggable="false"><div><span class="etiket">Oda seti · %10</span><h3>Odanın tamamı <em>tek dokunuşta sepette.</em></h3><span class="ok">Odaları gez →</span></div></a>`;
   function filtreCiz() {
     $("#filtre").innerHTML = KATLAR.map((k) => `<button role="tab" data-k="${k}" class="${k === filtre ? "on" : ""}" aria-selected="${k === filtre}">${k}<sup>${k === "Tümü" ? URUN.length : URUN.filter((u) => u.kat === k).length}</sup></button>`).join("");
   }
   function kartHTML(u, i) {
     const ri = renkSec[u.id] || 0, v = u.r[ri], O = OLCU[u.o], vo = O[u.v];
     return `<article class="uk" data-id="${u.id}" style="animation-delay:${(i % 4) * 90}ms">
-      <div class="uk-g">${img(v, "", u.ad)}${u.ind ? `<span class="rz ind">%${u.ind} indirim</span>` : u.rz ? `<span class="rz">${u.rz}</span>` : ""}
+      <div class="uk-g">${img(v, "", u.ad, KART_S)}${u.ind ? `<span class="rz ind">%${u.ind} indirim</span>` : u.rz ? `<span class="rz">${u.rz}</span>` : ""}
         <button class="uk-hizli" data-hizli aria-label="${u.ad} hızlı ekle">${ARTI}<span>Hızlı ekle · ${vo.ad}</span></button></div>
       <div class="uk-b"><div><span class="etiket">${u.kat} · <span data-rad>${v.ad}</span></span><b>${u.ad}</b></div><span class="f">${tl(fiyat(u, u.v))}${u.ind ? `<s>${tl(eski(u, u.v))}</s>` : ""}</span></div>
       <div class="renkler">${u.r.length > 1 ? u.r.map((r, j) => `<button data-ri="${j}" class="${j === ri ? "on" : ""}" style="background:${r.k}" aria-label="${r.ad}"></button>`).join("") : `<span style="background:${v.k}" title="${v.ad}"></span>`}</div>
@@ -369,13 +374,14 @@
       im.onload = bitti;
       Object.assign(im.style, { objectPosition: v.p || "50% 50%", transformOrigin: v.p || "50% 50%" });
       im.style.setProperty("--z", v.z || 1);
+      if (im.srcset) { im.sizes = KART_S(v.z || 1); im.srcset = ssK(v.i); }
       im.src = `f/${v.i}.webp`;
       if (im.complete) setTimeout(bitti, 30);
     }, 260);
   }
   function hizliEkle(u, ri, kaynak) {
     const v = u.r[ri], O = OLCU[u.o];
-    sepeteEkle({ key: `${u.id}-${ri}-${u.v}`, ad: u.ad, not: `${etiket(O[u.v])} · ${v.ad}`, f: fiyat(u, u.v), liste: fiyat(u, u.v), th: img(v) }, kaynak);
+    sepeteEkle({ key: `${u.id}-${ri}-${u.v}`, ad: u.ad, not: `${etiket(O[u.v])} · ${v.ad}`, f: fiyat(u, u.v), liste: fiyat(u, u.v), th: img(v, "", "", KUCUK_S) }, kaynak);
     bildir(`${u.ad} · ${O[u.v].ad} sepette`);
   }
   $("#izgara").addEventListener("click", (e) => {
@@ -448,7 +454,7 @@
     }
     if (e.target.closest("[data-pekle]")) {
       const u = pm.u, v = u.r[pm.r], O = OLCU[u.o];
-      sepeteEkle({ key: `${u.id}-${pm.r}-${pm.o}`, ad: u.ad, not: `${etiket(O[pm.o])} · ${v.ad}`, f: fiyat(u, pm.o), liste: fiyat(u, pm.o), th: img(v), adet: pm.adet }, $(".up-g img"));
+      sepeteEkle({ key: `${u.id}-${pm.r}-${pm.o}`, ad: u.ad, not: `${etiket(O[pm.o])} · ${v.ad}`, f: fiyat(u, pm.o), liste: fiyat(u, pm.o), th: img(v, "", "", KUCUK_S), adet: pm.adet }, $(".up-g img"));
       setTimeout(() => { penKapat(); sepetAc(); }, 520);
     }
   });
@@ -617,7 +623,7 @@
     const ciz = () => {
       pano.classList.remove("cik");
       pano.innerHTML = `<span class="pn-etiket etiket">${rnGrup === "duvar" ? "Duvar" : "Koltuk"} · ${r.ad} · ${r.kod}</span>
-        ${sonuc.sec.map((a, i) => { const v = a.u.r[a.vi]; return `<figure class="pt pt${i + 1}" style="--d:${i * 150}ms"><div class="pt-g" data-pac="${i}" style="cursor:pointer">${img(v, "", a.u.ad)}</div><figcaption><span><b>${a.u.ad}</b><small>${v.ad} · ${tl(fiyat(a.u, a.u.v))}</small></span><button data-pekle2="${i}" aria-label="${a.u.ad} sepete ekle">${ARTI}</button></figcaption></figure>`; }).join("")}
+        ${sonuc.sec.map((a, i) => { const v = a.u.r[a.vi]; return `<figure class="pt pt${i + 1}" style="--d:${i * 150}ms"><div class="pt-g" data-pac="${i}" style="cursor:pointer">${img(v, "", a.u.ad, PT_S)}</div><figcaption><span><b>${a.u.ad}</b><small>${v.ad} · ${tl(fiyat(a.u, a.u.v))}</small></span><button data-pekle2="${i}" aria-label="${a.u.ad} sepete ekle">${ARTI}</button></figcaption></figure>`; }).join("")}
         <div class="pt pt-k" style="--d:480ms"><i style="background-image:url(f/${sonuc.kum.t}.webp);clip-path:${ZZ}"></i><span class="etiket">${sonuc.kum.kod} · ${sonuc.kum.ad}</span></div>
         <div class="pn-palet">${[r.k, ...sonuc.sec.map((a) => a.u.r[a.vi].k)].map((c, i) => `<i style="background:${c};--d:${700 + i * 90}ms"></i>`).join("")}<span class="etiket">Palet</span></div>`;
     };
@@ -627,7 +633,7 @@
   }
   function panoEkle(i, kaynak) {
     const a = rnSon.sec[i], u = a.u, v = u.r[a.vi], O = OLCU[u.o];
-    sepeteEkle({ key: `${u.id}-${a.vi}-${u.v}`, ad: u.ad, not: `${etiket(O[u.v])} · ${v.ad}`, f: fiyat(u, u.v), liste: fiyat(u, u.v), th: img(v) }, kaynak);
+    sepeteEkle({ key: `${u.id}-${a.vi}-${u.v}`, ad: u.ad, not: `${etiket(O[u.v])} · ${v.ad}`, f: fiyat(u, u.v), liste: fiyat(u, u.v), th: img(v, "", "", KUCUK_S) }, kaynak);
   }
   $("#rn-sekme").addEventListener("click", (e) => {
     const b = e.target.closest("[data-g]"); if (!b || b.dataset.g === rnGrup) return;

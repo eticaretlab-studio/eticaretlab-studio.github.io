@@ -6,6 +6,12 @@
   const sinir = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
   const azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const govde = document.body.classList;
+  // Küçük görünen görseller için hafif kopyalar (f/kk 320px, f/k 640px); büyük kullanımlar f/ aslını alır
+  const fotoK = (id) => `f/kk/${id}.webp`;
+  const GEN = { p13k: 580, p1k: 340, p1p: 360, p4k: 800 }; // aslı 1000px'ten dar olanlar: yalnız gerçekten var olan kopyalar listelenir
+  const SS = (id, sizes) => { const w = GEN[id] || 1000; return `src="f/${id}.webp" srcset="f/kk/${id}.webp 320w, ${w > 640 ? `f/k/${id}.webp 640w, ` : ""}f/${id}.webp ${w}w" sizes="${sizes}"`; };
+  const KART_S = "(max-width:820px) 48vw, 25vw";
+  const fareVar = matchMedia("(hover: hover)").matches; // dokunmatikte üzerine gelme görseli hiç görünmez, yüklenmez
 
   const hex2rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   const parlaklik = (h) => { const [r, g, b] = hex2rgb(h); return (0.3 * r + 0.59 * g + 0.11 * b) / 255; };
@@ -140,7 +146,7 @@
     return gorunen.map((x, j) => `<button data-t="${j}" class="${j ? "" : "on"}" style="background:${x[1]}" aria-label="${x[0]}" title="${x[0]}"></button>`).join("") + (u.ton.length > 6 ? `<span class="fazla">+${u.ton.length - 6}</span>` : "");
   };
   $("#izgara").innerHTML = URUN.map((u) => `<article class="uk" data-id="${u.id}" data-k="${u.k}">
-      <div class="uk-g"><img class="on-g" src="f/${u.img}.webp" alt="${u.ad}" loading="lazy">${u.h ? `<img class="arka" src="f/${u.h}.webp" alt="" loading="lazy">` : ""}
+      <div class="uk-g"><img class="on-g" ${SS(u.img, KART_S)} alt="${u.ad}" loading="lazy" decoding="async">${u.h ? `<img class="arka" ${fareVar ? SS(u.h, KART_S) : `data-ss="${u.h}"`} alt="" loading="lazy" decoding="async">` : ""}
         ${u.et ? `<span class="etiket">${u.et}</span>` : ""}
         <button class="hizli" data-hizli aria-label="${u.ad} sepete ekle"><span class="yazi">Hızlı ekle</span><span class="arti">+</span></button></div>
       <div class="uk-b"><span class="uk-ad">${u.ad}</span><span class="uk-fiyat${u.e ? " ind" : ""}">${fiyatHTML(u)}</span><span class="uk-ton">${u.ton[0][0]}</span><div class="noktalar">${noktaHTML(u)}</div></div>
@@ -158,13 +164,18 @@
     const hz = e.target.closest("[data-hizli]");
     if (hz) {
       const j = uSec[u.id] || 0;
-      sepeteEkle({ key: `${u.id}-${j}`, ad: u.ad, not: u.ton[j][0], f: u.f, img: `f/${u.img}.webp` });
+      sepeteEkle({ key: `${u.id}-${j}`, ad: u.ad, not: u.ton[j][0], f: u.f, img: fotoK(u.img) });
       hz.classList.add("tamam"); $(".yazi", hz).textContent = "Eklendi";
       setTimeout(() => { hz.classList.remove("tamam"); $(".yazi", hz).textContent = "Hızlı ekle"; }, 1400);
       bildir(`${u.ad} · ${u.ton[j][0]} sepete eklendi.`);
       return;
     }
     penAc(u, uSec[u.id] || 0);
+  });
+  $("#izgara").addEventListener("pointerover", (e) => {
+    if (e.pointerType !== "mouse") return;
+    const i = e.target.closest(".uk-g")?.querySelector("img[data-ss]"); if (!i) return;
+    i.sizes = KART_S; i.srcset = `f/kk/${i.dataset.ss}.webp 320w, f/k/${i.dataset.ss}.webp 640w, f/${i.dataset.ss}.webp 1000w`; i.src = `f/${i.dataset.ss}.webp`; i.removeAttribute("data-ss");
   });
   $("#izgara").addEventListener("mouseover", (e) => { const nb = e.target.closest("[data-t]"); if (nb && !nb.classList.contains("on")) tonSec(nb.closest(".uk"), +nb.dataset.t); });
 
@@ -184,7 +195,7 @@
   }
   function penCiz() {
     const u = penU, t = u.ton[penT], gorsel = [u.img, u.h].filter(Boolean);
-    $("#urun-pen").innerHTML = `<div class="up-g"><img src="f/${gorsel[penG]}.webp" alt="${u.ad}" data-up-img>${gorsel.length > 1 ? `<div class="up-kucuk">${gorsel.map((g, i) => `<button data-g="${i}" class="${i === penG ? "on" : ""}" aria-label="${i + 1}. görsel"><img src="f/${g}.webp" alt=""></button>`).join("")}</div>` : ""}</div>
+    $("#urun-pen").innerHTML = `<div class="up-g"><img src="f/${gorsel[penG]}.webp" alt="${u.ad}" data-up-img>${gorsel.length > 1 ? `<div class="up-kucuk">${gorsel.map((g, i) => `<button data-g="${i}" class="${i === penG ? "on" : ""}" aria-label="${i + 1}. görsel"><img src="${fotoK(g)}" alt=""></button>`).join("")}</div>` : ""}</div>
       <div class="up-b">
         <button class="metin-btn kapat" data-kapat>Kapat</button>
         <span class="ust-yazi">${u.tur}</span>
@@ -211,7 +222,7 @@
     if (e.target.closest("[data-pekle]")) {
       const u = penU, t = u.ton[penT];
       const kart = $(`.uk[data-id="${u.id}"]`); if (kart) tonSec(kart, Math.min(penT, 5));
-      sepeteEkle({ key: `${u.id}-${penT}`, ad: u.ad, not: t[0], f: u.f, img: `f/${u.img}.webp` });
+      sepeteEkle({ key: `${u.id}-${penT}`, ad: u.ad, not: t[0], f: u.f, img: fotoK(u.img) });
       penKapat(); setTimeout(sepetAc, 280);
     }
   });
@@ -275,7 +286,8 @@
   });
   ayirKoy(100);
   rujUygula();
-  const ilkGorus = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { ilkGorus.disconnect(); setTimeout(() => ayirAnim(42), 300); } }), { threshold: 0.45 });
+  // 0.45 eşiği, dudak alanı ekrandan çok uzunsa (yatay telefon) hiç tutmuyordu; o zaman alan ekranın yarısını kaplayınca başlar
+  const ilkGorus = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && (e.intersectionRatio >= 0.449 || (e.boundingClientRect.height * 0.45 > innerHeight && e.intersectionRect.height >= innerHeight * 0.5))) { ilkGorus.disconnect(); setTimeout(() => ayirAnim(42), 300); } }), { threshold: [0, 0.1, 0.2, 0.3, 0.45] });
   ilkGorus.observe(dudak);
 
   // ---------- LOOK'LAR ----------
@@ -296,7 +308,7 @@
     const l = LOOK[lAktif], us = lookUrun(l), top = us.reduce((s, x) => s + x.u.f, 0);
     $$("#lk-liste button").forEach((b, i) => { b.classList.toggle("on", i === lAktif); b.setAttribute("aria-pressed", String(i === lAktif)); });
     $("#lk-alt").textContent = l.alt;
-    $("#lk-urunler").innerHTML = us.map(({ u, t }, j) => `<div class="lk-u" data-j="${j}"><img src="f/${u.img}.webp" alt=""><span><b>${u.ad}</b><small>${u.ton[t][0]}</small></span><span class="f">${tl(u.f)}</span><button class="ekle" data-ekle="${j}" aria-label="${u.ad} sepete ekle">+</button></div>`).join("");
+    $("#lk-urunler").innerHTML = us.map(({ u, t }, j) => `<div class="lk-u" data-j="${j}"><img src="${fotoK(u.img)}" alt=""><span><b>${u.ad}</b><small>${u.ton[t][0]}</small></span><span class="f">${tl(u.f)}</span><button class="ekle" data-ekle="${j}" aria-label="${u.ad} sepete ekle">+</button></div>`).join("");
     $("#lk-ekle").textContent = `Look'u sepete ekle · ${tl(top * (1 - LOOK_IND))}`;
     $("#lk-not").textContent = `Ayrı ayrı ${tl(top)}. Üç ürün birlikte %10 indirimli.`;
     lookFoto(l);
@@ -307,7 +319,7 @@
     const ek = e.target.closest("[data-ekle]");
     if (ek) {
       const { u, t } = us[+ek.dataset.ekle];
-      sepeteEkle({ key: `${u.id}-${t}`, ad: u.ad, not: u.ton[t][0], f: u.f, img: `f/${u.img}.webp` });
+      sepeteEkle({ key: `${u.id}-${t}`, ad: u.ad, not: u.ton[t][0], f: u.f, img: fotoK(u.img) });
       ek.textContent = "✓"; setTimeout(() => (ek.textContent = "+"), 1300);
       bildir(`${u.ad} · ${u.ton[t][0]} sepete eklendi.`);
       return;
@@ -317,7 +329,7 @@
   });
   $("#lk-ekle").addEventListener("click", () => {
     const l = LOOK[lAktif];
-    lookUrun(l).forEach(({ u, t }) => sepeteEkle({ key: `look-${l.m}-${u.id}-${t}`, ad: u.ad, not: `${u.ton[t][0]} · ${l.ad} look'u`, f: u.f * (1 - LOOK_IND), liste: u.f, img: `f/${u.img}.webp` }));
+    lookUrun(l).forEach(({ u, t }) => sepeteEkle({ key: `look-${l.m}-${u.id}-${t}`, ad: u.ad, not: `${u.ton[t][0]} · ${l.ad} look'u`, f: u.f * (1 - LOOK_IND), liste: u.f, img: fotoK(u.img) }));
     bildir(`${l.ad} look'u sepete eklendi.`);
     setTimeout(sepetAc, 350);
   });

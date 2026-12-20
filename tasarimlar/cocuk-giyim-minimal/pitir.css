@@ -39,9 +39,9 @@ h1,h2,h3{font-weight:600}
 .menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--e)}
 .menu a:hover::after{transform:scaleX(1)}
 .sag{display:flex;gap:22px;font-size:14px}
-.bas-link{padding:4px 0}
+.bas-link{padding:10px 0;margin:-6px 0}
 .bas-link:hover{opacity:.6}
-.menu-ac{display:none;font-size:14px;justify-self:start}
+.menu-ac{display:none;font-size:14px;justify-self:start;padding:10px 0;margin:-10px 0}
 
 /* KAMPANYA */
 .kampanya{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:clamp(560px,calc(100svh - 128px),900px)}
@@ -74,7 +74,7 @@ h1,h2,h3{font-weight:600}
 .uk-g .g2{opacity:0}
 .etk{position:absolute;top:10px;left:10px;font-size:11px;font-weight:600;background:#fff;padding:3px 8px;border-radius:999px;line-height:1.4}
 .etk.ind{background:var(--domates);color:#fff}
-.hizli{position:absolute;left:8px;right:8px;bottom:48px;background:#fff;padding:10px 10px 8px;opacity:0;transform:translateY(8px);transition:opacity .3s var(--e),transform .4s var(--e);pointer-events:none}
+.hizli{position:absolute;left:8px;right:8px;bottom:48px;max-height:calc(100% - 56px);overflow-y:auto;overscroll-behavior:contain;background:#fff;padding:10px 10px 8px;opacity:0;transform:translateY(8px);transition:opacity .3s var(--e),transform .4s var(--e);pointer-events:none}
 .uk.acik .hizli{opacity:1;transform:none;pointer-events:auto}
 .hizli>span{display:block;font-size:12px;color:var(--gri);margin-bottom:6px}
 .hz-b{display:flex;flex-wrap:wrap;gap:4px}
@@ -206,16 +206,16 @@ img.kirp{position:absolute;max-width:none;height:auto;transition:transform .6s v
 /* PERDE / ÇEKMECE / PENCERE */
 .perde{position:fixed;inset:0;z-index:60;background:rgba(18,18,26,.38);opacity:0;pointer-events:none;transition:opacity .4s var(--e)}
 body.sepet-acik .perde,body.pen-acik .perde{opacity:1;pointer-events:auto}
-.cekmece{position:fixed;top:0;right:0;bottom:0;z-index:70;width:min(420px,100vw);background:#fff;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .55s var(--e)}
-body.sepet-acik .cekmece{transform:none}
+.cekmece{position:fixed;top:0;right:0;bottom:0;z-index:70;width:min(420px,100vw);background:#fff;display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .55s var(--e),visibility 0s .55s}
+body.sepet-acik .cekmece{transform:none;visibility:visible;transition:transform .55s var(--e),visibility 0s}
 .ck-bas{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--cizgi)}
 .ck-bas h3{font-size:16px}
-.kapat{font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.kapat{font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:10px 0;margin:-10px 0}
 .kapat:hover{opacity:.6}
 .ck-kargo{padding:14px 24px 16px;font-size:13px;border-bottom:1px solid var(--cizgi)}
 .ck-kargo .c{height:2px;background:var(--kum);margin-top:10px}
 .ck-kargo .c i{display:block;height:100%;background:var(--ink);transition:width .6s var(--e)}
-.ck-liste{flex:1;overflow-y:auto;padding:8px 24px}
+.ck-liste{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:8px 24px}
 .ck-k{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--cizgi);font-size:13px}
 .ck-k .r{position:relative;width:72px;height:90px;overflow:hidden;background:var(--kum)}
 .ck-k .r>img:not(.kirp){width:100%;height:100%;object-fit:cover}
@@ -249,7 +249,7 @@ body.pen-acik .urun-pen{opacity:1;pointer-events:auto;transform:translate(-50%,-
 .up-ok{position:absolute;right:16px;bottom:12px;display:flex;gap:6px}
 .up-ok button{width:32px;height:32px;border-radius:50%;background:#fff;font-size:14px}
 .up-b{position:relative;overflow-y:auto;padding:32px clamp(20px,3vw,40px) 32px}
-.up-kapat{position:absolute;top:18px;right:18px;z-index:2;background:#fff;padding:6px 12px;border-radius:999px;text-decoration:none}
+.up-kapat{position:absolute;top:18px;right:18px;z-index:2;background:#fff;padding:6px 12px;margin:0;border-radius:999px;text-decoration:none}
 .up-ust{display:block;font-size:13px;color:var(--gri);margin-bottom:8px;padding-right:60px}
 .up-b h3{font-size:22px;letter-spacing:-.015em;line-height:1.2;margin-bottom:8px}
 .up-fiyat{font-size:16px;margin-bottom:22px}
@@ -285,6 +285,12 @@ body.pen-acik .urun-pen{opacity:1;pointer-events:auto;transform:translate(-50%,-
 .acilir.gor img{transform:none}
 .yuksel{opacity:0;transform:translateY(16px);transition:opacity .7s var(--e),transform .8s var(--e)}
 .yuksel.gor{opacity:1;transform:none}
+/* Kısa ekranlarda (yatay telefon) sepet listesi ezilmesin: çekmecenin tamamı kayar */
+@media (max-height:720px){
+  .cekmece{overflow-y:auto;overscroll-behavior:contain}
+  .cekmece>*{flex-shrink:0}
+  .ck-liste{flex:1 0 auto;overflow:visible}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
@@ -353,10 +359,13 @@ body.pen-acik .urun-pen{opacity:1;pointer-events:auto;transform:translate(-50%,-
   .alt-kol{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 16px}
   .urun-pen{left:0;right:0;top:auto;bottom:0;width:100%;max-height:92svh;grid-template-columns:minmax(0,1fr);overflow-y:auto;transform:translateY(40px)}
   body.pen-acik .urun-pen{transform:none}
-  .up-g{aspect-ratio:4/5;max-height:62svh}
+  /* Safari ızgarada aspect-ratio satır yüksekliğini hesaplamıyor, metin fotoğrafın üstüne biniyordu: açık yükseklik */
+  .up-g{aspect-ratio:auto;height:min(125vw,62vh);height:min(125vw,62svh);flex:none}
   .up-b{overflow:visible;padding:24px var(--pad) 32px}
 }
 @media (max-width:480px){
+  .hizli{padding:8px 8px 6px}
+  .hz-b button{flex:1 1 calc(50% - 2px);padding:0 4px;font-size:11.5px}
   .karolar{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 8px}
   .yas-tab b{font-size:20px}
   .ik-yazi b{font-size:14px}

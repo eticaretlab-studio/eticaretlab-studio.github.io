@@ -5,6 +5,11 @@
   const tl = (n) => Math.round(n).toLocaleString("tr-TR") + " TL";
   const yuvarla = (n) => Math.round(n / 10) * 10;
   const azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hoverVar = matchMedia("(hover: hover)").matches;
+  // Küçük alanlarda 640 px kopya (f/k/), büyük alanlarda srcset ile asıl görsel: telefonda bellek tasarrufu
+  const kk = (ad) => `f/k/${ad}.webp`;
+  const ss = (ad) => `src="${kk(ad)}" srcset="${kk(ad)} 640w, f/${ad}.webp 1000w"`;
+  const kucukYol = (yol) => String(yol).replace(/^f\/(?!k\/)/, "f/k/");
   const kucukHarf = (s) => s.toLocaleLowerCase("tr-TR");
   const notMetni = (a) => a.map((n, i) => (i ? kucukHarf(n) : n)).join(", ");
 
@@ -85,7 +90,7 @@
     const kalan = Math.max(0, UCRETSIZ - top);
     $("#ck-kargo").innerHTML = (kalan ? `Ücretsiz kargoya ${tl(kalan)} kaldı` : `Kargo ücretsiz`) + `<div class="c"><i style="width:${Math.min(100, (top / UCRETSIZ) * 100)}%"></i></div>`;
     $("#ck-liste").innerHTML = sepet.length
-      ? sepet.map((s, i) => `<div class="ck-k"><div class="r"><img src="${s.img}" alt=""></div><div><span class="ad">${s.ad}</span><small>${s.alt}</small>${s.icerik ? `<small>${s.icerik}</small>` : ""}<div class="adet"><button data-a="${i}" data-d="-1" aria-label="Azalt">−</button><span>${s.adet}</span><button data-a="${i}" data-d="1" aria-label="Arttır">+</button></div></div><span>${tl(s.f * s.adet)}</span></div>`).join("")
+      ? sepet.map((s, i) => `<div class="ck-k"><div class="r"><img src="${kucukYol(s.img)}" alt="" decoding="async"></div><div><span class="ad">${s.ad}</span><small>${s.alt}</small>${s.icerik ? `<small>${s.icerik}</small>` : ""}<div class="adet"><button data-a="${i}" data-d="-1" aria-label="Azalt">−</button><span>${s.adet}</span><button data-a="${i}" data-d="1" aria-label="Arttır">+</button></div></div><span>${tl(s.f * s.adet)}</span></div>`).join("")
       : `<div class="ck-bos"><p>Sepetin henüz boş.</p><a href="#kahveler" class="cizgi-link" data-sepet-kapat>Kahvelere bak</a></div>`;
     $("#ck-alt").innerHTML = sepet.length
       ? `${ind > 0 ? `<div class="ind"><span>Kutu ve abonelik indirimi</span><span>−${tl(ind)}</span></div>` : ""}<div class="t"><span>Ara toplam</span><span>${tl(top)}</span></div><p class="ck-not">Sonraki kavurma ${tarih(sk)}. Kargo ödeme adımında hesaplanır.</p><button class="btn koyu tam" id="odeme">Ödemeye geç</button>`
@@ -113,13 +118,15 @@
 
   // ---------- ÜRÜN KARTLARI ----------
   const kvIsaret = (v) => `<span class="kv" aria-hidden="true">${[0, 1, 2, 3, 4].map((i) => `<i class="${i <= kvSev(v) ? "on" : ""}"></i>`).join("")}</span>`;
-  const kartHTML = (u, i) => {
+  // Izgara: telefonda 2, tablette 3, masaüstünde 4 sütun. Raf: telefonda 66vw, masaüstünde en çok 340 px.
+  const IZGARA_SIZES = "(max-width:820px) 50vw, (max-width:1000px) 33vw, 25vw", RAF_SIZES = "(max-width:820px) 66vw, 340px";
+  const kartHTML = (u, i, sizes = IZGARA_SIZES) => {
     const cay = u.tur === "cay", g = cay ? 100 : 250;
     return `
     <article class="urun" data-id="${u.id}" data-g="${cay ? "cay" : kvGrup(u.kv)}">
       <div class="u-foto rv-img" style="--d:${(i % 4) * 90}ms">
-        <img class="a" src="f/${u.img}.webp" alt="${u.ad}" loading="lazy" style="object-position:${u.pos || "50% 50%"}">
-        ${u.hov ? `<img class="b" src="f/${u.hov}.webp" alt="" loading="lazy">` : ""}
+        <img class="a" ${ss(u.img)} sizes="${sizes}" alt="${u.ad}" loading="lazy" decoding="async" style="object-position:${u.pos || "50% 50%"}">
+        ${u.hov && hoverVar ? `<img class="b" ${ss(u.hov)} sizes="${sizes}" alt="" loading="lazy" decoding="async">` : ""}
         ${u.rz ? `<span class="u-etiket">${u.rz}</span>` : ""}
         <button class="u-ekle" data-hizli>Sepete ekle · ${gramAd(g)}</button>
         <button class="u-arti" data-hizli aria-label="${u.ad} ${gramAd(g)} sepete ekle">+</button>
@@ -131,8 +138,8 @@
       </div>
     </article>`;
   };
-  $("#izgara").innerHTML = KAHVE.map(kartHTML).join("");
-  $("#raf").innerHTML = CAY.map(kartHTML).join("");
+  $("#izgara").innerHTML = KAHVE.map((u, i) => kartHTML(u, i)).join("");
+  $("#raf").innerHTML = CAY.map((u, i) => kartHTML(u, i, RAF_SIZES)).join("");
 
   function hizliEkle(u) {
     const cay = u.tur === "cay", g = cay ? 100 : 250, og = ogBul(varsayilanOg(u));
@@ -228,7 +235,7 @@
       <button class="up-kapat" data-kapat aria-label="Ürün penceresini kapat">Kapat</button>
       <div class="up-gorsel">
         <img id="up-img" src="f/${pen.foto}.webp" alt="${u.ad}" style="object-position:${u.pos || "50% 50%"}">
-        ${fotolar.length > 1 ? `<div class="up-kucuk">${fotolar.map((x) => `<button data-foto="${x}" class="${x === pen.foto ? "on" : ""}" aria-label="Fotoğrafı göster"><img src="f/${x}.webp" alt=""></button>`).join("")}</div>` : ""}
+        ${fotolar.length > 1 ? `<div class="up-kucuk">${fotolar.map((x) => `<button data-foto="${x}" class="${x === pen.foto ? "on" : ""}" aria-label="Fotoğrafı göster"><img src="${kk(x)}" alt=""></button>`).join("")}</div>` : ""}
       </div>
       <div class="up-bilgi">
         <span class="up-yer">${cay ? u.ulke + " · " + u.cesit : u.ulke !== "Harman" ? u.ulke + " · " + u.islem : "Harman · " + u.bolge}</span>
@@ -272,7 +279,7 @@
   // ---------- KAVRUM KUTUSU ----------
   const kutu = [];
   let abone = 0, kutuOg = "cekirdek", yeniYuva = -1;
-  $("#ks-liste").innerHTML = KAHVE.map((u) => `<div class="ks" data-id="${u.id}"><span class="ks-f"><img src="f/${u.img}.webp" alt="" loading="lazy" style="object-position:${u.pos || "50% 50%"}"></span><span class="ks-m"><b>${u.ad}</b><small><span class="ks-ulke">${u.ulke} · </span>${KV[kvSev(u.kv)]} kavrum</small></span><span class="ks-fi">${tl(u.f)}</span><div class="adet sifir"><button data-k="-1" aria-label="${u.ad} paketini çıkar">−</button><span>0</span><button data-k="1" aria-label="${u.ad} paketini kutuya ekle">+</button></div></div>`).join("");
+  $("#ks-liste").innerHTML = KAHVE.map((u) => `<div class="ks" data-id="${u.id}"><span class="ks-f"><img src="${kk(u.img)}" alt="" loading="lazy" decoding="async" style="object-position:${u.pos || "50% 50%"}"></span><span class="ks-m"><b>${u.ad}</b><small><span class="ks-ulke">${u.ulke} · </span>${KV[kvSev(u.kv)]} kavrum</small></span><span class="ks-fi">${tl(u.f)}</span><div class="adet sifir"><button data-k="-1" aria-label="${u.ad} paketini çıkar">−</button><span>0</span><button data-k="1" aria-label="${u.ad} paketini kutuya ekle">+</button></div></div>`).join("");
   $("#kutu-ogutme").innerHTML = OG.map((o) => `<button data-og="${o.id}" class="${o.id === kutuOg ? "on" : ""}">${o.ad}</button>`).join("");
   function kutuHesap() {
     const n = kutu.length, ara = kutu.reduce((t, id) => t + bul(id).f, 0);
@@ -284,7 +291,7 @@
       const id = kutu[i];
       if (!id) return `<div class="yuva"><span class="bos"><b>${i + 1}</b>Paket seç</span></div>`;
       const u = bul(id);
-      return `<figure class="yuva${i === yeniYuva ? " yeni" : ""}"><img src="f/${u.img}.webp" alt="${u.ad}" style="object-position:${u.pos || "50% 50%"}"><button class="cikar" data-cikar="${i}" aria-label="${u.ad} paketini kutudan çıkar">×</button></figure>`;
+      return `<figure class="yuva${i === yeniYuva ? " yeni" : ""}"><img src="${kk(u.img)}" alt="${u.ad}" style="object-position:${u.pos || "50% 50%"}"><button class="cikar" data-cikar="${i}" aria-label="${u.ad} paketini kutudan çıkar">×</button></figure>`;
     }).join("");
     yeniYuva = -1;
     sahneCiz();

@@ -183,10 +183,10 @@ ul{list-style:none}
 .alt-son a{color:var(--m);text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- PERDE, ÜRÜN PENCERESİ ---------- */
-.perde{position:fixed;inset:0;z-index:60;background:rgba(20,17,15,.42);opacity:0;pointer-events:none;transition:opacity .4s}
-body.pen-acik .perde,body.sepet-acik .perde{opacity:1;pointer-events:auto}
-.urun-pen{position:fixed;left:50%;top:50%;z-index:61;width:min(1000px,94vw);max-height:90vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden;background:#fff;transform:translate(-50%,-48%);opacity:0;pointer-events:none;transition:transform .5s var(--e),opacity .35s}
-body.pen-acik .urun-pen{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+.perde{position:fixed;inset:0;z-index:60;background:rgba(20,17,15,.42);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s,visibility 0s .4s}
+body.pen-acik .perde,body.sepet-acik .perde{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .4s}
+.urun-pen{position:fixed;left:50%;top:50%;z-index:61;width:min(1000px,94vw);max-height:90vh;max-height:90dvh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden;overscroll-behavior:contain;background:#fff;transform:translate(-50%,-48%);opacity:0;visibility:hidden;pointer-events:none;transition:transform .5s var(--e),opacity .35s,visibility 0s .5s}
+body.pen-acik .urun-pen{transform:translate(-50%,-50%);opacity:1;visibility:visible;pointer-events:auto;transition:transform .5s var(--e),opacity .35s}
 .up-gorsel{position:relative;min-height:560px;background:var(--kum);overflow:hidden}
 .up-gorsel>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s var(--e)}
 .up-gorsel .up-model{opacity:0}
@@ -195,8 +195,9 @@ body.pen-acik .urun-pen{transform:translate(-50%,-50%);opacity:1;pointer-events:
 .up-kucuk button{width:44px;aspect-ratio:4/5;overflow:hidden;outline:1px solid transparent;outline-offset:2px;opacity:.75;transition:outline-color .25s,opacity .25s}
 .up-kucuk button.on{outline-color:#fff;opacity:1}
 .up-kucuk img{width:100%;height:100%;object-fit:cover}
-.up-bilgi{position:relative;padding:40px 36px 32px;overflow:auto;max-height:90vh}
-.up-kapat{position:absolute;top:18px;right:20px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px}
+.up-bilgi{position:relative;padding:40px 36px 32px;overflow:auto;max-height:90vh;max-height:90dvh;overscroll-behavior:contain}
+/* Kapat pencerenin kendisinde: bilgi sütunu kaydırılınca kaybolmaz */
+.up-kapat{position:absolute;z-index:3;top:18px;right:20px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px}
 .up-bilgi h3{font-size:24px;font-weight:400;line-height:1.2;margin:10px 0 6px;padding-right:56px}
 .up-fiyat{font-size:15px;font-variant-numeric:tabular-nums}
 .up-acik{margin-top:14px;font-size:14px;line-height:1.6;color:var(--gri)}
@@ -236,8 +237,8 @@ body.pen-acik .urun-pen{transform:translate(-50%,-50%);opacity:1;pointer-events:
 .up-bilgi details p{color:var(--gri);margin-top:10px;line-height:1.65}
 
 /* ---------- SEPET ---------- */
-.cekmece{position:fixed;top:0;right:0;bottom:0;z-index:62;width:min(420px,100vw);display:flex;flex-direction:column;background:#fff;transform:translateX(100%);transition:transform .55s var(--e);visibility:hidden}
-body.sepet-acik .cekmece{transform:none;visibility:visible}
+.cekmece{position:fixed;top:0;right:0;bottom:0;z-index:62;width:min(420px,100vw);display:flex;flex-direction:column;background:#fff;transform:translateX(100%);transition:transform .55s var(--e),visibility 0s .55s;visibility:hidden}
+body.sepet-acik .cekmece{transform:none;visibility:visible;transition:transform .55s var(--e)}
 .ck-bas{display:flex;justify-content:space-between;align-items:center;padding:22px 24px 18px;border-bottom:1px solid var(--cizgi)}
 .ck-bas h3{font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
 .ck-kapat{font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px}
@@ -245,7 +246,7 @@ body.sepet-acik .cekmece{transform:none;visibility:visible}
 .ck-kargo b{color:var(--m);font-weight:500}
 .ck-kargo .c{height:2px;margin-top:10px;background:var(--kum2);overflow:hidden}
 .ck-kargo .c i{display:block;height:100%;background:var(--m);transition:width .6s var(--e)}
-.ck-liste{flex:1;overflow:auto;padding:0 24px}
+.ck-liste{flex:1;overflow:auto;overscroll-behavior:contain;padding:0 24px}
 .ck-k{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;padding:18px 0;border-bottom:1px solid var(--cizgi);font-size:13.5px;line-height:1.4}
 .ck-k img{width:72px;aspect-ratio:4/5;object-fit:cover;background:var(--kum)}
 .ck-k small{display:block;color:var(--gri);font-size:12.5px;margin:3px 0 12px}
@@ -317,11 +318,22 @@ body.sepet-acik .cekmece{transform:none;visibility:visible}
   .alt-ust{padding:44px 0 48px}
   .alt-kol{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}
   .alt-son{flex-direction:column;gap:8px}
-  .urun-pen{left:0;top:auto;bottom:0;width:100%;max-height:92vh;grid-template-columns:minmax(0,1fr);overflow:auto;transform:translateY(100%)}
+  .urun-pen{left:0;top:auto;bottom:0;width:100%;max-height:92vh;max-height:92dvh;display:block;overflow:auto;transform:translateY(100%)}
   body.pen-acik .urun-pen{transform:none}
   .up-gorsel{aspect-ratio:1/1;min-height:0}
   .up-bilgi{max-height:none;overflow:visible;padding:28px var(--pad) 32px}
-  .up-kapat{top:16px;right:var(--pad)}
+  /* alt sayfada kapat yapışkan: görselin üstünde, kaydırınca da görünür */
+  .up-kapat{position:sticky;top:12px;right:auto;display:block;width:max-content;height:34px;margin:12px var(--pad) -46px auto;padding:0 12px;background:#fff}
+}
+/* Yatay telefon: büyüteç sahnesi ve ürün penceresi ekran yüksekliğine sığsın */
+@media (max-width:820px) and (orientation:landscape) and (max-height:520px){
+  .lup-sahne{aspect-ratio:auto;height:calc(100vh - var(--bas) - 16px);height:calc(100svh - var(--bas) - 16px)}
+  .urun-pen{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);overflow:hidden}
+  .up-kapat{position:absolute;top:12px;right:16px;margin:0}
+  .up-gorsel{aspect-ratio:auto;grid-row:1;grid-column:1}
+  .up-bilgi{grid-row:1;grid-column:2;max-height:92vh;max-height:92dvh;overflow:auto;padding:24px var(--pad) 28px}
+  .cekmece{overflow-y:auto}
+  .ck-liste{flex:none;overflow:visible}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

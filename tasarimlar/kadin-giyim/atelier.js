@@ -65,10 +65,22 @@
   saat(); setInterval(saat, 15000);
   const kyz = ["Kombini tek dokunuşla al", "yeni sezon", "Kombinde %10 indirim", "1.500 TL üzeri ücretsiz kargo", "beden kabini", "14 gün kolay iade", "Kapıda ödeme", "hikâyeden alışveriş"];
   $("#kayan").innerHTML = [...kyz, ...kyz].map((s) => `<span>${s}</span>`).join("");
+  // kısa ekranda (yatay telefon) açılan paneli yapışkan başlığın altında tam görünür yap
+  const gorunsun = (ust, alt) => {
+    const bas = $(".bas").offsetHeight + 8, ih = innerHeight - 8;
+    let d = 0;
+    if (alt - ust <= ih - bas) { if (ust < bas) d = ust - bas; else if (alt > ih) d = alt - ih; } else d = ust - bas;
+    if (Math.abs(d) > 2) scrollBy({ top: d, behavior: "smooth" });
+  };
   let bt;
   const bildir = (m) => { const b = $("#bildirim"); b.textContent = m; b.classList.add("on"); clearTimeout(bt); bt = setTimeout(() => b.classList.remove("on"), 2200); };
-  const kirp = (src, x, y) => `<img class="kirp" src="${src}" alt="" style="--x:${Math.min(80, Math.max(20, x))};--y:${Math.min(85, Math.max(16, y))}">`;
-  const kucuk = (s) => (s.kx != null ? kirp(s.img, s.kx, s.ky) : `<img src="${s.img}" alt="">`);
+  // küçük kartlara f/k/ (640 px) varyantı: telefonda çözülen görsel belleği düşer
+  const kk = (src) => src.replace(/^f\//, "f/k/");
+  const GW = (n) => (n[0] === "l" ? 1200 : 1000);
+  const ss = (n, sz) => `src="f/${n}.webp" srcset="f/k/${n}.webp 640w, f/${n}.webp ${GW(n)}w" sizes="${sz}"`;
+  const VSZ = "(max-width:820px) 50vw, (max-width:1000px) 33vw, 25vw";
+  const kirp = (src, x, y) => `<img class="kirp" src="${kk(src)}" alt="" decoding="async" style="--x:${Math.min(80, Math.max(20, x))};--y:${Math.min(85, Math.max(16, y))}">`;
+  const kucuk = (s) => (s.kx != null ? kirp(s.img, s.kx, s.ky) : `<img src="${kk(s.img)}" alt="" decoding="async">`);
   const bedenHTML = (secili, no, yok = []) => (no ? NUMARA : BEDEN).map((b) => `<button data-b="${b}" class="${b === secili ? "on" : ""}" ${yok.includes(b) ? "disabled" : ""}>${b}</button>`).join("");
 
   // ---------- SEPET ----------
@@ -116,6 +128,8 @@
   sahne.innerHTML = LOOK.map((l, i) => `<div class="manken" data-i="${i}"><img src="f/${l.m}.webp" alt="Look ${i + 1}: ${l.ad}" draggable="false">${l.p.map((p, j) => `<button class="nokta" data-j="${j}" style="left:${p.x}%;top:${p.y}%" aria-label="${p.ad}">${j + 1}<span class="et">${p.ad} · ${tl(p.f)}</span></button>`).join("")}</div>`).join("");
   $("#cizelge").innerHTML = LOOK.map((l, i) => `<button data-i="${i}">${String(i + 1).padStart(2, "0")}<i></i></button>`).join("");
   const mankenler = $$(".manken", sahne);
+  // manken genişliği × dpr 740 px'i geçmiyorsa 640 px'lik varyant yeterli
+  { const mw = mankenler[0].offsetWidth || 340; if (mw * (devicePixelRatio || 1) <= 740) $$(".manken img", sahne).forEach((im) => (im.src = kk(im.getAttribute("src")))); }
   const SX = [0, 0.2, 0.34, 0.45, 0.55], SC = [1, 0.74, 0.58, 0.47, 0.4], BL = [0, 1.6, 3.2, 4.8, 6], OP = [1, 0.92, 0.68, 0.38, 0];
   function yerlestir() {
     const W = sahne.clientWidth, n = LOOK.length, mb = mobil();
@@ -145,6 +159,7 @@
   $("#look-bilgi").addEventListener("click", (e) => { if (e.target.id === "kombin-ac") kombinAc(); });
   addEventListener("keydown", (e) => {
     if (document.body.classList.contains("pen-acik")) { if (e.key === "Escape") penKapat(); return; }
+    if (document.body.classList.contains("sepet-acik")) { if (e.key === "Escape") sepetKapat(); return; }
     const r = $("#podyum").getBoundingClientRect(); if (r.bottom < 100 || r.top > innerHeight - 100) return;
     if (e.key === "ArrowRight") { durdurOto(); git(aktif + 1); }
     if (e.key === "ArrowLeft") { durdurOto(); git(aktif - 1); }
@@ -164,11 +179,16 @@
     } else if (Math.abs(dx) < 8 && kombinAcik && !hedef) kombinKapat();
   });
   // otomatik geçiş
-  let oto = setInterval(() => { if (!kombinAcik && !document.hidden) git(aktif + 1); }, 3800);
+  let pdGorunur = true;
+  new IntersectionObserver((es) => (pdGorunur = es[0].isIntersecting)).observe($("#podyum"));
+  let oto = setInterval(() => { if (!kombinAcik && !document.hidden && pdGorunur) git(aktif + 1); }, 3800);
   function durdurOto() { clearInterval(oto); oto = null; }
   // kombin
   const secim = {};
-  function kombinAc() { durdurOto(); kombinAcik = true; document.body.classList.add("kombin-acik"); $("#kombin").setAttribute("aria-hidden", "false"); kombinCiz(); yerlestir(); }
+  function kombinAc() {
+    durdurOto(); kombinAcik = true; document.body.classList.add("kombin-acik"); $("#kombin").setAttribute("aria-hidden", "false"); kombinCiz(); yerlestir();
+    if (mobil()) { const r = $("#podyum").getBoundingClientRect(), k = $("#kombin"); gorunsun(r.bottom - 10 - k.offsetHeight, r.bottom - 10); }
+  }
   function kombinKapat() { kombinAcik = false; document.body.classList.remove("kombin-acik"); $("#kombin").setAttribute("aria-hidden", "true"); yerlestir(); }
   $("#kb-kapat").onclick = kombinKapat;
   function kombinCiz() {
@@ -220,7 +240,7 @@
   const renkSec = {};
   $("#vitrin-izgara").innerHTML = URUN.map((u) => `
     <article class="vk" data-id="${u.id}">
-      <div class="zem"><img class="on-g" src="f/${u.r[0].i}.webp" alt="${u.ad}" loading="lazy">${u.r[0].h ? `<img class="arka" src="f/${u.r[0].h}.webp" alt="" loading="lazy">` : ""}
+      <div class="zem"><img class="on-g" ${ss(u.r[0].i, VSZ)} alt="${u.ad}" loading="lazy" decoding="async">${u.r[0].h ? `<img class="arka" ${ss(u.r[0].h, VSZ)} alt="" loading="lazy" decoding="async">` : ""}
         ${u.e ? `<span class="rz ind">%${Math.round((1 - u.f / u.e) * 100)}</span>` : u.rz ? `<span class="rz">${u.rz}</span>` : ""}
         <div class="hizli">${BEDEN.map((b) => `<button data-hb="${b}" ${(u.yok || []).includes(b) ? "disabled style='opacity:.3'" : ""}>${b}</button>`).join("")}</div>
       </div>
@@ -234,9 +254,9 @@
     clearTimeout(kart._t);
     kart._t = setTimeout(() => {
       const bitti = () => img.classList.remove("gecis");
-      img.onload = bitti; img.src = `f/${r.i}.webp`; if (img.complete) bitti();
+      img.onload = bitti; img.srcset = `f/k/${r.i}.webp 640w, f/${r.i}.webp ${GW(r.i)}w`; img.src = `f/${r.i}.webp`; if (img.complete) bitti();
       const eski = $(".zem .arka", kart); if (eski) eski.remove();
-      if (r.h) img.insertAdjacentHTML("afterend", `<img class="arka" src="f/${r.h}.webp" alt="">`);
+      if (r.h) img.insertAdjacentHTML("afterend", `<img class="arka" ${ss(r.h, VSZ)} alt="" decoding="async">`);
     }, 250);
   }
   $("#vitrin-izgara").addEventListener("click", (e) => {
@@ -335,33 +355,39 @@
   // ---------- HİKÂYELER ----------
   const SURE = 6000;
   let hi = 0, hBas = 0, hGecen = 0, hDur = true, hGorunur = false, sheetAcik = false;
-  $("#halkalar").innerHTML = HIKAYE.map((h, i) => `<button data-h="${i}"><span><img src="${h.img}" alt=""></span>${h.b}</button>`).join("");
+  $("#halkalar").innerHTML = HIKAYE.map((h, i) => `<button data-h="${i}"><span><img src="${kk(h.img)}" alt="" loading="lazy" decoding="async"></span>${h.b}</button>`).join("");
   $("#hk-bar").innerHTML = HIKAYE.map(() => `<i><b></b></i>`).join("");
   function hikaye(i) {
     hi = (i + HIKAYE.length) % HIKAYE.length; hGecen = 0; hBas = performance.now();
     const h = HIKAYE[hi];
-    $("#hk-medya").innerHTML = `<img src="${h.img}" alt="${h.b}">`;
+    $("#hk-medya").innerHTML = `<img ${ss(h.img.slice(2, -5), "(max-width:820px) 276px, 316px")} alt="${h.b}">`;
     $("#hk-baslik").textContent = h.b;
-    $("#hk-urun").innerHTML = `<div class="r"><img src="${h.img}" alt=""></div><div><b>${h.u.ad}</b><br><small>${tl(h.u.f)}</small></div><button id="hk-ekle" aria-label="Seçenekleri aç">+</button>`;
+    $("#hk-urun").innerHTML = `<div class="r"><img src="${kk(h.img)}" alt=""></div><div><b>${h.u.ad}</b><br><small>${tl(h.u.f)}</small></div><button id="hk-ekle" aria-label="Seçenekleri aç">+</button>`;
     sheetKapat();
     $$("#hk-bar b").forEach((b, j) => (b.style.width = j < hi ? "100%" : "0"));
     $$("#halkalar button").forEach((b, j) => { b.classList.toggle("on", j === hi); b.classList.toggle("gecti", j < hi); });
   }
+  // döngü yalnızca hikâye gerçekten oynarken döner; durunca uyur, olaylar uyandırır
+  let hRaf = 0;
+  const hOyna = () => !hDur && hGorunur && !sheetAcik && !document.hidden;
+  const hUyandir = () => { if (!hRaf && hOyna()) hRaf = requestAnimationFrame(dongu); };
   function dongu(t) {
-    if (!hDur && hGorunur && !sheetAcik) {
-      const g = hGecen + (t - hBas);
-      $$("#hk-bar b")[hi].style.width = Math.min(100, (g / SURE) * 100) + "%";
-      if (g >= SURE) hikaye(hi + 1);
-    } else { hGecen += 0; }
-    requestAnimationFrame(dongu);
+    hRaf = 0;
+    if (!hOyna()) return;
+    const g = hGecen + (t - hBas);
+    $$("#hk-bar b")[hi].style.width = Math.min(100, (g / SURE) * 100) + "%";
+    if (g >= SURE) hikaye(hi + 1);
+    hRaf = requestAnimationFrame(dongu);
   }
-  const duraklat = (d) => { if (d && !hDur) hGecen += performance.now() - hBas; if (!d) hBas = performance.now(); hDur = d; $("#hk-dur").textContent = d ? "▶" : "❚❚"; };
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { hBas = performance.now(); hUyandir(); } });
+  const duraklat = (d) => { if (d && !hDur) hGecen += performance.now() - hBas; if (!d) hBas = performance.now(); hDur = d; $("#hk-dur").textContent = d ? "▶" : "❚❚"; hUyandir(); };
   function sheetAc() {
     const h = HIKAYE[hi]; sheetAcik = true; hGecen += performance.now() - hBas;
-    $("#hk-sheet").innerHTML = `<div class="tut"></div><div style="display:flex;gap:10px;align-items:center;margin-bottom:12px"><div style="width:44px;height:54px;border-radius:10px;overflow:hidden"><img src="${h.img}" style="width:100%;height:100%;object-fit:cover" alt=""></div><div style="font-size:13px"><b>${h.u.ad}</b><br><span style="color:var(--gri)">${tl(h.u.f)}</span></div><button class="kapat" id="sheet-kapat" style="margin-left:auto;background:var(--zemin)">✕</button></div><span class="etiket">Beden seç</span><div class="bedenler" style="display:flex;margin-top:8px">${bedenHTML(tercihBeden)}</div><button class="btn koyu" id="sheet-ekle">Sepete ekle</button>`;
+    $("#hk-sheet").innerHTML = `<div class="tut"></div><div style="display:flex;gap:10px;align-items:center;margin-bottom:12px"><div style="width:44px;height:54px;border-radius:10px;overflow:hidden"><img src="${kk(h.img)}" style="width:100%;height:100%;object-fit:cover" alt=""></div><div style="font-size:13px"><b>${h.u.ad}</b><br><span style="color:var(--gri)">${tl(h.u.f)}</span></div><button class="kapat" id="sheet-kapat" style="margin-left:auto;background:var(--zemin)">✕</button></div><span class="etiket">Beden seç</span><div class="bedenler" style="display:flex;margin-top:8px">${bedenHTML(tercihBeden)}</div><button class="btn koyu" id="sheet-ekle">Sepete ekle</button>`;
     $("#hk-sheet").classList.add("on");
+    const e = $("#ekran").getBoundingClientRect(); gorunsun(e.bottom - $("#hk-sheet").offsetHeight, e.bottom);
   }
-  function sheetKapat() { if (sheetAcik) hBas = performance.now(); sheetAcik = false; $("#hk-sheet").classList.remove("on"); }
+  function sheetKapat() { if (sheetAcik) hBas = performance.now(); sheetAcik = false; $("#hk-sheet").classList.remove("on"); hUyandir(); }
   $("#ekran").addEventListener("click", (e) => {
     if (e.target.closest("#hk-ekle")) return sheetAc();
     if (e.target.closest("#sheet-kapat")) return sheetKapat();
@@ -377,15 +403,17 @@
     if (e.target.closest("#hk-sag")) { duraklat(false); return hikaye(hi + 1); }
   });
   $("#halkalar").onclick = (e) => { const b = e.target.closest("[data-h]"); if (b) { duraklat(false); hikaye(+b.dataset.h); } };
-  new IntersectionObserver((es) => es.forEach((e) => { hGorunur = e.isIntersecting; if (hGorunur && hDur && $("#hk-dur").textContent !== "▶") duraklat(false); if (hGorunur) hBas = performance.now() - 0; }), { threshold: 0.4 }).observe($("#ekran"));
-  hikaye(0); hDur = false; requestAnimationFrame(dongu);
+  new IntersectionObserver((es) => es.forEach((e) => { hGorunur = e.isIntersecting; if (hGorunur && hDur && $("#hk-dur").textContent !== "▶") duraklat(false); if (hGorunur) { hBas = performance.now() - 0; hUyandir(); } }), { threshold: 0.4 }).observe($("#ekran"));
+  hikaye(0); hDur = false; hUyandir();
 
   // ---------- KAZI KAZAN ----------
-  const tv = $("#kazi-tuval"), cx = tv.getContext("2d");
-  let kaziBitti = false, cizgiSay = 0;
+  const tv = $("#kazi-tuval"), cx = tv.getContext("2d", { willReadFrequently: true });
+  let kaziBitti = false, cizgiSay = 0, tvBoy = "";
   function tuvalHazirla() {
-    const r = tv.getBoundingClientRect(), dpr = devicePixelRatio || 1;
-    tv.width = r.width * dpr; tv.height = r.height * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const r = { width: tv.offsetWidth, height: tv.offsetHeight }, dpr = Math.min(2, devicePixelRatio || 1);
+    if (!r.width || tvBoy === r.width + "x" + r.height) return;
+    tvBoy = r.width + "x" + r.height;
+    tv.width = Math.round(r.width * dpr); tv.height = Math.round(r.height * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const g = cx.createLinearGradient(0, 0, r.width, r.height);
     g.addColorStop(0, "#b9b1a6"); g.addColorStop(0.45, "#e9e4dc"); g.addColorStop(0.55, "#d3ccc1"); g.addColorStop(1, "#9e958a");
     cx.globalCompositeOperation = "source-over"; cx.fillStyle = g; cx.fillRect(0, 0, r.width, r.height);
@@ -396,7 +424,8 @@
     cx.letterSpacing = "0px"; cx.font = "400 42px 'Libre Caslon Display', serif"; cx.fillText("Kazı & kazan", r.width / 2, r.height / 2 + 34);
   }
   let kaz = false, son = null;
-  const nokta = (e) => { const r = tv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  // kart -2° döndürülmüş: noktayı kartın kendi eksenine çevir
+  const nokta = (e) => { const r = tv.getBoundingClientRect(); return [(e.clientX - r.left) * (tv.offsetWidth / r.width), (e.clientY - r.top) * (tv.offsetHeight / r.height)]; };
   tv.addEventListener("pointerdown", (e) => { if (kaziBitti) return; kaz = true; son = nokta(e); tv.setPointerCapture(e.pointerId); $("#kk-ipucu").style.opacity = 0; });
   tv.addEventListener("pointermove", (e) => {
     if (!kaz) return; const p = nokta(e);

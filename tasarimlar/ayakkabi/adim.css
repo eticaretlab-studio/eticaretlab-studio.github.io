@@ -48,7 +48,7 @@ input{font:inherit;color:inherit}
 
 /* 1. YÖRÜNGE */
 .yorunge{position:relative;height:185vh;background:var(--grafit)}
-.yr-pin{position:sticky;top:var(--bas-h);height:calc(100vh - 90px);min-height:600px;overflow:hidden;color:var(--kirik);background:radial-gradient(ellipse 55% 42% at 50% 74%,rgba(217,84,30,.4),rgba(217,84,30,0) 72%),linear-gradient(#131417,#17181c 58%,#21150f)}
+.yr-pin{position:sticky;top:var(--bas-h);height:calc(100vh - 90px);height:calc(100svh - 90px);min-height:600px;overflow:hidden;color:var(--kirik);background:radial-gradient(ellipse 55% 42% at 50% 74%,rgba(217,84,30,.4),rgba(217,84,30,0) 72%),linear-gradient(#131417,#17181c 58%,#21150f)}
 .yr-pin:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 12.5%);-webkit-mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent);mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent);pointer-events:none}
 .yr-kelime{position:absolute;inset:0;display:grid;grid-template-rows:auto;justify-items:center;align-items:start;pointer-events:none;z-index:0}
 .kl{grid-area:1/1;justify-self:center;display:flex;font-family:"Geist",sans-serif;font-weight:700;font-size:clamp(150px,29vw,520px);line-height:.8;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.6px rgba(242,121,58,.62);white-space:nowrap}
@@ -79,7 +79,7 @@ input{font:inherit;color:inherit}
 .yr-kart:before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px var(--tur);opacity:0;transition:opacity .4s;z-index:3;pointer-events:none}
 .yr-kart.on{cursor:pointer;box-shadow:0 44px 90px -24px rgba(217,84,30,.7)}
 .yr-kart.on:before{opacity:1}
-.yr-et{position:absolute;top:10px;left:10px;z-index:4;background:rgba(19,20,23,.75);color:var(--kirik);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:5px 8px;border-radius:6px;font-size:9.5px;font-weight:500;letter-spacing:.08em}
+.yr-et{position:absolute;top:10px;left:10px;z-index:4;background:rgba(19,20,23,.88);color:var(--kirik);padding:5px 8px;border-radius:6px;font-size:9.5px;font-weight:500;letter-spacing:.08em}
 .yr-kart .yr-f{position:absolute;right:10px;bottom:10px;z-index:4;background:var(--kirik);color:var(--grafit);font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;padding:5px 8px;border-radius:6px}
 .yr-hud{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:18px;width:min(800px,calc(100% - 40px))}
 .yr-ok{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.2);color:var(--kirik);font-size:18px;transition:background .2s,border-color .2s,transform .2s var(--ease)}
@@ -409,7 +409,7 @@ input.kaydir:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 5px rgba(217,8
 .k-rozet span{background:var(--kirik);color:var(--grafit);font-size:10.5px;font-weight:700;padding:5px 9px;border-radius:7px}
 .k-rozet span.ind{background:var(--tur);color:#fff;font-size:10.5px;font-variant-numeric:tabular-nums}
 .k-rozet span.gen{background:var(--mavi);color:#fff}
-.k-hizli{position:absolute;left:10px;right:10px;bottom:10px;z-index:3;background:rgba(251,250,247,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:14px;padding:10px;transform:translateY(calc(100% + 14px));transition:transform .45s var(--ease)}
+.k-hizli{position:absolute;left:10px;right:10px;bottom:10px;z-index:3;background:rgba(251,250,247,.97);border-radius:14px;padding:10px;transform:translateY(calc(100% + 14px));transition:transform .45s var(--ease)}
 .kart:hover .k-hizli{transform:none}
 .k-hk{width:100%;height:44px;border-radius:10px;background:var(--grafit);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 14px;font-weight:700;font-size:13px;transition:background .2s}
 .k-hk:hover{background:var(--tur)}
@@ -481,8 +481,8 @@ body.pen-acik .urun-pen{transform:translate(-50%,-50%);opacity:1;pointer-events:
 .urun-pen .dt-bilgi h3{font-size:clamp(33px,3.4vw,50px);padding-right:40px}
 
 /* SEPET */
-.cekmece{position:fixed;top:10px;right:10px;bottom:10px;width:min(430px,calc(100vw - 20px));background:var(--kart);border-radius:24px;z-index:62;display:flex;flex-direction:column;transform:translateX(calc(100% + 24px));transition:transform .55s var(--ease)}
-body.sepet-acik .cekmece{transform:none}
+.cekmece{position:fixed;top:10px;right:10px;bottom:10px;width:min(430px,calc(100vw - 20px));background:var(--kart);border-radius:24px;z-index:62;display:flex;flex-direction:column;transform:translateX(calc(100% + 24px));visibility:hidden;transition:transform .55s var(--ease),visibility 0s .55s}
+body.sepet-acik .cekmece{transform:none;visibility:visible;transition:transform .55s var(--ease),visibility 0s}
 .ck-bas{display:flex;justify-content:space-between;align-items:center;padding:22px 22px 14px}
 .ck-bas h3{font-size:36px}
 .ck-kargo{margin:0 22px;padding:14px;border-radius:16px;background:var(--grafit);color:var(--kirik);font-size:13px}
@@ -491,7 +491,7 @@ body.sepet-acik .cekmece{transform:none}
 .ck-k-ust b{color:var(--tur3)}
 .ck-pist{position:relative;height:8px;border-radius:4px;margin-top:10px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.13) 0 10px,transparent 10px 14px);overflow:hidden}
 .ck-pist i{position:absolute;left:0;top:0;bottom:0;background:var(--tur);transition:width .6s var(--ease);border-radius:4px}
-.ck-liste{flex:1;overflow:auto;padding:8px 22px}
+.ck-liste{flex:1;overflow:auto;overscroll-behavior:contain;padding:8px 22px}
 .ck-s{display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--cizgi);font-size:14px;animation:gel .4s var(--ease)}
 .ck-r{width:64px;height:80px;border-radius:12px;overflow:hidden;background:var(--kirik2)}
 .ck-r img{width:100%;height:100%;object-fit:cover}
@@ -611,14 +611,25 @@ body.sepet-acik .cekmece{transform:none}
   .lb-oklar{display:none}
   .lb-serit{margin:0 -16px;padding:0 16px 8px;scroll-padding:0 16px}
   .lb-k{width:72vw}
-  .urun-pen{top:auto;bottom:0;left:0;width:100%;max-height:92vh;border-radius:24px 24px 0 0;transform:translateY(100%);opacity:1;overflow:auto;-webkit-overflow-scrolling:touch}
+  .urun-pen{top:auto;bottom:0;left:0;width:100%;max-height:92vh;max-height:92svh;border-radius:24px 24px 0 0;transform:translateY(100%);opacity:1;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
   body.pen-acik .urun-pen{transform:none}
   .urun-pen .dt{grid-template-columns:1fr;max-height:none}
-  .urun-pen .dt-buyuk{height:auto;min-height:0;aspect-ratio:4/5;max-height:58vh;width:100%}
+  .urun-pen .dt-buyuk{height:auto;min-height:0;aspect-ratio:4/5;max-height:58vh;max-height:58svh;width:100%}
   .urun-pen .dt-bilgi{max-height:none;overflow:visible;padding:20px 18px 26px}
   .urun-pen .dt-bilgi h3{padding-right:0}
+  /* kapat düğmesi sağ üstte "Geniş kalıp mevcut" rozetini örtüyordu: rozet seri sayacının altına */
+  .urun-pen .dt-genis{right:auto;left:14px;top:48px}
   footer.alt{padding:34px 16px 24px}
   .alt-satir{flex-direction:column;text-align:center}
+}
+@media (max-width:420px){
+  .bb{grid-template-columns:minmax(0,1fr)}
+  .ol-izgara{grid-template-columns:minmax(0,1fr)}
+  /* "Kayıtlı: EU 42 · Koleksiyona git" dar ekranda sığmıyor, sayfayı yana kaydırıyordu: iki satıra iner */
+  #ol-kaydet{white-space:normal;text-align:center;line-height:1.2;padding:0 16px}
+}
+@media (max-width:359px){
+  .bb h2{font-size:calc((100vw - 34px) / 8.8)}
 }
 @media (max-width:420px){
   .numaram .etiket{display:none}
@@ -629,6 +640,12 @@ body.sepet-acik .cekmece{transform:none}
   .ol-num b{font-size:58px}
   .dt-numaralar{grid-template-columns:repeat(auto-fill,minmax(48px,1fr))}
   .filtre button{font-size:13px;padding:0 12px;height:38px}
+}
+/* Kısa ekranlarda (yatay telefon) sepet listesi ezilmesin: çekmecenin tamamı kayar */
+@media (max-height:720px){
+  .cekmece{overflow-y:auto;overscroll-behavior:contain}
+  .cekmece>*{flex-shrink:0}
+  .ck-liste{flex:1 0 auto;overflow:visible}
 }
 @media (hover:none){
   .k-hizli{display:none}

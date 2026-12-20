@@ -71,11 +71,21 @@
 
   // Görselin (x,y) odak noktasını, en-boy oranı A (genişlik/yükseklik) olan kutunun ortasına z yakınlıkla yerleştirir
   const AR = (i) => (i[0] === "l" ? 1.5 : 1.25);
-  function kirp(it, A = 1) {
+  // Telefonda bellek: f/k/ altında 640 px kopyalar; tarayıcı srcset ile ekran boyuna uygun olanı seçer
+  const BUYUK = /^[lpx]\d+$/;
+  const KUCUK = (i) => (BUYUK.test(i) ? `f/k/${i}.webp` : `f/${i}.webp`);
+  const SET_W = (i) => `f/k/${i}.webp 640w, f/${i}.webp ${i[0] === "l" ? 1100 : 1000}w`;
+  const KART_S = "(max-width:820px) 46vw, (max-width:1000px) 31vw, 24vw";
+  const YF_S = "(max-width:820px) 100vw, 42vw";
+  const resim = (i, s) => (BUYUK.test(i) ? `src="${KUCUK(i)}" srcset="${SET_W(i)}" sizes="${s}"` : `src="f/${i}.webp"`);
+  function kirp(it, A = 1, kucuk) {
     const ar = AR(it.i), z = it.z, w = z * 100, h = z * ar * A * 100;
     const L = Math.min(0, Math.max(100 - w, 50 - it.x * z));
     const T = Math.min(0, Math.max(100 - h, 50 - it.y * z * ar * A));
-    return `<img class="kirp" src="f/${it.i}.webp" alt="" draggable="false" style="width:${w.toFixed(1)}%;left:${L.toFixed(2)}%;top:${T.toFixed(2)}%">`;
+    // Telefonda kırpılmış karolar küçük kopyayı kullanır (yakınlaştırılmış küçük karede fark görünmez, bellek yarıya iner)
+    const zz = (v) => Math.round(z * v);
+    const kay = kucuk ? `src="${KUCUK(it.i)}"` : resim(it.i, `(max-width:820px) 100px, (max-width:1000px) ${zz(32)}vw, ${zz(15)}vw`);
+    return `<img class="kirp" ${kay} alt="" draggable="false" decoding="async" style="width:${w.toFixed(1)}%;left:${L.toFixed(2)}%;top:${T.toFixed(2)}%">`;
   }
 
   // ---------- GENEL ----------
@@ -112,7 +122,7 @@
     const kalan = Math.max(0, UCRETSIZ - net);
     $("#ck-kargo").innerHTML = (kalan ? `Ücretsiz kargoya <b>${tl(kalan)}</b> kaldı` : `Kargo ücretsiz`) + `<div class="c"><i style="width:${Math.min(100, (net / UCRETSIZ) * 100)}%"></i></div>`;
     $("#ck-liste").innerHTML = sepet.length
-      ? sepet.map((s, i) => `<div class="ck-k"><div class="r">${s.crop ? kirp(s.crop, 72 / 90) : `<img src="${s.img}" alt="" style="object-position:${s.op || "50% 50%"}">`}</div><div><b class="ad">${s.ad}</b><small>${s.beden}${s.not ? " · " + s.not : ""}</small><span class="adet"><button data-a="${i}" data-d="-1" aria-label="Azalt">−</button><span>${s.adet}</span><button data-a="${i}" data-d="1" aria-label="Artır">+</button></span></div><div class="ck-fiyat">${tl(s.f * s.adet)}${s.liste > s.f ? `<s>${tl(s.liste * s.adet)}</s>` : ""}</div></div>`).join("")
+      ? sepet.map((s, i) => `<div class="ck-k"><div class="r">${s.crop ? kirp(s.crop, 72 / 90, true) : `<img src="${s.img}" alt="" style="object-position:${s.op || "50% 50%"}">`}</div><div><b class="ad">${s.ad}</b><small>${s.beden}${s.not ? " · " + s.not : ""}</small><span class="adet"><button data-a="${i}" data-d="-1" aria-label="Azalt">−</button><span>${s.adet}</span><button data-a="${i}" data-d="1" aria-label="Artır">+</button></span></div><div class="ck-fiyat">${tl(s.f * s.adet)}${s.liste > s.f ? `<s>${tl(s.liste * s.adet)}</s>` : ""}</div></div>`).join("")
       : `<div class="ck-bos"><b>Sepetin boş.</b>Yeni sezon parçalarına göz at.<br><a class="alti" href="#yeni" data-ck-kapat>Yeni gelenler</a></div>`;
     $("#ck-alt").innerHTML = sepet.length
       ? `<label class="hd-sec"><input type="checkbox" id="hd-sec" ${hediye ? "checked" : ""}><span>Hediye paketi ekle · ${tl(PAKET)}<small>Fiyatsız fatura ve not kartıyla</small></span></label>
@@ -140,8 +150,8 @@
     const etk = u.e ? `%${Math.round((1 - u.f / u.e) * 100)}` : u.etk;
     return `<article class="uk" data-id="${u.id}">
       <div class="uk-g">
-        <img class="g1" src="f/${r.i}.webp" alt="${u.ad}" loading="lazy" style="object-position:${r.op || "50% 50%"}">
-        <img class="g2" src="f/${r.h || r.i + "d"}.webp" alt="" loading="lazy">
+        <img class="g1" ${resim(r.i, KART_S)} alt="${u.ad}" loading="lazy" decoding="async" style="object-position:${r.op || "50% 50%"}">
+        <img class="g2" ${resim(r.h || r.i + "d", KART_S)} alt="" loading="lazy" decoding="async">
         ${etk ? `<span class="etk${u.e ? " ind" : ""}">${etk}</span>` : ""}
         <button class="hizli-ac" data-ac aria-label="${u.ad} hızlı ekle" aria-expanded="false"><span>Hızlı ekle</span><i>+</i></button>
         <div class="hizli"><span>Beden seç</span><div class="hz-b">${bl.map((b) => `<button data-hb="${b}">${b}</button>`).join("")}</div></div>
@@ -156,8 +166,9 @@
     renkSec[u.id] = i;
     $$(".renkler button", kart).forEach((b, j) => b.classList.toggle("on", j === i));
     const g1 = $(".g1", kart), g2 = $(".g2", kart);
-    g1.src = `f/${r.i}.webp`; g1.style.objectPosition = r.op || "50% 50%";
-    g2.src = `f/${r.h || r.i + "d"}.webp`;
+    const yaz = (el, i) => { if (BUYUK.test(i)) { el.sizes = KART_S; el.srcset = SET_W(i); } else el.removeAttribute("srcset"); el.src = KUCUK(i); };
+    yaz(g1, r.i); g1.style.objectPosition = r.op || "50% 50%";
+    yaz(g2, r.h || r.i + "d");
   }
   const kapatHizli = () => $$(".uk.acik").forEach((k) => { k.classList.remove("acik"); $("[data-ac]", k).setAttribute("aria-expanded", "false"); });
   function kartTik(e) {
@@ -168,7 +179,7 @@
     const hb = e.target.closest("[data-hb]");
     if (hb) {
       const r = u.r[ri];
-      sepeteEkle({ key: u.id + ri, ad: u.ad, beden: hb.dataset.hb, f: u.f, liste: u.e || u.f, img: `f/${r.i}.webp`, op: r.op, not: r.ad });
+      sepeteEkle({ key: u.id + ri, ad: u.ad, beden: hb.dataset.hb, f: u.f, liste: u.e || u.f, img: KUCUK(r.i), op: r.op, not: r.ad });
       kart.classList.remove("acik"); yeniden($("#sepet-btn"), "titre");
       bildir(`Sepete eklendi · ${u.ad}, ${hb.dataset.hb}`);
       return;
@@ -188,7 +199,7 @@
   let aktifImg = $("#yas-img-a"), pasifImg = $("#yas-img-b");
   $("#yas-serit").innerHTML = YAS.map((y, i) => `<button role="tab" id="yas-t${i}" data-y="${i}" aria-selected="${i === yas}" aria-controls="yas-urun" tabindex="${i === yas ? 0 : -1}"><b>${y.ad}</b><span>yaş</span></button>`).join("");
   function fotoDegis(y) {
-    const t = ++fotoT, yeni = pasifImg, src = `f/${y.img}.webp`;
+    const t = ++fotoT, yeni = pasifImg, src = KUCUK(y.img);
     const goster = () => {
       if (t !== fotoT) return;
       yeni.classList.add("on"); aktifImg.classList.remove("on");
@@ -197,7 +208,7 @@
     };
     yeni.alt = y.alt; yeni.style.objectPosition = y.op;
     if (yeni.getAttribute("src") === src && yeni.complete) goster();
-    else { yeni.onload = goster; yeni.src = src; }
+    else { yeni.onload = goster; yeni.sizes = YF_S; yeni.srcset = SET_W(y.img); yeni.src = src; }
   }
   function yasCiz(anim) {
     const y = YAS[yas], liste = URUN.filter((u) => u.s.includes(yas) && u.id !== y.u).sort((a, b) => YENI.includes(a.id) - YENI.includes(b.id));
@@ -230,13 +241,16 @@
   });
   $("#yas-urun").addEventListener("click", (e) => { if (e.target.closest("[data-hepsi]")) { yasHepsi = true; yasCiz(true); } });
   $$("[data-yas]").forEach((a) => a.addEventListener("click", () => yasSec(+a.dataset.yas)));
-  addEventListener("load", () => YAS.forEach((y) => { const i = new Image(); i.src = `f/${y.img}.webp`; }));
+  // Yaş fotoğraflarını yalnızca kullanıcı yaş şeridine yaklaşınca önceden yükle (telefonda bellek)
+  let onYuklendi = false;
+  const onYukle = () => { if (onYuklendi) return; onYuklendi = true; YAS.forEach((y) => { const i = new Image(); i.sizes = YF_S; i.srcset = SET_W(y.img); i.src = KUCUK(y.img); }); };
+  ["pointerenter", "pointerdown", "focusin"].forEach((t) => $("#yas-serit").addEventListener(t, onYukle, { once: true }));
 
   // ---------- ÜRÜN PENCERESİ ----------
   let penU = null, penR = 0, penB = null;
   function penAc(u, ri = 0) {
     penU = u; penR = ri; penB = null;
-    penCiz(); menuKapat(); body.classList.add("pen-acik"); $("#urun-pen").setAttribute("aria-hidden", "false"); kilitle();
+    penCiz(); $("#urun-pen").scrollTop = 0; menuKapat(); body.classList.add("pen-acik"); $("#urun-pen").setAttribute("aria-hidden", "false"); kilitle();
     setTimeout(() => $("#urun-pen [data-kapat]")?.focus({ preventScroll: true }), 60);
   }
   function penKapat() { if (!body.classList.contains("pen-acik")) return; body.classList.remove("pen-acik"); $("#urun-pen").setAttribute("aria-hidden", "true"); kilitle(); }
@@ -272,7 +286,7 @@
     if (e.target.closest("[data-pekle]")) {
       if (!penB) { bildir("Önce beden seç"); yeniden($(".up-bedenler"), "titre"); return; }
       const r = penU.r[penR];
-      sepeteEkle({ key: penU.id + penR, ad: penU.ad, beden: penB, f: penU.f, liste: penU.e || penU.f, img: `f/${r.i}.webp`, op: r.op, not: r.ad });
+      sepeteEkle({ key: penU.id + penR, ad: penU.ad, beden: penB, f: penU.f, liste: penU.e || penU.f, img: KUCUK(r.i), op: r.op, not: r.ad });
       penKapat(); setTimeout(sepetAc, 250);
     }
   });
@@ -291,7 +305,7 @@
     // yalnızca değişen yuvaları yeniden çiz, böylece yeni parça yumuşakça belirir
     const slot = $("#so-slot");
     if (!slot.children.length) slot.innerHTML = SET.map((g) => `<div class="slot" data-g="${g.k}">${g.ad}</div>`).join("");
-    sec.forEach(({ g, p }) => { if (oncekiSec[g.k] !== (p && p.id)) { $(`.slot[data-g="${g.k}"]`, slot).innerHTML = p ? kirp(p) : g.ad; } });
+    sec.forEach(({ g, p }) => { if (oncekiSec[g.k] !== (p && p.id)) { $(`.slot[data-g="${g.k}"]`, slot).innerHTML = p ? kirp(p, 1, true) : g.ad; } });
     oncekiSec = Object.fromEntries(sec.map(({ g, p }) => [g.k, p && p.id]));
     $$("#so-adim i").forEach((i, k) => i.classList.toggle("on", k < n));
     $("#so-durum").textContent = `${n} / 3 parça`;
@@ -300,7 +314,7 @@
     $("#so-toplam").innerHTML = `<span>Set toplamı${oran ? `<em>%${oran * 100}</em>` : ""}</span><span>${oran ? `<s>${tl(liste)}</s>` : ""}<b>${tl(son)}</b></span>`;
     $("#set-ekle").disabled = $("#sm-ekle").disabled = n < 2;
     $("#set-ekle").textContent = n < 2 ? (n ? "Bir parça daha seç" : "En az 2 parça seç") : `Seti sepete ekle · ${tl(son)}`;
-    $("#sm-kutu").innerHTML = sec.map(({ p }) => `<span class="sm-k">${p ? kirp(p) : ""}</span>`).join("");
+    $("#sm-kutu").innerHTML = sec.map(({ p }) => `<span class="sm-k">${p ? kirp(p, 1, true) : ""}</span>`).join("");
     $("#sm-yazi").innerHTML = `${n} / 3 parça${oran ? ` · %${oran * 100}` : ""}`;
   }
   $("#set-sec").addEventListener("click", (e) => {

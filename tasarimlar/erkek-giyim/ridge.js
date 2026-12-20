@@ -206,7 +206,9 @@
     const sr = serit.getBoundingClientRect(), mid = sr.left + cw / 2;
     looklar.forEach((l, i) => {
       const r = l.getBoundingClientRect();
-      if (r.right < sr.left - 200 || r.left > sr.right + 200) return;
+      // katman yalnızca ekrana yakın görünümlerde (14 büyük katman iOS'ta GPU belleğini şişiriyordu)
+      if (r.right < sr.left - 200 || r.left > sr.right + 200) { if (lkg[i]._wc) { lkg[i].style.willChange = ""; lkg[i]._wc = 0; } return; }
+      if (!lkg[i]._wc) { lkg[i].style.willChange = "transform"; lkg[i]._wc = 1; }
       const d = Math.max(-1.5, Math.min(1.5, (r.left + r.width / 2 - mid) / cw));
       lkg[i].style.transform = `translateX(${(-d * 3.6).toFixed(2)}%) scale(1.12)`;
     });
@@ -591,10 +593,14 @@
 
   // ---------- 5. KOLEKSİYON ----------
   const urunTip = (u) => u.tip || (u.kat === "aks" ? "std" : "giy");
+  // ızgara kartlarına f/k/ (640 px) varyantı: telefonda çözülen görsel belleği düşer, büyük ekranda asıl dosya
+  const GW = (n) => (n[0] === "l" ? 1200 : n[0] === "d" ? 1100 : 1000);
+  const IZ = "(max-width:820px) 50vw, (max-width:1000px) 33vw, 25vw";
+  const ss = (n) => `src="f/${n}.webp" srcset="f/k/${n}.webp 640w, f/${n}.webp ${GW(n)}w" sizes="${IZ}"`;
   $("#izgara").innerHTML = URUN.map((u, n) => {
     const tip = urunTip(u), ol = OLCEK[tip];
     return `<article class="uk" data-id="${u.id}" data-kat="${u.kat}" style="animation-delay:${(n % 4) * 60}ms">
-      <div class="zem"><img class="ana" src="f/${u.i}.webp" alt="${u.ad}" loading="lazy">${u.h ? `<img class="arka" src="f/${u.h}.webp" alt="" loading="lazy">` : ""}
+      <div class="zem"><img class="ana" ${ss(u.i)} alt="${u.ad}" loading="lazy" decoding="async">${u.h ? `<img class="arka" ${ss(u.h)} alt="" loading="lazy" decoding="async">` : ""}
         ${u.e ? `<span class="rz ind">−%${Math.round((1 - u.f / u.e) * 100)}</span>` : u.rz ? `<span class="rz">${u.rz}</span>` : ""}
         <span class="etiket kod">RDG-${String(n + 101)}</span>
         <div class="hizli"><span class="etiket">Hızlı ekle · beden</span><div>${ol.map((b) => `<button data-hb="${b}" ${(u.yok || []).includes(b) ? "disabled" : ""}>${b}</button>`).join("")}</div></div>
@@ -639,7 +645,7 @@
   function penKapat() { document.body.classList.remove("pen-acik"); $("#urun-pen").setAttribute("aria-hidden", "true"); }
   function penCiz() {
     const u = penU, tip = urunTip(u), gs = [u.i, u.h].filter(Boolean), giy = tip === "giy";
-    $("#urun-pen").innerHTML = `<div class="up-gorsel"><img src="f/${gs[penG]}.webp" alt="${u.ad}">${gs.length > 1 ? `<div class="up-kucuk">${gs.map((g, i) => `<button data-g="${i}" class="${i === penG ? "on" : ""}" style="background-image:url(f/${g}.webp)" aria-label="Görsel ${i + 1}"></button>`).join("")}</div>` : ""}</div>
+    $("#urun-pen").innerHTML = `<div class="up-gorsel"><img src="f/${gs[penG]}.webp" alt="${u.ad}">${gs.length > 1 ? `<div class="up-kucuk">${gs.map((g, i) => `<button data-g="${i}" class="${i === penG ? "on" : ""}" style="background-image:url(f/k/${g}.webp)" aria-label="Görsel ${i + 1}"></button>`).join("")}</div>` : ""}</div>
       <div class="up-bilgi"><button class="kapat" data-kapat aria-label="Kapat">✕</button>
         <span class="etiket">RDG-${URUN.indexOf(u) + 101} · ${u.kat === "ceket" ? "Ceket & palto" : u.kat === "ust" ? "Üst giyim" : "Aksesuar"}</span>
         <h3>${u.ad}</h3>

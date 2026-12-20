@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0F080D">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="shade.css?v=2">
+<link rel="stylesheet" href="shade.css?v=5">
 </head>
 <body>
 <div class="demo-serit">Bu bir <a href="../../" target="_top">E-Ticaret Lab</a> demo tasarımıdır · Görseller örnektir</div>
@@ -33,9 +33,9 @@
     <ul class="sh-sayi"><li><b>64</b><span>ton</span></li><li><b>24 sa</b><span>kalıcılık</span></li><li><b>%100</b><span>vegan formül</span></li></ul>
   </div>
   <div class="sh-sahne" id="sh-sahne">
-    <figure class="sk sk1"><img class="gri" src="f/m12.webp" alt=""><img class="renkli" src="f/m12.webp" alt="Duman göz makyajı"><figcaption><span class="etiket">No.12</span>Duman</figcaption></figure>
-    <figure class="sk sk2"><img class="gri" src="f/m3.webp" alt=""><img class="renkli" src="f/m3.webp" alt="Turkuaz simli göz ve kırmızı dudak"><figcaption><span class="etiket">No.03</span>Altın Toz</figcaption></figure>
-    <figure class="sk sk3"><img class="gri" src="f/m8.webp" alt=""><img class="renkli" src="f/m8.webp" alt="Turkuaz eyeliner makyajı"><figcaption><span class="etiket">No.08</span>Gece Mavisi</figcaption></figure>
+    <figure class="sk sk1"><img class="gri" src="f/m12.webp" srcset="f/kk/m12.webp 320w, f/k/m12.webp 640w, f/m12.webp 1000w" sizes="(max-width:820px) 54vw, 27vw" alt=""><img class="renkli" src="f/m12.webp" srcset="f/kk/m12.webp 320w, f/k/m12.webp 640w, f/m12.webp 1000w" sizes="(max-width:820px) 54vw, 27vw" alt="Duman göz makyajı"><figcaption><span class="etiket">No.12</span>Duman</figcaption></figure>
+    <figure class="sk sk2"><img class="gri" src="f/m3.webp" srcset="f/kk/m3.webp 320w, f/k/m3.webp 640w, f/m3.webp 1000w" sizes="(max-width:820px) 54vw, 27vw" alt=""><img class="renkli" src="f/m3.webp" srcset="f/kk/m3.webp 320w, f/k/m3.webp 640w, f/m3.webp 1000w" sizes="(max-width:820px) 54vw, 27vw" alt="Turkuaz simli göz ve kırmızı dudak"><figcaption><span class="etiket">No.03</span>Altın Toz</figcaption></figure>
+    <figure class="sk sk3"><img class="gri" src="f/m8.webp" srcset="f/kk/m8.webp 320w, f/k/m8.webp 640w, f/m8.webp 1000w" sizes="(max-width:820px) 54vw, 27vw" alt=""><img class="renkli" src="f/m8.webp" srcset="f/kk/m8.webp 320w, f/k/m8.webp 640w, f/m8.webp 1000w" sizes="(max-width:820px) 54vw, 27vw" alt="Turkuaz eyeliner makyajı"><figcaption><span class="etiket">No.08</span>Gece Mavisi</figcaption></figure>
     <span class="etiket sh-ipucu" id="sh-ipucu">✦ Işığı gezdir, renkler uyansın</span>
   </div>
 </section>
@@ -47,12 +47,12 @@
   <div class="bb"><div><span class="etiket">Renk dene</span><h2>Rujunu sürmeden<br><em>dene.</em></h2></div><p>Yelpazeden bir ton çek, bitişini seç. Çizgiyi sürükleyip önceyi ve sonrayı karşılaştır.</p></div>
   <div class="rd-izgara">
     <div class="dudak" id="dudak">
-      <img class="d-taban" src="f/p9.webp" alt="Dudak yakın çekim" draggable="false">
+      <img class="d-taban" src="f/p9.webp" alt="Dudak yakın çekim" draggable="false" loading="lazy" decoding="async">
       <div class="d-yeni" id="d-yeni">
-        <img class="d-taban" src="f/p9.webp" alt="" draggable="false">
-        <img class="d-lum" id="d-lum" src="f/p9.webp" alt="" draggable="false">
+        <img class="d-taban" src="f/p9.webp" alt="" draggable="false" loading="lazy" decoding="async">
+        <img class="d-lum" id="d-lum" src="f/p9.webp" alt="" draggable="false" loading="lazy" decoding="async">
         <i class="d-renk" id="d-renk"></i>
-        <img class="d-parla" id="d-parla" src="f/p9.webp" alt="" draggable="false">
+        <img class="d-parla" id="d-parla" src="f/p9.webp" alt="" draggable="false" loading="lazy" decoding="async">
         <i class="d-isilti" id="d-isilti"></i>
       </div>
       <button class="ayirac" id="ayirac" aria-label="Önce ve sonra karşılaştırma çizgisi"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></button>
@@ -178,6 +178,6 @@
 </aside>
 <div class="bildirim" id="bildirim"></div>
 
-<script src="shade.js?v=2"></script>
+<script src="shade.js?v=5"></script>
 </body>
 </html>

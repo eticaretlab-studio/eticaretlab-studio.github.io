@@ -93,12 +93,19 @@
   let bt;
   const bildir = (m) => { const b = $("#bildirim"); b.textContent = m; b.classList.add("on"); clearTimeout(bt); bt = setTimeout(() => b.classList.remove("on"), 2400); };
   const AR = (i) => (i[0] === "l" ? 1.5 : 1.25);
+  // Küçük ekranlarda bellek dostu görsel: f/k/ altında 640 px kopyalar, büyükler yakınlaştırma için
+  const KUCUK = (i) => `f/k/${i}.webp`;
+  const SET_W = (i) => `f/k/${i}.webp 640w, f/${i}.webp ${i[0] === "l" ? 1100 : 1000}w`;
+  const KART_S = "(max-width:820px) 46vw, (max-width:1000px) 31vw, (max-width:1300px) 24vw, 310px";
+  const KH_S = "(max-width:820px) min(270px, 70vw), 430px";
+  const resim = (i, s) => `src="${KUCUK(i)}" srcset="${SET_W(i)}" sizes="${s}"`;
   // Görselin (x,y) odak noktasını, en-boy oranı A olan kutunun ortasına z yakınlıkla yerleştirir
-  function kirp(it, A = 1) {
+  function kirp(it, A = 1, kucuk) {
     const ar = AR(it.i), z = it.z, w = z * 100, h = z * ar * A * 100;
     const L = Math.min(0, Math.max(100 - w, 50 - it.x * z));
     const T = Math.min(0, Math.max(100 - h, 50 - it.y * z * ar * A));
-    return `<img class="kirp" src="f/${it.i}.webp" alt="" draggable="false" style="width:${w.toFixed(1)}%;left:${L.toFixed(2)}%;top:${T.toFixed(2)}%">`;
+    const kay = kucuk ? `src="${KUCUK(it.i)}"` : resim(it.i, `(max-width:820px) 100px, ${Math.round(z * 190)}px`);
+    return `<img class="kirp" ${kay} alt="" draggable="false" decoding="async" style="width:${w.toFixed(1)}%;left:${L.toFixed(2)}%;top:${T.toFixed(2)}%">`;
   }
   const gorunur = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.top >= 0 && r.bottom <= innerHeight; };
 
@@ -132,7 +139,7 @@
     const kalan = Math.max(0, UCRETSIZ - ara);
     $("#ck-kargo").innerHTML = (kalan ? `Ücretsiz kargoya <b>${tl(kalan)}</b> kaldı` : `<b>Kargo bizden!</b> Ücretsiz gönderim kazandın.`) + `<div class="c"><i style="width:${Math.min(100, (ara / UCRETSIZ) * 100)}%"></i></div>`;
     $("#ck-liste").innerHTML = sepet.length
-      ? sepet.map((s, i) => `<div class="ck-k"><div class="r">${s.crop ? kirp(s.crop, 64 / 76) + `<span class="say">${s.parca} parça</span>` : `<img src="${s.img}" alt="" style="object-position:${s.op || "50% 50%"}">`}</div><div><b class="ad">${s.ad}${s.etk ? `<span class="etk">${s.etk}</span>` : ""}</b><small>${s.beden} cm · ${BEDEN_YAS[s.beden]}${s.not ? "<br>" + s.not : ""}</small><span class="adet"><button data-a="${i}" data-d="-1" aria-label="Azalt">−</button><span>${s.adet}</span><button data-a="${i}" data-d="1" aria-label="Artır">+</button></span></div><div class="ck-fiyat">${tl(s.f * s.adet)}${s.liste > s.f ? `<s>${tl(s.liste * s.adet)}</s>` : ""}</div></div>`).join("")
+      ? sepet.map((s, i) => `<div class="ck-k"><div class="r">${s.crop ? kirp(s.crop, 64 / 76, true) + `<span class="say">${s.parca} parça</span>` : `<img src="${s.img}" alt="" style="object-position:${s.op || "50% 50%"}">`}</div><div><b class="ad">${s.ad}${s.etk ? `<span class="etk">${s.etk}</span>` : ""}</b><small>${s.beden} cm · ${BEDEN_YAS[s.beden]}${s.not ? "<br>" + s.not : ""}</small><span class="adet"><button data-a="${i}" data-d="-1" aria-label="Azalt">−</button><span>${s.adet}</span><button data-a="${i}" data-d="1" aria-label="Artır">+</button></span></div><div class="ck-fiyat">${tl(s.f * s.adet)}${s.liste > s.f ? `<s>${tl(s.liste * s.adet)}</s>` : ""}</div></div>`).join("")
       : `<div class="ck-bos"><b>Sepetin boş.</b><br>Kadranı çevir, yaşına uygun parçaları keşfet.</div>`;
     let hh = "";
     if (sepet.length) {
@@ -224,7 +231,7 @@
   let sonImg = YAS[S.stop].img;
   function resimDegis(y) {
     const c = $("#cerceve"), im = new Image();
-    im.src = `f/${y.img}.webp`; im.alt = y.alt; im.style.objectPosition = y.op; im.className = "yeni";
+    im.sizes = KH_S; im.srcset = SET_W(y.img); im.src = KUCUK(y.img); im.alt = y.alt; im.style.objectPosition = y.op; im.className = "yeni";
     c.appendChild(im); yeniden(c, "zipla");
     const temizle = () => { let p = im.previousElementSibling; while (p) { const q = p.previousElementSibling; if (p.tagName === "IMG") p.remove(); p = q; } im.classList.remove("yeni"); };
     im.addEventListener("animationend", temizle, { once: true });
@@ -262,7 +269,7 @@
     const ri = renkSec[u.id] || 0, r = u.r[ri], bl = S.tumYas ? urunBedenleri(u) : YAS[S.stop].cm, yok = u.yok || [];
     const hazir = S.beden && urunBedenleri(u).includes(S.beden) && !yok.includes(S.beden);
     return `<article class="uk" data-id="${u.id}" style="--bg:${PASTEL[URUN.indexOf(u) % 4]};animation-delay:${Math.min(k, 8) * 45}ms">
-      <div class="zem"><img class="on-g" src="f/${r.i}.webp" alt="${u.ad}" loading="lazy" style="object-position:${r.op || "50% 50%"}">${r.h ? `<img class="arka" src="f/${r.h}.webp" alt="" loading="lazy" style="object-position:${r.op || "50% 50%"}">` : ""}
+      <div class="zem"><img class="on-g" ${resim(r.i, KART_S)} alt="${u.ad}" loading="lazy" decoding="async" style="object-position:${r.op || "50% 50%"}">${r.h ? `<img class="arka" ${resim(r.h, KART_S)} alt="" loading="lazy" decoding="async" style="object-position:${r.op || "50% 50%"}">` : ""}
         <span class="yas-et">${yasAraligi(u.s)}</span>
         ${u.e ? `<span class="rz ind">%${Math.round((1 - u.f / u.e) * 100)}</span>` : u.rz ? `<span class="rz">${u.rz}</span>` : ""}
         ${hazir ? `<button class="ekle-btn hazir" data-hizli="${S.beden}" aria-label="${S.beden} beden hızlı ekle">+ ${S.beden}</button>` : `<button class="ekle-btn" data-ac aria-label="${u.ad} hızlı ekle">+</button>`}
@@ -287,15 +294,15 @@
     clearTimeout(kart._t);
     kart._t = setTimeout(() => {
       const bitti = () => img.classList.remove("gecis");
-      img.onload = bitti; img.src = `f/${r.i}.webp`; img.style.objectPosition = r.op || "50% 50%"; if (img.complete) bitti();
+      img.onload = bitti; img.srcset = SET_W(r.i); img.src = KUCUK(r.i); img.style.objectPosition = r.op || "50% 50%"; if (img.complete) bitti();
       const eski = $(".zem .arka", kart); if (eski) eski.remove();
-      if (r.h) img.insertAdjacentHTML("afterend", `<img class="arka" src="f/${r.h}.webp" alt="">`);
+      if (r.h) img.insertAdjacentHTML("afterend", `<img class="arka" ${resim(r.h, KART_S)} alt="" decoding="async">`);
     }, 220);
   }
   const kapatHizli = () => $$(".uk.acik").forEach((k) => k.classList.remove("acik"));
   function hizliEkle(u, ri, b, kart) {
     const r = u.r[ri];
-    sepeteEkle({ key: u.id + ri, ad: u.ad, beden: b, f: u.f, liste: u.f, img: `f/${r.i}.webp`, op: r.op, not: r.ad }, $(".zem .on-g", kart));
+    sepeteEkle({ key: u.id + ri, ad: u.ad, beden: b, f: u.f, liste: u.f, img: KUCUK(r.i), op: r.op, not: r.ad }, $(".zem .on-g", kart));
     kart.classList.remove("acik");
     bildir(`${u.ad} · ${b} cm sepette`);
   }
@@ -317,7 +324,7 @@
   function penAc(u, ri) {
     penU = u; penR = ri;
     penB = S.beden && urunBedenleri(u).includes(S.beden) && !(u.yok || []).includes(S.beden) ? S.beden : null;
-    penCiz(); body.classList.add("pen-acik"); $("#urun-pen").setAttribute("aria-hidden", "false");
+    penCiz(); $("#urun-pen").scrollTop = 0; body.classList.add("pen-acik"); $("#urun-pen").setAttribute("aria-hidden", "false");
   }
   function penKapat() { body.classList.remove("pen-acik"); $("#urun-pen").setAttribute("aria-hidden", "true"); }
   function rozetler(u) {
@@ -352,7 +359,7 @@
     if (e.target.closest("[data-pekle]")) {
       if (!penB) { bildir("Önce yaş/beden seç"); yeniden($(".up-bedenler"), "titre"); return; }
       const r = penU.r[penR];
-      sepeteEkle({ key: penU.id + penR, ad: penU.ad, beden: penB, f: penU.f, liste: penU.f, img: `f/${r.i}.webp`, op: r.op, not: r.ad }, $(".up-gorsel img"));
+      sepeteEkle({ key: penU.id + penR, ad: penU.ad, beden: penB, f: penU.f, liste: penU.f, img: KUCUK(r.i), op: r.op, not: r.ad }, $(".up-gorsel img"));
       setTimeout(() => { penKapat(); sepetAc(); }, 500);
     }
   });
@@ -475,7 +482,7 @@
     const sec = secilenler(), dolu = sec.filter((x) => x.p), n = dolu.length, oran = n >= 3 ? 0.2 : n === 2 ? 0.1 : 0;
     karoDurum();
     const kutu = $("#set-kutu");
-    $("#sk-ic").innerHTML = dolu.map(({ g, p }) => `<div class="kp${g.k === yeniG ? " dus" : ""}" data-g="${g.k}">${kirp(p)}</div>`).join("");
+    $("#sk-ic").innerHTML = dolu.map(({ g, p }) => `<div class="kp${g.k === yeniG ? " dus" : ""}" data-g="${g.k}">${kirp(p, 1, true)}</div>`).join("");
     if (yeniG) yeniden(kutu, "ezil");
     clearTimeout(kapakT);
     if (n === 3 && yeniG) { kutu.classList.remove("kapali"); kapakT = setTimeout(() => { if (secilenler().every((x) => x.p)) kutu.classList.add("kapali"); }, 800); }
@@ -483,12 +490,12 @@
     $("#il-dolu").style.width = (n / 3) * 100 + "%";
     $$(".il-bar span, #il-adim span").forEach((s) => s.classList.toggle("on", +s.dataset.s <= n));
     $("#il-mesaj").innerHTML = ["İlk parçayı seç, kutu seni bekliyor.", "Bir parça daha ekle, <b>%10</b> indirim kap.", "Son parça! <b>%20</b> indirim ve kutu kapanıyor.", "Harika! <b>%20 set indirimi</b> kazandın."][n];
-    $("#set-liste").innerHTML = sec.map(({ g, p }) => (p ? `<li><span class="m">${kirp(p)}</span><span><small>${g.ad}</small>${p.ad}</span><b>${tl(p.f)}</b><button class="x" data-sil="${g.k}" aria-label="${p.ad} çıkar">✕</button></li>` : `<li class="bos"><span class="m">+</span><span><small>${g.ad}</small>Henüz seçilmedi</span></li>`)).join("");
+    $("#set-liste").innerHTML = sec.map(({ g, p }) => (p ? `<li><span class="m">${kirp(p, 1, true)}</span><span><small>${g.ad}</small>${p.ad}</span><b>${tl(p.f)}</b><button class="x" data-sil="${g.k}" aria-label="${p.ad} çıkar">✕</button></li>` : `<li class="bos"><span class="m">+</span><span><small>${g.ad}</small>Henüz seçilmedi</span></li>`)).join("");
     const liste = dolu.reduce((t, x) => t + x.p.f, 0), son = Math.round(liste * (1 - oran));
     $("#set-toplam").innerHTML = `<span>Set toplamı${oran ? `<span class="rozet">%${oran * 100}</span>` : ""}</span><span>${oran ? `<s>${tl(liste)}</s>` : ""}<b>${tl(son)}</b></span>`;
     $("#set-ekle").disabled = $("#sm-ekle").disabled = n < 2;
     $("#set-ekle").textContent = n < 2 ? "En az 2 parça seç" : `Seti sepete ekle · ${tl(son)}`;
-    $("#sm-kutu").innerHTML = sec.map(({ p }) => `<span class="sm-k${p ? " dolu" : ""}">${p ? kirp(p) : ""}</span>`).join("");
+    $("#sm-kutu").innerHTML = sec.map(({ p }) => `<span class="sm-k${p ? " dolu" : ""}">${p ? kirp(p, 1, true) : ""}</span>`).join("");
     $("#sm-yazi").innerHTML = `${n}/3 parça${oran ? ` · <b>%${oran * 100}</b>` : ""}`;
     if (n === 3 && oncekiN < 3 && yeniG) {
       setTimeout(() => {
@@ -565,7 +572,7 @@
   // ---------- KONFETİ ----------
   const kv = $("#konfeti"), kc = kv.getContext("2d");
   let parca = [], kRaf = 0;
-  function kvBoyut() { const d = devicePixelRatio || 1; kv.width = innerWidth * d; kv.height = innerHeight * d; kc.setTransform(d, 0, 0, d, 0, 0); }
+  function kvBoyut() { const d = Math.min(2, devicePixelRatio || 1); kv.width = innerWidth * d; kv.height = innerHeight * d; kc.setTransform(d, 0, 0, d, 0, 0); }
   function konfeti(x, y, n = 150) {
     if (azHareket) return;
     if (!kRaf) kvBoyut();
@@ -588,7 +595,7 @@
       kc.restore();
     }
     parca = parca.filter((p) => p.y < innerHeight + 40 && p.om > 0);
-    if (parca.length) kRaf = requestAnimationFrame(konfetiAdim); else { kc.clearRect(0, 0, innerWidth, innerHeight); kRaf = 0; }
+    if (parca.length) kRaf = requestAnimationFrame(konfetiAdim); else { kv.width = kv.height = 0; kRaf = 0; }
   }
 
   // ---------- KULÜP ----------
@@ -603,7 +610,10 @@
   });
   let rt;
   addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { cetvelKur(); bdGuncelle(); if (kRaf) kvBoyut(); }, 120); });
-  addEventListener("load", () => YAS.forEach((y) => { const i = new Image(); i.src = `f/${y.img}.webp`; }));
+  // Kadran görsellerini yalnızca kullanıcı kadrana dokununca önceden yükle (telefonda bellek)
+  let onYuklendi = false;
+  const onYukle = () => { if (onYuklendi) return; onYuklendi = true; YAS.forEach((y) => { const i = new Image(); i.sizes = KH_S; i.srcset = SET_W(y.img); i.src = KUCUK(y.img); }); };
+  ["pointerenter", "pointerdown", "focus"].forEach((t) => svg.addEventListener(t, onYukle, { once: true }));
 
   // ---------- BAŞLANGIÇ ----------
   kdCiz(); kahramanGuncelle(); izgaraCiz(); bedenSecenek();

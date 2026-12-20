@@ -5,6 +5,12 @@
   const tl = (n) => Math.round(n).toLocaleString("tr-TR") + " TL";
   const kis = (a, b, c) => Math.max(b, Math.min(c, a));
   const img = (i) => `f/${i}.webp`;
+  // Telefonda bellek: f/k/ altında 640 px kopyalar; tarayıcı srcset ile ekrana uygun olanı seçer
+  const kucuk = (i) => `f/k/${i}.webp`;
+  const GEN = (i) => (/-y$/.test(i) ? 800 : /-k$/.test(i) && !/^p/.test(i) ? 900 : i[0] === "l" && !i.includes("-") ? 1100 : 1000);
+  const setW = (i) => `f/k/${i}.webp 640w, f/${i}.webp ${GEN(i)}w`;
+  const resim = (i, s) => `src="${kucuk(i)}" srcset="${setW(i)}" sizes="${s}"`;
+  const KART_S = "(max-width:820px) 46vw, (max-width:1000px) 31vw, 24vw";
   const azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // Beyaz zeminli ürün fotoğrafları: kart zemininde "multiply" ile sıcak tona oturur
   const BEYAZ = new Set(["p4", "p4-y", "p5", "p5-y", "p6-r", "p6-y", "p8-r", "p8-y", "p9-r", "p9-y", "p1-r", "p1-y", "l13", "l13-y", "l14", "l14-y"]);
@@ -100,7 +106,7 @@
     const kalan = Math.max(0, UCRETSIZ - top);
     $("#ck-kargo").innerHTML = (kalan ? `Ücretsiz kargoya ${tl(kalan)} kaldı.` : "Kargo ücretsiz.") + `<div class="c"><i style="width:${Math.min(100, (top / UCRETSIZ) * 100)}%"></i></div>`;
     $("#ck-liste").innerHTML = sepet.length
-      ? sepet.map((s, i) => `<div class="ck-k"><div class="r"><img class="${sinif(s.gi)}" src="${img(s.gi)}" alt=""></div><div><b style="font-weight:400">${s.ad}</b><small>${s.not}</small><span class="adet"><button data-a="${i}" data-d="-1" aria-label="Azalt">−</button><span>${s.adet}</span><button data-a="${i}" data-d="1" aria-label="Arttır">+</button></span></div><span>${tl(s.f * s.adet)}</span></div>`).join("")
+      ? sepet.map((s, i) => `<div class="ck-k"><div class="r"><img class="${sinif(s.gi)}" src="${kucuk(s.gi)}" alt=""></div><div><b style="font-weight:400">${s.ad}</b><small>${s.not}</small><span class="adet"><button data-a="${i}" data-d="-1" aria-label="Azalt">−</button><span>${s.adet}</span><button data-a="${i}" data-d="1" aria-label="Arttır">+</button></span></div><span>${tl(s.f * s.adet)}</span></div>`).join("")
       : `<div class="ck-bos">Sepetin boş.</div>`;
     $("#ck-alt").innerHTML = sepet.length ? `<div class="t"><span>Ara toplam</span><span>${tl(top)}</span></div><small>KDV dahil. Kargo ödeme adımında hesaplanır.</small><button class="btn" id="odeme">Ödemeye geç</button>` : "";
   }
@@ -130,13 +136,13 @@
     return `<div class="aski" data-i="${i}">
       <svg class="kanca" viewBox="0 0 14 26" aria-hidden="true"><path d="M7 0v13"/><circle cx="7" cy="18" r="4.6"/></svg>
       <div class="sarkac"><svg class="kayis" aria-hidden="true"></svg>
-        <button class="kart" data-id="${id}" aria-label="${u.ad}, ${tl(fiyat(u))}. Ürünü incele"><img class="${sinif(g)}" src="${img(g)}" alt="" draggable="false" ${i > 3 ? 'loading="lazy"' : ""}></button>
+        <button class="kart" data-id="${id}" aria-label="${u.ad}, ${tl(fiyat(u))}. Ürünü incele"><img class="${sinif(g)}" ${resim(g, "(max-width:820px) 58vw, 262px")} alt="" draggable="false" ${i > 3 ? 'loading="lazy" decoding="async"' : ""}></button>
       </div>
       <div class="etiket"><span>${u.ad}</span><span>${tl(fiyat(u))}</span></div>
     </div>`;
   }).join("");
   const askilar = $$(".aski", ray).map((el, i) => ({ el, s: $(".sarkac", el), k: $(".kart", el), sv: $(".kayis", el), d: SALINIM[i], th: 0, om: 0 }));
-  let off = 0, v = 0, hedef = null, sur = null, son = performance.now(), oncekiOff = 0, vRaf = 0, rafAcc = 0, rafGorunur = false, sonSurukleme = 0;
+  let off = 0, v = 0, hedef = null, sur = null, son = performance.now(), oncekiOff = 0, vRaf = 0, rafAcc = 0, rafGorunur = false, sonSurukleme = 0, dRaf = 0;
   let minOff = 0, pistW = 1, rayW = 1, adimPx = 300;
   function kayisCiz() {
     const taban = innerWidth < 820 ? 38 : 48;
@@ -152,7 +158,7 @@
     adimPx = askilar.length > 1 ? askilar[1].el.offsetLeft - askilar[0].el.offsetLeft : 300;
     off = kis(off, minOff, 0); if (hedef !== null) hedef = kis(hedef, minOff, 0);
     bar.style.width = Math.min(100, (pistW / rayW) * 100) + "%";
-    ilerlemeCiz();
+    ilerlemeCiz(); uyan();
   }
   function ilerlemeCiz() {
     const tw = Math.min(100, (pistW / rayW) * 100), oran = minOff ? kis(off / minOff, 0, 1) : 0;
@@ -160,7 +166,13 @@
     $("#raf-geri").disabled = oran < 0.01; $("#raf-ileri").disabled = oran > 0.99 || !minOff;
   }
   const K = 28, C = 3.1, SINIR = 9;
+  // Döngü yalnızca bir şey hareket ederken döner; askılar durulunca uyur, dokunuş/kaydırma/görünürlük uyandırır
+  function uyan() {
+    if (dRaf || !rafGorunur || document.hidden) return;
+    son = performance.now(); dRaf = requestAnimationFrame(dongu);
+  }
   function dongu(t) {
+    dRaf = 0;
     const dt = Math.min(0.034, Math.max(0.001, (t - son) / 1000)); son = t;
     if (rafGorunur) {
       if (!sur) {
@@ -183,13 +195,15 @@
       }
       ilerlemeCiz();
     }
-    requestAnimationFrame(dongu);
+    if (Math.abs(rafAcc) < 1) rafAcc = 0;
+    const hareket = sur || hedef !== null || v !== 0 || off > 0 || off < minOff || rafAcc !== 0 || askilar.some((a) => a.th || a.om);
+    if (hareket && rafGorunur && !document.hidden) dRaf = requestAnimationFrame(dongu);
   }
   // Üzerinden geçince imlecin yönüne göre hafifçe sallanır
   pist.addEventListener("pointerdown", (e) => {
     if (e.button > 0) return;
     sur = { x0: e.clientX, o0: off, m: 0, id: e.pointerId, yakala: false, ornek: [{ x: e.clientX, t: performance.now() }] };
-    hedef = null; v = 0;
+    hedef = null; v = 0; uyan();
   });
   pist.addEventListener("pointermove", (e) => {
     if (sur && e.pointerId === sur.id) {
@@ -198,7 +212,7 @@
       if (sur.yakala) {
         let n = sur.o0 + dx;
         if (n > 0) n *= 0.35; else if (n < minOff) n = minOff + (n - minOff) * 0.35;
-        off = n;
+        off = n; uyan();
       }
       sur.ornek.push({ x: e.clientX, t: performance.now() }); if (sur.ornek.length > 6) sur.ornek.shift();
       return;
@@ -206,14 +220,14 @@
     if (e.pointerType === "touch" || azHareket) return;
     const k = e.target.closest(".kart"); if (!k) return;
     const a = askilar[+k.closest(".aski").dataset.i];
-    a.om = kis(a.om - kis(e.movementX || 0, -20, 20) * 1.1, -34, 34);
+    a.om = kis(a.om - kis(e.movementX || 0, -20, 20) * 1.1, -34, 34); uyan();
   });
   const birak = (e, iptal) => {
     if (!sur || e.pointerId !== sur.id) return;
     const o = sur.ornek, a = o[0], b = o[o.length - 1], sure = (b.t - a.t) / 1000;
     v = !iptal && sur.yakala && sure > 0.008 && performance.now() - b.t < 90 ? kis((b.x - a.x) / sure, -3800, 3800) : 0;
     if (sur.yakala) sonSurukleme = performance.now();
-    pist.classList.remove("tut"); sur = null;
+    pist.classList.remove("tut"); sur = null; uyan();
   };
   pist.addEventListener("pointerup", (e) => birak(e, false));
   pist.addEventListener("pointercancel", (e) => birak(e, true));
@@ -221,9 +235,9 @@
     const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.shiftKey ? e.deltaY : 0;
     if (!d) return;
     e.preventDefault();
-    hedef = kis((hedef ?? off) - d * 1.1, minOff, 0); v = 0;
+    hedef = kis((hedef ?? off) - d * 1.1, minOff, 0); v = 0; uyan();
   }, { passive: false });
-  const rafGit = (yon) => { const i = Math.round(-(hedef ?? off) / adimPx) + yon; hedef = kis(-i * adimPx, minOff, 0); v = 0; };
+  const rafGit = (yon) => { const i = Math.round(-(hedef ?? off) / adimPx) + yon; hedef = kis(-i * adimPx, minOff, 0); v = 0; uyan(); };
   $("#raf-geri").onclick = () => rafGit(-1);
   $("#raf-ileri").onclick = () => rafGit(1);
   pist.addEventListener("keydown", (e) => {
@@ -233,28 +247,30 @@
   ray.addEventListener("focusin", (e) => {
     const a = e.target.closest(".aski"); if (!a || sur) return;
     const l = a.offsetLeft, w = a.offsetWidth;
-    if (l + off < 16 || l + w + off > pistW - 16) { hedef = kis(-(l - (pistW - w) / 2), minOff, 0); v = 0; }
+    if (l + off < 16 || l + w + off > pistW - 16) { hedef = kis(-(l - (pistW - w) / 2), minOff, 0); v = 0; uyan(); }
   });
   ray.addEventListener("click", (e) => {
     const k = e.target.closest(".kart"); if (!k || performance.now() - sonSurukleme < 80) return;
-    askilar[+k.closest(".aski").dataset.i].om += 26;
+    askilar[+k.closest(".aski").dataset.i].om += 26; uyan();
     penAc(U(k.dataset.id), 0, { kaynak: $("img", k) });
   });
   let ilkGiris = true;
   new IntersectionObserver((es) => es.forEach((en) => {
     rafGorunur = en.isIntersecting;
+    $("#raf").classList.toggle("canli", rafGorunur);
     if (rafGorunur && ilkGiris && !azHareket) {
       ilkGiris = false;
-      askilar.forEach((a, i) => setTimeout(() => { a.om += (i % 2 ? -1 : 1) * (15 + (i % 3) * 3); }, 120 + i * 90));
+      askilar.forEach((a, i) => setTimeout(() => { a.om += (i % 2 ? -1 : 1) * (15 + (i % 3) * 3); uyan(); }, 120 + i * 90));
     }
+    uyan();
   }), { threshold: 0.15 }).observe(pist);
+  document.addEventListener("visibilitychange", uyan);
   rafOlc();
-  requestAnimationFrame(dongu);
 
   // ---------- AKŞAM ----------
   $("#ak-urunler").innerHTML = ["zincir", "krom"].map((id) => {
     const u = U(id), g = u.r[0].g[0];
-    return `<a class="ak-k" href="#koleksiyon" data-id="${id}"><div class="r"><img src="${img(g)}" alt="${u.ad}" loading="lazy"></div><b>${u.ad}</b><span>${tl(fiyat(u))}</span></a>`;
+    return `<a class="ak-k" href="#koleksiyon" data-id="${id}"><div class="r"><img ${resim(g, "210px")} alt="${u.ad}" loading="lazy" decoding="async"></div><b>${u.ad}</b><span>${tl(fiyat(u))}</span></a>`;
   }).join("");
   $("#ak-urunler").addEventListener("click", (e) => {
     const a = e.target.closest(".ak-k"); if (!a) return;
@@ -283,8 +299,8 @@
     const etk = u.e ? `<span class="etk">%${Math.round((1 - u.f / u.e) * 100)} indirim</span>` : u.rz ? `<span class="etk">${u.rz}</span>` : "";
     return `<article class="uk" data-id="${id}">
       <div class="uk-g" role="button" tabindex="0" aria-label="${u.ad} ürününü incele">
-        <img class="${sinif(r.g[0], "a")}" src="${img(r.g[0])}" alt="${u.ad} · ${r.ad}" loading="lazy">
-        <img class="${sinif(r.g[1], "b")}" src="${img(r.g[1])}" alt="" loading="lazy">
+        <img class="${sinif(r.g[0], "a")}" ${resim(r.g[0], KART_S)} alt="${u.ad} · ${r.ad}" loading="lazy" decoding="async">
+        <img class="${sinif(r.g[1], "b")}" ${resim(r.g[1], KART_S)} alt="" loading="lazy" decoding="async">
         ${etk}
         <button class="hizli" data-hizli aria-label="${u.ad} sepete ekle"><span>Hızlı ekle · ${b.ad}</span></button>
       </div>
@@ -318,8 +334,8 @@
     clearTimeout(kart._t);
     kart._t = setTimeout(() => {
       const bitti = () => a.classList.remove("gecis");
-      a.onload = bitti; a.src = img(r.g[0]); a.alt = `${u.ad} · ${r.ad}`; a.className = sinif(r.g[0], "a gecis");
-      b.src = img(r.g[1]); b.className = sinif(r.g[1], "b");
+      a.onload = bitti; a.srcset = setW(r.g[0]); a.src = kucuk(r.g[0]); a.alt = `${u.ad} · ${r.ad}`; a.className = sinif(r.g[0], "a gecis");
+      b.srcset = setW(r.g[1]); b.src = kucuk(r.g[1]); b.className = sinif(r.g[1], "b");
       if (a.complete) bitti();
     }, 240);
   }
@@ -350,7 +366,7 @@
     { i: "d1", ad: "Donanım", t: "Dökme pirinç halkalar ve sap bağlantıları, elde cilalanır.", alt: "Pirinç sap bağlantısı" },
   ];
   let atI = 0, atTok = 0;
-  $("#at-katlar").innerHTML = DETAY.map((d, i) => `<div class="at-kat${i ? "" : " on"}"><img src="${img(d.i)}" alt="${d.alt}" draggable="false" decoding="async"></div>`).join("");
+  $("#at-katlar").innerHTML = DETAY.map((d, i) => `<div class="at-kat${i ? "" : " on"}"><img ${resim(d.i, "(max-width:820px) calc(100vw - 40px), 560px")} alt="${d.alt}" draggable="false" loading="lazy" decoding="async"></div>`).join("");
   $("#at-liste").innerHTML = DETAY.map((d, i) => `<li><button data-d="${i}" class="${i ? "" : "on"}" aria-pressed="${i ? "false" : "true"}"><b>${d.ad}</b><span>${d.t}</span></button></li>`).join("");
   $("#at-alt").textContent = DETAY[0].alt;
   function atGit(i) {
@@ -396,7 +412,7 @@
     pe.innerHTML = `
       <button class="kapat-x" data-kapat aria-label="Kapat">${X}</button>
       <div class="up-g"><img id="up-img" class="${sinif(g[pen.gi])}" src="${img(g[pen.gi])}" alt="${u.ad} · ${r.ad}">${etk}
-        <div class="up-kucuk">${g.map((s, i) => `<button data-g="${i}" class="${i === pen.gi ? "on" : ""}" aria-label="Görsel ${i + 1}"><img class="${sinif(s)}" src="${img(s)}" alt=""></button>`).join("")}</div>
+        <div class="up-kucuk">${g.map((s, i) => `<button data-g="${i}" class="${i === pen.gi ? "on" : ""}" aria-label="Görsel ${i + 1}"><img class="${sinif(s)}" src="${kucuk(s)}" alt=""></button>`).join("")}</div>
       </div>
       <div class="up-b">
         <span class="up-kat">${u.kat.filter((k) => KAT[k]).map((k) => KAT[k]).join(" · ")}</span>
@@ -429,7 +445,7 @@
   }
   function penAc(u, ri = 0, ops = {}) {
     pen = { u, r: Math.min(ri, u.r.length - 1), b: Math.min(u.bv || 0, u.b.length - 1), gi: 0 };
-    penCiz();
+    penCiz(); pe.scrollTop = 0;
     pe.setAttribute("aria-hidden", "false");
     sepetKapat(); menuKapat();
     if (ops.kaynak && !azHareket && innerWidth > 820) flip(ops.kaynak); else document.body.classList.add("pen-acik");

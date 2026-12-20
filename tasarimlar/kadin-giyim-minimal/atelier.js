@@ -62,6 +62,13 @@
   ];
 
   // ---------- YARDIMCILAR ----------
+  // küçük kart ve küçük resimlere f/k/ (640 px) varyantı: telefonda çözülen görsel belleği düşer
+  const kk = (src) => src.replace(/^f\//, "f/k/");
+  const GW = (n) => (/^u\d+d$/.test(n) ? 0 : n[0] === "l" ? 1200 : n[0] === "k" ? 900 : 1000);
+  const ssA = (n) => (GW(n) ? `f/k/${n}.webp 640w, f/${n}.webp ${GW(n)}w` : "");
+  const ss = (n, sz) => (GW(n) ? `src="f/${n}.webp" srcset="${ssA(n)}" sizes="${sz}"` : `src="f/${n}.webp"`);
+  const IZ = "(max-width:820px) 50vw, (max-width:1000px) 33vw, 25vw";
+  const imgAta = (img, n) => { if (GW(n)) { img.sizes = IZ; img.srcset = ssA(n); } else img.removeAttribute("srcset"); img.src = `f/${n}.webp`; };
   const th = (src, x, y) => `<i class="th" style="background-image:url(${src});background-position:${x}% ${y}%"></i>`;
   const bedenHTML = (secili, liste, yok = []) => liste.map((b) => `<button data-b="${b}" class="${b === secili ? "on" : ""}" ${yok.includes(b) ? "disabled" : ""}>${b}</button>`).join("");
   let bt;
@@ -119,7 +126,7 @@
     sepetCiz();
     const sb = $("#sepet-btn"); sb.classList.remove("zipla"); void sb.offsetWidth; sb.classList.add("zipla");
   }
-  const kucukGorsel = (s) => (s.pos ? th(s.img, s.pos[0], s.pos[1]) : `<img class="${s.bz ? "bz" : ""}" src="${s.img}" alt="">`);
+  const kucukGorsel = (s) => (s.pos ? th(kk(s.img), s.pos[0], s.pos[1]) : `<img class="${s.bz ? "bz" : ""}" src="${/d\.webp$/.test(s.img) ? s.img : kk(s.img)}" alt="" decoding="async">`);
   function sepetCiz() {
     const adet = sepet.reduce((t, s) => t + s.adet, 0);
     const ara = sepet.reduce((t, s) => t + s.liste * s.adet, 0);
@@ -155,7 +162,7 @@
     const rozet = u.e ? `<span class="uk-rz ind">İndirim</span>` : u.rz ? `<span class="uk-rz">${u.rz}</span>` : "";
     return `<article class="uk" data-id="${u.id}" data-r style="transition-delay:${(n % 4) * 70}ms">
       <div class="uk-gorsel${r.h ? " ikili" : ""}">
-        <img class="on-g ${bz}" src="f/${r.i}.webp" alt="${u.ad}, ${r.ad}" loading="lazy">${r.h ? `<img class="arka ${bz}" src="f/${r.h}.webp" alt="" loading="lazy">` : ""}
+        <img class="on-g ${bz}" ${ss(r.i, IZ)} alt="${u.ad}, ${r.ad}" loading="lazy" decoding="async">${r.h ? `<img class="arka ${bz}" ${ss(r.h, IZ)} alt="" loading="lazy" decoding="async">` : ""}
         ${rozet}
         <div class="hizli"><span>Hızlı ekle</span><div>${BEDEN.map((b) => `<button data-hb="${b}" ${(u.yok || []).includes(b) ? "disabled" : ""}>${b}</button>`).join("")}</div></div>
         <button class="uk-arti" data-arti aria-label="${u.ad} seçenekleri">+</button>
@@ -174,9 +181,9 @@
     clearTimeout(kart._t);
     kart._t = setTimeout(() => {
       const bitti = () => img.classList.remove("gecis");
-      img.onload = bitti; img.src = `f/${r.i}.webp`; img.alt = `${u.ad}, ${r.ad}`; img.classList.toggle("bz", !!r.bz);
+      img.onload = bitti; imgAta(img, r.i); img.alt = `${u.ad}, ${r.ad}`; img.classList.toggle("bz", !!r.bz);
       if (img.complete) bitti();
-      if (arka) { if (r.h) { arka.src = `f/${r.h}.webp`; arka.classList.toggle("bz", !!r.bz); arka.style.display = ""; } else arka.style.display = "none"; }
+      if (arka) { if (r.h) { imgAta(arka, r.h); arka.classList.toggle("bz", !!r.bz); arka.style.display = ""; } else arka.style.display = "none"; }
     }, 220);
   }
   $("#izgara").addEventListener("click", (e) => {
@@ -197,7 +204,7 @@
   function penKapat() { document.body.classList.remove("pen-acik"); pen.setAttribute("aria-hidden", "true"); }
   function penCiz() {
     const u = penU, r = u.r[penR], g = [r.i, r.h].filter(Boolean), bz = r.bz ? "bz" : "";
-    pen.innerHTML = `<div class="up-gorsel"><button class="up-x" data-kapat aria-label="Kapat">✕</button><img id="up-img" class="${bz}" src="f/${g[penG]}.webp" alt="${u.ad}, ${r.ad}">${g.length > 1 ? `<div class="up-kucuk">${g.map((x, i) => `<button data-g="${i}" class="${i === penG ? "on" : ""}" aria-label="Görsel ${i + 1}"><img class="${bz}" src="f/${x}.webp" alt=""></button>`).join("")}</div>` : ""}</div>
+    pen.innerHTML = `<div class="up-gorsel"><button class="up-x" data-kapat aria-label="Kapat">✕</button><img id="up-img" class="${bz}" src="f/${g[penG]}.webp" alt="${u.ad}, ${r.ad}">${g.length > 1 ? `<div class="up-kucuk">${g.map((x, i) => `<button data-g="${i}" class="${i === penG ? "on" : ""}" aria-label="Görsel ${i + 1}"><img class="${bz}" src="${GW(x) ? `f/k/${x}.webp` : `f/${x}.webp`}" alt=""></button>`).join("")}</div>` : ""}</div>
       <div class="up-bilgi">
         <button class="kapat-yazi" data-kapat>Kapat</button>
         <span class="up-etiket">${u.e ? "İndirim" : u.rz || ""}</span>
@@ -249,7 +256,7 @@
   const anahtar = (l, p) => `${l.m}-${p.t}`;
   const liste = (p) => (p.tek ? TEK : p.no ? NUMARA : BEDEN);
   LOOK.forEach((l) => l.p.forEach((p) => { if (p.tek) secim[anahtar(l, p)] = TEK[0]; }));
-  $("#pd-serit").innerHTML = LOOK.map((l, i) => `<button data-i="${i}" aria-label="Görünüm ${i + 1}: ${l.ad}"><img src="f/${l.m}.webp" alt="" loading="lazy"></button>`).join("");
+  $("#pd-serit").innerHTML = LOOK.map((l, i) => `<button data-i="${i}" aria-label="Görünüm ${i + 1}: ${l.ad}"><img src="f/k/${l.m}.webp" alt="" loading="lazy" decoding="async"></button>`).join("");
   function lookGoster(i, yon = 0) {
     aktif = (i + LOOK.length) % LOOK.length;
     kartKapat();
@@ -290,7 +297,7 @@
     if (kat) $$(".nokta", kat).forEach((n) => n.classList.toggle("on", +n.dataset.j === j));
     $$("#pd-bilgi li").forEach((li) => li.classList.toggle("on", +li.dataset.j === j));
   }
-  function kartAc(j) {
+  function kartAc(j, kaydir = true) {
     const l = LOOK[aktif], p = l.p[j], key = anahtar(l, p);
     kartJ = j;
     kart.innerHTML = `<div class="pk-ust">${th(`f/${l.m}.webp`, p.x, p.y)}<div><b>${p.ad}</b><small>${tl(p.f)}</small></div><button class="pk-x" data-kx aria-label="Kapat">✕</button></div><div class="bedenler">${bedenHTML(secim[key], liste(p))}</div><button class="btn" data-kekle="${j}">Sepete ekle</button>`;
@@ -307,6 +314,11 @@
     } else { kart.style.left = kart.style.top = ""; }
     kart.classList.add("on"); kart.setAttribute("aria-hidden", "false");
     isik(j);
+    // telefonda kart sahnenin altına sabit: sahne ekrandan uzunsa kart görünmüyordu, görünür alana kaydır
+    const r = kart.getBoundingClientRect(), ust = $("#bas").offsetHeight + 8;
+    let d = r.bottom > innerHeight - 8 ? r.bottom - innerHeight + 8 : 0;
+    if (r.top - d < ust) d = r.top - ust;
+    if (kaydir && Math.abs(d) > 2) scrollBy({ top: d, behavior: azHareket ? "auto" : "smooth" });
   }
   function kartKapat() { kartJ = -1; kart.classList.remove("on"); kart.setAttribute("aria-hidden", "true"); isik(-1); }
   const parcaEkle = (j, indirim) => {
@@ -364,14 +376,14 @@
   });
   sahne.addEventListener("click", (e) => { const n = e.target.closest(".nokta"); if (n) { const j = +n.dataset.j; kartJ === j ? kartKapat() : kartAc(j); } });
   sahne.addEventListener("mouseover", (e) => { if (kartJ >= 0) return; const n = e.target.closest(".nokta"); isik(n ? +n.dataset.j : -1); });
-  addEventListener("resize", () => { if (kartJ >= 0) kartAc(kartJ); });
+  addEventListener("resize", () => { if (kartJ >= 0) kartAc(kartJ, false); });
   lookGoster(0);
 
   // ---------- HİKÂYELER ----------
   const SURE = 6000;
   const izle = $("#izle");
   let hi = 0, hT = 0, hBas = 0, hDur = false, hAcik = false, sheetAcik = false, raf = 0;
-  $("#hk-ray").innerHTML = HIKAYE.map((h, i) => `<button class="hk-kart" data-h="${i}" data-r style="transition-delay:${i * 60}ms" aria-label="Hikâye: ${h.b}"><img src="f/${h.img}.webp" alt="" loading="lazy" style="object-position:${h.op}"><span class="hk-k-ust"><i><span style="background-image:url(f/${h.img}.webp)"></span></i>${h.b}</span><span class="hk-k-alt">${h.u.ad}<small>${tl(h.u.f)}</small></span></button>`).join("");
+  $("#hk-ray").innerHTML = HIKAYE.map((h, i) => `<button class="hk-kart" data-h="${i}" data-r style="transition-delay:${i * 60}ms" aria-label="Hikâye: ${h.b}"><img ${ss(h.img, "(max-width:820px) 46vw, 240px")} alt="" loading="lazy" decoding="async" style="object-position:${h.op}"><span class="hk-k-ust"><i><span style="background-image:url(f/k/${h.img}.webp)"></span></i>${h.b}</span><span class="hk-k-alt">${h.u.ad}<small>${tl(h.u.f)}</small></span></button>`).join("");
   $("#hk-bar").innerHTML = HIKAYE.map(() => `<i><b></b></i>`).join("");
   const calisiyor = () => hAcik && !hDur && !sheetAcik;
   function durum(fn) { const once = calisiyor(), now = performance.now(); fn(); const sonra = calisiyor(); if (once && !sonra) hT += now - hBas; if (!once && sonra) hBas = now; }

@@ -65,6 +65,7 @@ const askiHTML = (u, koyu) => {
     `<span class="etiket"><i></i>${TL(u.fiyat)}</span></button>`;
 };
 const LAMBA = [0.18, 0.5, 0.82];
+let dRaf = 0; // ray döngüsü (aşağıda dongu/uyandir)
 
 class Ray {
   constructor(kok, set, o = {}) {
@@ -77,7 +78,7 @@ class Ray {
     this.nokta = o.nokta ? $(o.nokta) : null;
     if (this.nokta) this.nokta.innerHTML = this.urunler.map(() => "<i></i>").join("");
     this.bagla();
-    new IntersectionObserver((g) => { this.gorunur = g[0].isIntersecting; }, { rootMargin: "120px" }).observe(o.gozle || kok);
+    new IntersectionObserver((g) => { this.gorunur = g[0].isIntersecting; uyandir(); }, { rootMargin: "120px" }).observe(o.gozle || kok);
   }
   kur() {
     const eski = this.mod;
@@ -93,7 +94,7 @@ class Ray {
         this.merkez = this.el.map((e) => e.b.offsetLeft + this.w / 2);
         this.s = this.merkez[1] - this.merkez[0];
         if (eski !== "kaydir") { const i = this.o.bas ?? 0; this.iz.scrollLeft = this.merkez[i] - this.iz.clientWidth / 2; this.sonSl = this.iz.scrollLeft; }
-        this.kirli = true;
+        this.kirli = true; uyandir();
       });
       return;
     }
@@ -116,6 +117,7 @@ class Ray {
       this.pinBas = g.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bas-h"));
     }
     this.offT = kis(this.offT, this.minOff, 0);
+    uyandir();
     if (this.ilk) {
       this.ilk = false;
       this.off = this.offT + (azalt ? 0 : this.cw * 0.75);
@@ -129,6 +131,7 @@ class Ray {
       const r = this.iz.getBoundingClientRect();
       this.mx = e.clientX - r.left;
       this.ust = e.clientY > r.top - 30 && e.clientY < r.top + this.w * 1.28;
+      uyandir();
     });
     k.addEventListener("pointerleave", () => { this.ust = false; });
     k.addEventListener("pointerdown", (e) => {
@@ -175,7 +178,8 @@ class Ray {
       this.ust = true; this.odakI = i;
     });
     this.iz.addEventListener("focusout", () => { this.ust = false; this.odakI = null; });
-    this.iz.addEventListener("scroll", () => { this.kirli = true; }, { passive: true });
+    this.iz.addEventListener("scroll", () => { this.kirli = true; uyandir(); }, { passive: true });
+    k.addEventListener("pointerdown", uyandir, { passive: true });
   }
   kaydirTo(off) {
     off = kis(off, this.minOff, 0);
@@ -183,6 +187,7 @@ class Ray {
       const p = this.minOff ? off / this.minOff : 0;
       scrollTo({ top: this.pinBas + p * this.pinLen, behavior: "instant" });
     } else this.offT = off;
+    uyandir();
   }
   // dönüşe göre yan gölge; gece rayında lamba ve takip ışığına göre aydınlatma
   isik(e, a, kat, L) {
@@ -191,8 +196,9 @@ class Ray {
     e.sol.style.opacity = a < 0 ? g.toFixed(3) : "0";
     if (e.parla) { e.parla.style.opacity = L.toFixed(3); e.kenar.style.opacity = (1 - 0.5 * L).toFixed(3); }
   }
+  // true: bir sonraki kareye de ihtiyaç var (askılar hafifçe sallanıyor); false: hareket yok, döngü uyuyabilir
   tick(now) {
-    if (!this.gorunur || !this.mod) return;
+    if (!this.gorunur || !this.mod) return false;
     if (this.mod === "kaydir") return this.tickKaydir(now);
     let p;
     if (this.mod === "pin") {
@@ -238,14 +244,15 @@ class Ray {
       this.isik(e, a, this.o.koyu ? 0.95 : 0.8, L);
     }
     if (this.o.spot) this.o.spot.style.transform = `translate3d(${this.fx.toFixed(1)}px,0,0)`;
+    return true;
   }
   tickKaydir() {
-    if (!this.merkez) return;
+    if (!this.merkez) return false;
     const sl = this.iz.scrollLeft, v = sl - (this.sonSl ?? sl);
     this.sonSl = sl;
     let hareket = Math.abs(v) > 0.05 || this.kirli;
     this.el.forEach((e) => { if (Math.abs(e.sw) > 0.02 || Math.abs(e.sv) > 0.02) hareket = true; });
-    if (!hareket) return;
+    if (!hareket) return false;
     this.kirli = false;
     const m = sl + this.iz.clientWidth / 2, R = this.s * 1.05, per = Math.round(this.w * 4.2);
     let enYakin = 0, enD = 1e9;
@@ -262,6 +269,7 @@ class Ray {
       this.isik(e, a, 0.85, 0.9 * Math.max(0, 1 - Math.abs(d) / (this.s * 1.1)));
     }
     if (this.nokta && this.sonNokta !== enYakin) { $$("i", this.nokta).forEach((n, i) => n.classList.toggle("on", i === enYakin)); this.sonNokta = enYakin; }
+    return true;
   }
 }
 
@@ -278,8 +286,17 @@ duzen();
 let rz;
 addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(duzen, 140); });
 kaba.addEventListener?.("change", duzen);
-const dongu = (t) => { raylar.forEach((r) => r.tick(t)); requestAnimationFrame(dongu); };
-requestAnimationFrame(dongu);
+// tek döngü: raylar görünür ve hareketliyken döner; ekran dışında, sekme gizliyken ya da her şey durunca uyur
+function dongu(t) {
+  dRaf = 0;
+  let devam = false;
+  raylar.forEach((r) => { if (r.tick(t)) devam = true; });
+  if (devam && !document.hidden) dRaf = requestAnimationFrame(dongu);
+}
+function uyandir() { if (!dRaf && !document.hidden) dRaf = requestAnimationFrame(dongu); }
+document.addEventListener("visibilitychange", uyandir);
+addEventListener("scroll", uyandir, { passive: true });
+uyandir();
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { duzen(); setTimeout(() => document.documentElement.classList.add("hazir"), 120); });
 
 // ---------- başlık rengi

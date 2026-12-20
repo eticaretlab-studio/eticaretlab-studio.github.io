@@ -98,6 +98,10 @@
   }
   const parcaKirp = (p, ea = 1, zc = 1) => kirp(p.k.src, p.k.ir, p.x, p.y, p.z * zc, ea);
   const kombinKirp = (k, ea = 1.33, z = 1.1) => kirp(k.src, k.ir, 50, 34, z, ea);
+  // küçük kırpımlar (64–120 px) için 640 px'lik f/k/ varyantı yeter; telefonda çözülen görsel belleği düşer
+  const kk = (src) => src.replace(/^f\//, "f/k/");
+  const parcaKirpK = (p, ea = 1, zc = 1) => kirp(kk(p.k.src), p.k.ir, p.x, p.y, p.z * zc, ea);
+  const kombinKirpK = (k, ea = 1.33, z = 1.1) => kirp(kk(k.src), k.ir, 50, 34, z, ea);
   const varsayilanBeden = (p) => { const b = p.beden; const t = b === AYAK ? "40" : b === STD ? "Standart" : "M"; return b.includes(t) && t !== p.yok ? t : b.find((x) => x !== p.yok); };
 
   /* ---------------- bildirim ---------------- */
@@ -114,8 +118,7 @@
     if (d) { e.preventDefault(); bildir(d.dataset.demo); }
   });
 
-  /* ---------------- görselleri önceden yükle ---------------- */
-  KOMBIN.forEach((k) => { const im = new Image(); im.decoding = "async"; im.src = k.src; });
+  /* görseller: yörünge kartlarının <img>'leri aynı dosyaları zaten hemen istiyor, ayrı ön yükleme gereksiz */
 
   /* ---------------- karo geçişli görsel (vitrin ve ürün sayfası) ---------------- */
   const ORJ = ["0 0", "100% 0", "0 100%", "100% 100%", "50% 50%", "50% 0", "0 50%"];
@@ -193,7 +196,7 @@
   $("#mm-kapat").addEventListener("click", () => menuAc(false));
 
   /* ================= GEÇİŞ SAHNESİ: giriş + karo perdesi + yörünge ================= */
-  const gecis = $("#gecis"), giris = $("#giris"), karoEl = $("#karo"), bosluk = $("#gecis-bosluk");
+  const gecis = $("#gecis"), giris = $("#giris"), karoEl = $("#karo"), bosluk = $("#gecis-bosluk"), kolEl = $("#koleksiyon");
   const gMedya = $("#g-medya"), gMetin = $("#g-metin");
   let gecisUst = 0, D = 1, karolar = [];
   let hedefP = 0, p = 0, pDongu = false, sonPT = 0, oncekiP = 0;
@@ -245,7 +248,9 @@
     }
     // giriş katmanı
     const gizle = p >= 0.35;
-    if (giris.style.visibility !== (gizle ? "hidden" : "visible")) giris.style.visibility = gizle ? "hidden" : "visible";
+    // giriş (opak) görünürken altındaki koleksiyon zaten tamamen örtülü: boyanmasın diye opaklığı 0
+    // (WebKit'te duman/gren her karede bulanık kartları da yeniden boyatıyordu); erişilebilirlik ağacında kalır
+    if (giris.style.visibility !== (gizle ? "hidden" : "visible")) { giris.style.visibility = gizle ? "hidden" : "visible"; giris.classList.toggle("uyu", gizle); kolEl.style.opacity = gizle ? "" : "0"; }
     if (!gizle) {
       const q = p / 0.35;
       gMedya.style.transform = `scale(${(1 + q * 0.16).toFixed(4)}) translate3d(${(fare.x * -10).toFixed(2)}px,${(fare.y * -8).toFixed(2)}px,0)`;
@@ -377,9 +382,12 @@
       g.putImageData(im, 0, 0);
       return c;
     }
+    // duman 160 px'lik yumuşak dokudan büyütülüyor: CSS piksel çözünürlüğü (dpr en çok 1) aynı görüntüyü verir,
+    // eski dpr 2 sınırına göre doldurma maliyeti ve bellek 4 kat düşer (tablet/iPhone takılması)
     function boyut() {
       const b = cv.getBoundingClientRect();
-      dpr = Math.min(devicePixelRatio || 1, 2);
+      dpr = Math.min(devicePixelRatio || 1, 1);
+      if (Math.abs(b.width - W) < 1 && Math.abs(b.height - H) < 1 && cv.width) return;
       W = b.width; H = b.height;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     }
@@ -418,17 +426,19 @@
       }
       ctx.globalAlpha = 1;
     }
+    // duman yavaş süzülüyor (karede 1 px'ten az): saniyede ~30 çizim yeterli, işin yarısı kalkar
     function adim(t) {
       if (!calis) { istek = false; return; }
-      const dt = Math.min(0.05, (t - son) / 1000 || 0.016); son = t;
-      ciz(dt);
+      if (t - son >= 30) { const dt = Math.min(0.05, (t - son) / 1000 || 0.016); son = t; ciz(dt); }
       requestAnimationFrame(adim);
     }
-    let gorunur = true, sekme = !document.hidden;
+    let gorunur = true, sekme = !document.hidden, ekranda = true;
     document.addEventListener("visibilitychange", () => { sekme = !document.hidden; durum(gorunur); });
+    // giriş ekran dışındayken (ör. ana sayfadaki önizleme çerçevesi kaydırılınca) duman ve gren uyusun
+    new IntersectionObserver((e) => { ekranda = e[0].isIntersecting; $("#giris").classList.toggle("disarida", !ekranda); durum(gorunur); }).observe($("#giris"));
     function durum(g) {
       gorunur = g;
-      const olmali = g && sekme && !AZ && spr.length;
+      const olmali = g && sekme && ekranda && !AZ && spr.length;
       if (olmali && !calis) { calis = true; son = performance.now(); if (!istek) { istek = true; requestAnimationFrame(adim); } }
       else if (!olmali) calis = false;
     }
@@ -442,11 +452,13 @@
 
   /* film greni */
   (() => {
+    // CPU tuvali + toBlob: açılışta GPU'dan geri okuma beklemesi (uzun görev) olmasın
     const c = document.createElement("canvas"); c.width = c.height = 160;
-    const g = c.getContext("2d"), im = g.createImageData(160, 160), d = im.data;
+    const g = c.getContext("2d", { willReadFrequently: true }), im = g.createImageData(160, 160), d = im.data;
     for (let i = 0; i < d.length; i += 4) { const v = Math.random() * 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 18 + Math.random() * 26; }
     g.putImageData(im, 0, 0);
-    $(".gren").style.backgroundImage = `url(${c.toDataURL()})`;
+    const koy = (u) => ($(".gren").style.backgroundImage = `url(${u})`);
+    if (c.toBlob) c.toBlob((bl) => koy(bl ? URL.createObjectURL(bl) : c.toDataURL())); else koy(c.toDataURL());
   })();
 
   /* ================= YÖRÜNGE GALERİ ================= */
@@ -462,6 +474,8 @@
     else if (k.ir > 1.5) { const s = k.ir / 1.5; cy = cy * s - (s - 1) * 0.3; }
     return [cx * 100, cy * 100];
   }
+  // kart genişliği × dpr 740 px'i aşmıyorsa (telefonlar, 1x masaüstü) 640 px'lik varyant yeter
+  const kartSrc = (() => { const b = yorunge.getBoundingClientRect(), mob = b.width < 640; const w = Math.min((b.height * (mob ? 0.84 : 0.9)) / 1.5, mob ? b.width * 0.54 : 410); return w * (devicePixelRatio || 1) <= 740 ? kk : (x) => x; })();
   const kartlar = KOMBIN.map((k, i) => {
     const f = document.createElement("figure");
     f.className = "kart"; f.dataset.i = i;
@@ -469,7 +483,7 @@
       const [x, y] = noktaYeri(k, pc.x, pc.y);
       return `<button class="nokta" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--n:${j}" data-p="${pc.id}" aria-label="${j + 1}. parça: ${pc.ad}" tabindex="-1"><b>${j + 1}</b></button>`;
     }).join("");
-    f.innerHTML = `<div class="kart-ic"><img src="${k.src}" alt="${k.ad} kombini, ${k.cins.toLocaleLowerCase("tr")} model" draggable="false"><div class="parilti"></div><div class="sis"></div></div>${noktalar}`;
+    f.innerHTML = `<div class="kart-ic"><img src="${kartSrc(k.src)}" decoding="async" alt="${k.ad} kombini, ${k.cins.toLocaleLowerCase("tr")} model" draggable="false"><div class="parilti"></div><div class="sis"></div></div>${noktalar}`;
     iz.appendChild(f);
     return { el: f, sis: f.querySelector(".sis"), nk: $$(".nokta", f), son: "" };
   });
@@ -497,7 +511,7 @@
       const y = ad * kw * 0.02;
       const op = sinirla(1 - ad * 0.17, 0, 1) * sinirla((3.55 - ad) / 0.55, 0, 1);
       const bl = Math.min(ad, 3.2) * 2.1 + ek * (0.7 + Math.min(ad, 1) * 0.3);
-      const tr = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${(s * ger).toFixed(4)},${s.toFixed(4)})`;
+      const tr = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${(s * ger).toFixed(4)},${s.toFixed(4)})`;
       const f = bl > 0.25 ? `blur(${bl.toFixed(2)}px)` : "none";
       const st = tr + f + op.toFixed(3);
       if (st !== k.son) {
@@ -530,7 +544,7 @@
     if (durdu) {
       ORB.pos = ORB.hedef; ORB.hiz = 0;
       orbCiz(ORB.pos + ORB.giris, 0);
-      ORB.calis = false;
+      ORB.calis = false; yorunge.classList.remove("hareket");
       if (ORB.giris < 0.001) yerlesti();
       return;
     }
@@ -538,7 +552,7 @@
   }
   function orbBaslat() {
     if (ORB.calis) return;
-    ORB.calis = true; ORB.son = performance.now();
+    ORB.calis = true; ORB.son = performance.now(); yorunge.classList.add("hareket");
     kartlar.forEach((k) => { k.el.classList.remove("on"); k.nk.forEach((n) => (n.tabIndex = -1)); });
     requestAnimationFrame(orbAdim);
   }
@@ -562,7 +576,7 @@
     $("#k-say").textContent = k.parca.length;
     ray.innerHTML = k.parca.map((pc, j) => `
       <article class="parca${ilk ? "" : " gel"}" style="--n:${j}" data-p="${pc.id}" tabindex="0" aria-label="${pc.ad}, ${TL(pc.fiyat)}">
-        <div class="p-gorsel" style="${parcaKirp(pc)}"><span class="p-no">${j + 1}</span></div>
+        <div class="p-gorsel" style="${parcaKirpK(pc)}"><span class="p-no">${j + 1}</span></div>
         <div class="p-bilgi"><h4>${pc.ad}</h4><p>${TL(pc.fiyat)}</p></div>
         <button class="arti" data-ekle="${pc.id}" aria-label="${pc.ad} sepete ekle">${SVG_ARTI}</button>
       </article>`).join("");
@@ -712,7 +726,7 @@
   const KAT = [["Üst giyim", 48, "k2-2"], ["Alt giyim", 36, "k1-2"], ["Dış giyim", 22, "k4-1"], ["Ayakkabı", 18, "k2-4"], ["Aksesuar", 31, "k3-3"]];
   $("#kt-liste").innerHTML = KAT.map(([ad, n, id]) => {
     const pc = parcaBul(id);
-    return `<li><a href="#one-cikan"><span class="kt-ad">${ad}</span><span class="kt-say">${n} ürün</span><span class="kt-gorsel" style="${parcaKirp(pc, 1.333)}" aria-hidden="true"></span></a></li>`;
+    return `<li><a href="#one-cikan"><span class="kt-ad">${ad}</span><span class="kt-say">${n} ürün</span><span class="kt-gorsel" style="${parcaKirpK(pc, 1.333)}" aria-hidden="true"></span></a></li>`;
   }).join("");
 
   /* ================= KATMAN YÖNETİMİ ================= */
@@ -841,12 +855,12 @@
     $("#u-acik").textContent = k.acik;
     $("#u-renk-ad").textContent = k.renk;
     const grup = KOMBIN.filter((x) => x.grup === k.grup);
-    $("#u-varyant").innerHTML = grup.map((x) => `<button role="radio" aria-checked="${x === k}" class="${x === k ? "on" : ""}" data-k="${x.i}"><i style="${kombinKirp(x, 1.3125, 1.05)}"></i>${x.renk}</button>`).join("");
+    $("#u-varyant").innerHTML = grup.map((x) => `<button role="radio" aria-checked="${x === k}" class="${x === k ? "on" : ""}" data-k="${x.i}"><i style="${kombinKirpK(x, 1.3125, 1.05)}"></i>${x.renk}</button>`).join("");
     if (i % 3 === 2 && U.beden === "XL") U.beden = "L";
     $("#u-bedenler").innerHTML = GIYIM.map((b) => `<button role="radio" aria-checked="${b === U.beden}" class="${b === U.beden ? "on" : ""}" data-b="${b}" ${i % 3 === 2 && b === "XL" ? 'disabled aria-label="XL, tükendi"' : ""}>${b}</button>`).join("");
     $("#u-beden-ad").textContent = U.beden;
     $("#u-secim").textContent = `${k.renk} / ${U.beden}`;
-    $("#u-parcalar").innerHTML = k.parca.map((pc) => `<li><span class="up-g" style="${parcaKirp(pc)}"></span><span>${pc.ad}</span><span class="up-f">${TL(pc.fiyat)}</span><button class="arti" data-ekle="${pc.id}" aria-label="${pc.ad} sepete ekle">${SVG_ARTI}</button></li>`).join("");
+    $("#u-parcalar").innerHTML = k.parca.map((pc) => `<li><span class="up-g" style="${parcaKirpK(pc)}"></span><span>${pc.ad}</span><span class="up-f">${TL(pc.fiyat)}</span><button class="arti" data-ekle="${pc.id}" aria-label="${pc.ad} sepete ekle">${SVG_ARTI}</button></li>`).join("");
     $("#u-ekle").classList.remove("tamam");
   }
   function urunAc(i) {
@@ -894,7 +908,7 @@
     const key = `${pc.id}|${renk}|${beden}`;
     const v = sepet.find((s) => s.key === key);
     if (v) v.adet++;
-    else sepet.push({ key, id: pc.id, ad: pc.ad, fiyat: pc.fiyat, renk, beden, adet: 1, stil: pc.set ? kombinKirp(pc.k, 1.256, 1.1) : parcaKirp(pc, 1.256) });
+    else sepet.push({ key, id: pc.id, ad: pc.ad, fiyat: pc.fiyat, renk, beden, adet: 1, stil: pc.set ? kombinKirpK(pc.k, 1.256, 1.1) : parcaKirpK(pc, 1.256) });
     sepetCiz();
     const say = $("#sepet-say");
     say.classList.remove("zipla"); void say.offsetWidth; say.classList.add("zipla");
@@ -930,7 +944,7 @@
     const oneri = ["k5-3", "k1-4", "k4-2", "k3-3", "k6-4", "k2-1", "k7-4"].filter((id) => !varIds.has(id)).slice(0, 4);
     $("#s-oneri").innerHTML = oneri.map((id) => {
       const pc = parcaBul(id);
-      return `<div class="oneri"><div class="o-g" style="${parcaKirp(pc)}"></div><h5>${pc.ad}</h5><p>${TL(pc.fiyat)}</p><button class="arti" data-ekle="${id}" aria-label="${pc.ad} sepete ekle">${SVG_ARTI}</button></div>`;
+      return `<div class="oneri"><div class="o-g" style="${parcaKirpK(pc)}"></div><h5>${pc.ad}</h5><p>${TL(pc.fiyat)}</p><button class="arti" data-ekle="${id}" aria-label="${pc.ad} sepete ekle">${SVG_ARTI}</button></div>`;
     }).join("");
   }
   $("#s-liste").addEventListener("click", (e) => {

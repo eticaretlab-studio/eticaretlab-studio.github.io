@@ -5,6 +5,12 @@
   const tl = (n) => Math.round(n).toLocaleString("tr-TR") + " TL";
   const kis = (a, b, c) => Math.max(b, Math.min(c, a));
   const img = (i) => `f/${i}.webp`;
+  // Telefonda bellek: f/k/ altında 640 px kopyalar; tarayıcı srcset ile ekrana uygun olanı seçer
+  const kucuk = (i) => `f/k/${i}.webp`;
+  const setW = (i) => `f/k/${i}.webp 640w, f/${i}.webp ${i[0] === "l" ? 1100 : 1000}w`;
+  const resim = (i, s) => `src="${kucuk(i)}" srcset="${setW(i)}" sizes="${s}"`;
+  const KART_S = "(max-width:820px) 46vw, (max-width:1000px) 31vw, (max-width:1320px) 24vw, 320px";
+  const TS_S = "(max-width:820px) 92vw, 500px";
   const azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const KAT = { el: "El çantası", omuz: "Omuz çantası", capraz: "Çapraz", sirt: "Sırt çantası", laptop: "Laptop" };
   const MONO = 150;
@@ -117,7 +123,7 @@
   $("#kayan").innerHTML = [...kyz, ...kyz].map((s) => `<span>${s}</span>`).join("");
   let bt;
   const bildir = (m) => { const b = $("#bildirim"); b.textContent = m; b.classList.add("on"); clearTimeout(bt); bt = setTimeout(() => b.classList.remove("on"), 2400); };
-  const kirp = (src, x, y, z, ca = 1, ia = 2 / 3) => `<img class="kirp" src="${img(src)}" alt="" draggable="false" style="width:${z * 100}%;left:calc(50% - ${(z * x).toFixed(2)}%);top:calc(50% - ${((z * ca / ia) * y).toFixed(2)}%)">`;
+  const kirp = (src, x, y, z, ca = 1, ia = 2 / 3) => `<img class="kirp" src="${kucuk(src)}" alt="" decoding="async" draggable="false" style="width:${z * 100}%;left:calc(50% - ${(z * x).toFixed(2)}%);top:calc(50% - ${((z * ca / ia) * y).toFixed(2)}%)">`;
   const harfTemizle = (s) => s.toLocaleUpperCase("tr-TR").replace(/[^A-ZÇĞİÖŞÜ]/g, "").slice(0, 3);
   function sayac(el, hedef) {
     const bas = parseFloat(el.dataset.n || "0"), t0 = performance.now(), tok = {};
@@ -188,7 +194,7 @@
       <div class="sarkac">
         <svg class="kayis" aria-hidden="true"></svg>
         <button class="kart" data-i="${i}" aria-label="Look ${no}: ${u.ad}, ${r.ad}. İncele">
-          <img src="${img(l.i)}" alt="" draggable="false" ${i > 3 ? 'loading="lazy"' : ""}>
+          <img ${resim(l.i, "300px")} alt="" draggable="false" ${i > 3 ? 'loading="lazy" decoding="async"' : ""}>
           <span class="kart-yazi"><span class="etiket">Look ${no}</span><b>${l.ad || u.kisa || u.ad}</b><small>${r.ad} · ${u.b[u.bv || 0].ad}</small></span>
           <span class="kart-incele">İncele +</span>
         </button>
@@ -198,7 +204,7 @@
   }).join("");
   $("#raf-top").textContent = String(LOOK.length).padStart(2, "0");
   const askilar = $$(".aski", ray).map((el, i) => ({ el, s: $(".sarkac", el), k: $(".kart", el), fe: $(".fe", el), sv: $(".kayis", el), th: (i % 2 ? 1 : -1) * (5 + (i % 3) * 2), om: 0, t2: 0, o2: 0, ph: i * 1.7 }));
-  let off = 0, v = 0, hedef = null, sur = null, son = performance.now(), oncekiOff = 0, vRaf = 0, rafAcc = 0, rafGorunur = true;
+  let off = 0, v = 0, hedef = null, sur = null, son = performance.now(), oncekiOff = 0, vRaf = 0, rafAcc = 0, rafGorunur = true, dRaf = 0;
   let minOff = 0, pistW = 1, rayW = 1, adimPx = 300, sonNo = -1, hoverKart = null;
   function kayisCiz() {
     askilar.forEach((a) => {
@@ -252,7 +258,12 @@
       }
       ilerlemeCiz();
     }
-    requestAnimationFrame(dongu);
+    // Raf ekranda değilse ya da sekme gizliyse döngü uyur; görününce donguUyan() yeniden başlatır
+    dRaf = rafGorunur && !document.hidden ? requestAnimationFrame(dongu) : 0;
+  }
+  function donguUyan() {
+    if (dRaf || !rafGorunur || document.hidden) return;
+    son = performance.now(); dRaf = requestAnimationFrame(dongu);
   }
   function egimBirak(k) { k.classList.remove("ust"); k.style.setProperty("--rx", "0deg"); k.style.setProperty("--ry", "0deg"); }
   function hoverIsle(e) {
@@ -322,9 +333,10 @@
     const a = askilar[+k.dataset.i]; a.om += 60;
     penAc(U(l.u), l.r, { gorsel: l.i, kaynak: $("img", k) });
   });
-  new IntersectionObserver((es) => es.forEach((en) => { rafGorunur = en.isIntersecting; }), { threshold: 0 }).observe($("#raf"));
+  new IntersectionObserver((es) => es.forEach((en) => { rafGorunur = en.isIntersecting; $("#raf").classList.toggle("canli", rafGorunur); donguUyan(); }), { threshold: 0 }).observe($("#raf"));
+  document.addEventListener("visibilitychange", donguUyan);
   rafOlc();
-  requestAnimationFrame(dongu);
+  dRaf = requestAnimationFrame(dongu);
 
   // ---------- 2. NASIL TAŞINIR ----------
   let tsC = 1, tsM = "omuz", tsTok = 0;
@@ -367,12 +379,12 @@
     $("#ts-kayar").style.transform = `translateX(${["omuz", "elde", "capraz"].indexOf(tsM) * 100}%)`;
     const aImg = $("#ts-img-a"), bImg = $("#ts-img-b"), K2 = $("#ts-katman");
     const on = aImg.classList.contains("on") ? aImg : bImg.classList.contains("on") ? bImg : null;
-    const yeni = img(m.i);
-    if (!on) { aImg.src = yeni; aImg.classList.add("on"); katmanYerlestir(m, t, true); katmanCiz(); }
+    const yeni = kucuk(m.i);
+    if (!on) { aImg.sizes = TS_S; aImg.srcset = setW(m.i); aImg.src = yeni; aImg.classList.add("on"); katmanYerlestir(m, t, true); katmanCiz(); }
     else if (on.getAttribute("src") !== yeni) {
       const tok = ++tsTok, arka = on === aImg ? bImg : aImg;
       K2.classList.add("gizle");
-      arka.src = yeni;
+      arka.sizes = TS_S; arka.srcset = setW(m.i); arka.src = yeni;
       const goster = () => {
         if (tok !== tsTok) return;
         arka.classList.add("on"); on.classList.remove("on");
@@ -495,7 +507,7 @@
   $("#mg-ekle").onclick = () => {
     if (mg.harf.length < 2) return;
     const u = U(mg.u), bi = u.bv || 0, b = u.b[bi], r = u.r[0], et = [...mg.harf].join("·");
-    sepeteEkle({ key: `${u.id}|0|${bi}|${mg.harf}|${mg.folyo}|${mg.stil}`, ad: u.ad, not: `${r.ad} · ${b.ad} · Monogram ${et} (${mg.folyo === "altin" ? "altın" : "gümüş"} varak, +${MONO} TL)`, f: u.f + b.d + MONO, img: img(r.g[0]) }, $("#mg-etiket"));
+    sepeteEkle({ key: `${u.id}|0|${bi}|${mg.harf}|${mg.folyo}|${mg.stil}`, ad: u.ad, not: `${r.ad} · ${b.ad} · Monogram ${et} (${mg.folyo === "altin" ? "altın" : "gümüş"} varak, +${MONO} TL)`, f: u.f + b.d + MONO, img: kucuk(r.g[0]) }, $("#mg-etiket"));
     bildir(`${et} monogramlı ${u.ad} sepette`);
   };
   mgCiz(false);
@@ -506,7 +518,7 @@
   $("#izgara").innerHTML = URUN.map((u) => {
     const r = u.r[0], b = u.b[u.bv || 0];
     return `<article class="uk" data-id="${u.id}">
-      <div class="uk-g"><img class="a" src="${img(r.g[0])}" alt="${u.ad}" loading="lazy">${r.g[1] ? `<img class="b" src="${img(r.g[1])}" alt="" loading="lazy">` : ""}
+      <div class="uk-g"><img class="a" ${resim(r.g[0], KART_S)} alt="${u.ad}" loading="lazy" decoding="async">${r.g[1] ? `<img class="b" ${resim(r.g[1], KART_S)} alt="" loading="lazy" decoding="async">` : ""}
         ${u.e ? `<span class="rz ind">%${Math.round((1 - u.f / u.e) * 100)} indirim</span>` : u.rz ? `<span class="rz">${u.rz}</span>` : ""}
         <button class="uk-hizli" data-hizli aria-label="${u.ad} hızlı ekle"><i>+</i><span>Hızlı ekle · ${b.ad}</span></button>
       </div>
@@ -523,9 +535,9 @@
     clearTimeout(kart._t);
     kart._t = setTimeout(() => {
       const bitti = () => a.classList.remove("gecis");
-      a.onload = bitti; a.src = img(r.g[0]); a.alt = `${u.ad} · ${r.ad}`; if (a.complete) bitti();
+      a.onload = bitti; a.srcset = setW(r.g[0]); a.src = kucuk(r.g[0]); a.alt = `${u.ad} · ${r.ad}`; if (a.complete) bitti();
       const eski = $(".uk-g img.b", kart); if (eski) eski.remove();
-      if (r.g[1]) a.insertAdjacentHTML("afterend", `<img class="b" src="${img(r.g[1])}" alt="">`);
+      if (r.g[1]) a.insertAdjacentHTML("afterend", `<img class="b" ${resim(r.g[1], KART_S)} alt="" decoding="async">`);
     }, 260);
   }
   $("#izgara").addEventListener("click", (e) => {
@@ -534,7 +546,7 @@
     const rb = e.target.closest("[data-ri]"); if (rb) { renkDegis(kart, +rb.dataset.ri); return; }
     if (e.target.closest("[data-hizli]")) {
       const bi = u.bv || 0, b = u.b[bi], r = u.r[ri];
-      sepeteEkle({ key: `${u.id}|${ri}|${bi}`, ad: u.ad, not: `${r.ad} · ${b.ad}`, f: u.f + b.d, img: img(r.g[0]) }, $(".uk-g img.a", kart));
+      sepeteEkle({ key: `${u.id}|${ri}|${bi}`, ad: u.ad, not: `${r.ad} · ${b.ad}`, f: u.f + b.d, img: kucuk(r.g[0]) }, $(".uk-g img.a", kart));
       bildir(`${u.ad} · ${r.ad} · ${b.ad} sepette`);
       return;
     }
@@ -571,7 +583,7 @@
     pe.innerHTML = `
       <div class="up-g"><img id="up-img" src="${img(g[pen.gi])}" alt="${u.ad} · ${r.ad}">
         ${u.rz ? `<span class="rz">${u.rz}</span>` : ""}
-        ${g.length > 1 ? `<div class="up-kucuk">${g.map((s, i) => `<button data-g="${i}" class="${i === pen.gi ? "on" : ""}" aria-label="Görsel ${i + 1}"><img src="${img(s)}" alt=""></button>`).join("")}</div>` : ""}
+        ${g.length > 1 ? `<div class="up-kucuk">${g.map((s, i) => `<button data-g="${i}" class="${i === pen.gi ? "on" : ""}" aria-label="Görsel ${i + 1}"><img src="${kucuk(s)}" alt=""></button>`).join("")}</div>` : ""}
       </div>
       <div class="up-b">
         <button class="kapat" data-kapat aria-label="Kapat">✕</button>
@@ -609,7 +621,7 @@
     let bi = u.bv || 0;
     if (ops.boy) { const j = u.b.findIndex((b) => b.ad === ops.boy); if (j >= 0) bi = j; }
     pen = { u, r: Math.min(ri, u.r.length - 1), b: Math.min(bi, u.b.length - 1), gi: 0, mg: false, ilk: ops.gorsel || null };
-    penCiz();
+    penCiz(); pe.scrollTop = 0;
     pe.setAttribute("aria-hidden", "false");
     sepetKapat();
     if (ops.kaynak && !azHareket) flip(ops.kaynak); else document.body.classList.add("pen-acik");
@@ -624,7 +636,7 @@
       key += `|${h}`; not += ` · Monogram ${[...h].join("·")} (+${MONO} TL)`; f += MONO;
       if (h !== mg.harf) { mg.harf = h; $("#mg-harf").value = h; mgCiz(false); }
     }
-    sepeteEkle({ key, ad: u.ad, not, f, img: img(galeri()[0]) }, $("#up-img"));
+    sepeteEkle({ key, ad: u.ad, not, f, img: kucuk(galeri()[0]) }, $("#up-img"));
     bildir(`${u.ad} sepete eklendi`);
     setTimeout(() => { penKapat(); sepetAc(); }, 560);
   }

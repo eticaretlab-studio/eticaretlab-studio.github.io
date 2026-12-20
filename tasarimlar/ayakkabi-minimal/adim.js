@@ -8,6 +8,15 @@
   const mobil = () => innerWidth <= 820;
   const sakin = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const kucuk = (s) => s.toLocaleLowerCase("tr");
+  // Telefonda bellek: büyük görsellerin f/k/ altında 640 px kopyası var; tarayıcı srcset ile ekrana uygun olanı seçer
+  const KV = (x) => /^[lp]\d+$/.test(x) || x === "l3k" || x === "p11k";
+  const GEN = (x) => (x === "l3k" ? 770 : x === "p11k" ? 840 : x[0] === "l" ? 1100 : 1000);
+  const K = (x) => (KV(x) ? `f/k/${x}.webp` : `f/${x}.webp`);
+  const SET = (x) => `f/k/${x}.webp 640w, f/${x}.webp ${GEN(x)}w`;
+  const resim = (x, sz) => (KV(x) ? `src="${K(x)}" srcset="${SET(x)}" sizes="${sz}"` : `src="f/${x}.webp"`);
+  const KART_S = "(max-width:820px) 64vw, (max-width:1000px) 37vw, 24vw";
+  // dokunmatikte kartın ikinci (üzerine gelince) görseli hiç görünmez; yüklenmez
+  const FARE = matchMedia("(hover:hover)").matches;
 
   // ---------- VERİ ----------
   const ARALIK = { E: [39, 46], K: [35, 41], U: [36, 45] };
@@ -81,7 +90,7 @@
       return;
     }
     const cs = !sepet.some((s) => s.key === "sprey");
-    $("#ck-liste").innerHTML = sepet.map((s, i) => `<div class="ck-s">${s.img ? `<img src="f/${s.img}.webp" alt="">` : `<span class="ck-ph" style="width:76px;height:95px;background:var(--zem)"></span>`}<div><b>${s.ad}</b><small>${s.alt}</small><span class="adet"><button data-a="${i}" data-d="-1" aria-label="Azalt">−</button><span>${s.adet}</span><button data-a="${i}" data-d="1" aria-label="Arttır">+</button></span></div><span class="ck-f">${tl(s.f * s.adet)}</span></div>`).join("")
+    $("#ck-liste").innerHTML = sepet.map((s, i) => `<div class="ck-s">${s.img ? `<img src="${K(s.img)}" alt="">` : `<span class="ck-ph" style="width:76px;height:95px;background:var(--zem)"></span>`}<div><b>${s.ad}</b><small>${s.alt}</small><span class="adet"><button data-a="${i}" data-d="-1" aria-label="Azalt">−</button><span>${s.adet}</span><button data-a="${i}" data-d="1" aria-label="Arttır">+</button></span></div><span class="ck-f">${tl(s.f * s.adet)}</span></div>`).join("")
       + (cs ? `<div class="ck-cs"><span>Bununla iyi gider: ${SPREY.ad}, ${tl(SPREY.f)}</span><button data-cs>Ekle</button></div>` : "");
     $("#ck-alt").innerHTML = `<div class="ck-t"><span>Ara toplam</span><span>${tl(top)}</span></div><button class="btn tam" id="odeme">Ödemeye geç</button><p class="ck-not">Ücretsiz numara değişimi · 30 gün iade</p>`;
   }
@@ -111,8 +120,8 @@
   function pdCiz() {
     const u = pd.u, cok = u.img.length > 1, ind = u.e ? Math.round((1 - u.f / u.e) * 100) : 0;
     $("#pen-ic").innerHTML = `<button class="kapat pen-kapat" data-kapat aria-label="Kapat"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
-      <div class="pd-galeri"><div class="pd-buyuk">${u.img.map((x, j) => `<img src="f/${x}.webp" alt="${j ? "" : u.ad}" class="${j === pd.gi ? "on" : ""}" draggable="false">`).join("")}</div>
-        ${cok ? `<div class="pd-kucuk">${u.img.map((x, j) => `<button data-g="${j}" class="${j === pd.gi ? "on" : ""}" aria-label="Görsel ${j + 1}"><img src="f/${x}.webp" alt=""></button>`).join("")}</div>` : ""}</div>
+      <div class="pd-galeri"><div class="pd-buyuk">${u.img.map((x, j) => `<img ${resim(x, "(max-width:820px) 100vw, 560px")} decoding="async" alt="${j ? "" : u.ad}" class="${j === pd.gi ? "on" : ""}" draggable="false">`).join("")}</div>
+        ${cok ? `<div class="pd-kucuk">${u.img.map((x, j) => `<button data-g="${j}" class="${j === pd.gi ? "on" : ""}" aria-label="Görsel ${j + 1}"><img src="${K(x)}" alt=""></button>`).join("")}</div>` : ""}</div>
       <div class="pd-bilgi">
         <p class="pd-ust">${CINS[u.cins]} · ${TUR[u.kat]}${u.rz ? " · " + u.rz : ""}</p>
         <h3>${u.ad}</h3>
@@ -181,7 +190,7 @@
     const et = ind ? `<span class="k-et ind">−%${ind}</span>` : u.rz ? `<span class="k-et">${u.rz}</span>` : "";
     return `<article class="kart" data-id="${u.id}" style="--i:${i}">
       <div class="k-g${u.img.length > 1 ? "" : " tek"}" role="button" tabindex="0" aria-label="${u.ad} incele">
-        <img class="a" src="f/${u.img[0]}.webp" alt="${u.ad}" loading="lazy" draggable="false">${u.img[1] ? `<img class="b" src="f/${u.img[1]}.webp" alt="" loading="lazy" draggable="false">` : ""}
+        <img class="a" ${resim(u.img[0], KART_S)} alt="${u.ad}" loading="lazy" decoding="async" draggable="false">${u.img[1] && FARE ? `<img class="b" ${resim(u.img[1], KART_S)} alt="" loading="lazy" decoding="async" draggable="false">` : ""}
         ${et}
         <div class="k-hizli"><small>Hızlı ekle · EU</small><div>${u.numaralar.map((n) => `<button data-hn="${n}" ${u.stok[n] ? "" : "disabled"} aria-label="EU ${n} sepete ekle">${n}</button>`).join("")}</div></div>
         <button class="k-arti" data-arti aria-label="${u.ad} hızlı ekle">+</button>
@@ -206,7 +215,7 @@
   const OR = ["tas", "hiz", "cicek", "wing", "kolaj", "turkuaz", "loafer", "orgu", "derby", "dolgu"].map(bul);
   const N = OR.length;
   sahne.appendChild(baslik);
-  sahne.insertAdjacentHTML("beforeend", OR.map((u, i) => `<div class="yr-kart" data-i="${i}"><img src="f/${u.img[0]}.webp" alt="${u.ad}" draggable="false"></div>`).join(""));
+  sahne.insertAdjacentHTML("beforeend", OR.map((u, i) => `<div class="yr-kart" data-i="${i}"><img ${resim(u.img[0], "(max-width:820px) 280px, 270px")} alt="${u.ad}" draggable="false" decoding="async"></div>`).join(""));
   const kartlar = $$(".yr-kart", sahne);
   let poz = 0, hedef = 0, mod = "bekle", hiz = 0, sonEtk = performance.now() + 1800, kaydirTur = 0, sonKT = 0, kaydirZaman = 0, onde = -1, sonP = null, yrGorunur = true, uzerinde = false, geo = {}, basH = 56;
   function olc() {
@@ -254,7 +263,7 @@
       const sc = 0.38 + 0.62 * Math.pow(t, 1.6);
       const bl = Math.max(0, (1 - t) * 3 - 0.8);
       el.style.transform = `perspective(1500px) translate3d(${(s * geo.rx).toFixed(1)}px,${(c * geo.ry).toFixed(1)}px,0) rotateY(${(-s * 26).toFixed(2)}deg) scale(${sc.toFixed(3)})`;
-      el.style.filter = bl > 0.1 ? `blur(${bl.toFixed(1)}px)` : "none";
+      el.style.filter = bl > 0.1 && FARE ? `blur(${bl.toFixed(1)}px)` : "none";
       el.style.zIndex = 10 + Math.round(t * 100);
       const op = geo.mb ? kis((t - 0.3) / 0.4, 0, 1) : 0.3 + 0.7 * Math.pow(t, 0.8);
       el.style.opacity = op.toFixed(2);
@@ -268,8 +277,8 @@
     $("#yr-bilgi").innerHTML = `<span class="yb"><b>${u.ad}</b><span class="yb-f">${tl(u.f)}</span><span class="yb-l">İncele</span></span>`;
     $("#yr-bilgi").setAttribute("aria-label", `${u.ad}, ${tl(u.f)}. İncele`);
   }
-  function git(adim) { const P = poz + kaydirTur; hedef = Math.round(P) + adim - kaydirTur; mod = "hedef"; sonEtk = performance.now(); }
-  function gitKart(i) { const P = poz + kaydirTur; let d = (((i - P) % N) + N) % N; if (d > N / 2) d -= N; hedef = poz + d; mod = "hedef"; sonEtk = performance.now(); }
+  function git(adim) { const P = poz + kaydirTur; hedef = Math.round(P) + adim - kaydirTur; mod = "hedef"; sonEtk = performance.now(); uyan(); }
+  function gitKart(i) { const P = poz + kaydirTur; let d = (((i - P) % N) + N) % N; if (d > N / 2) d -= N; hedef = poz + d; mod = "hedef"; sonEtk = performance.now(); uyan(); }
   function kaydirOku() {
     let p = 0;
     if (!mobil()) {
@@ -282,9 +291,15 @@
       if (mod !== "surukle" && mod !== "atalet") mod = "kaydir";
     }
   }
-  let sonT = performance.now();
+  let sonT = performance.now(), dRaf = 0, otoT = 0;
+  // Döngü yalnızca yörünge ekrandayken ve bir şey hareket ederken döner; durunca uyur
+  function uyan() {
+    if (dRaf || !yrGorunur || document.hidden) return;
+    sonT = performance.now(); dRaf = requestAnimationFrame(dongu);
+  }
   function dongu(t) {
-    const dt = Math.min(0.05, (t - sonT) / 1000);
+    dRaf = 0;
+    const dt = Math.min(0.05, Math.max(0, (t - sonT) / 1000));
     sonT = t;
     kaydirOku();
     if (mod === "atalet") {
@@ -305,14 +320,19 @@
       }
     }
     if (yrGorunur) ciz();
-    requestAnimationFrame(dongu);
+    let devam = yrGorunur && !document.hidden;
+    if (devam && mod === "bekle") {
+      devam = false; clearTimeout(otoT);
+      if (!uzerinde && !sakin) otoT = setTimeout(uyan, Math.max(40, 2620 - (t - sonEtk)));
+    } else if (devam && mod === "oto" && (uzerinde || acik("pen-acik") || acik("sepet-acik"))) devam = false;
+    if (devam) dRaf = requestAnimationFrame(dongu);
   }
   let px0 = 0, poz0 = 0, sonX = 0, sonXT = 0, tasindi = false, basKart = null;
   sahne.addEventListener("pointerdown", (e) => {
     if (e.button !== 0) return;
     px0 = sonX = e.clientX; sonXT = performance.now(); poz0 = poz; tasindi = false; hiz = 0;
     basKart = e.target.closest(".yr-kart");
-    mod = "surukle";
+    mod = "surukle"; uyan();
     try { sahne.setPointerCapture(e.pointerId); } catch (er) { /* yok */ }
     sahne.classList.add("tut");
   });
@@ -328,7 +348,7 @@
   function birak(iptal) {
     if (mod !== "surukle") return;
     sahne.classList.remove("tut");
-    sonEtk = performance.now();
+    sonEtk = performance.now(); uyan();
     if (!tasindi) {
       mod = "hedef"; hedef = poz;
       if (!iptal && basKart) {
@@ -348,15 +368,19 @@
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 1) {
       e.preventDefault();
       poz += e.deltaX / 360;
-      mod = "kaydir"; kaydirZaman = performance.now(); sonEtk = kaydirZaman;
+      mod = "kaydir"; kaydirZaman = performance.now(); sonEtk = kaydirZaman; uyan();
     }
   }, { passive: false });
-  sahne.addEventListener("mouseover", (e) => { uzerinde = !!e.target.closest(".yr-kart.on"); });
-  sahne.addEventListener("mouseleave", () => { uzerinde = false; });
+  sahne.addEventListener("mouseover", (e) => { uzerinde = !!e.target.closest(".yr-kart.on"); if (!uzerinde) uyan(); });
+  sahne.addEventListener("mouseleave", () => { uzerinde = false; uyan(); });
   $("#yr-geri").onclick = () => git(-1);
   $("#yr-ileri").onclick = () => git(1);
   $("#yr-bilgi").onclick = () => urunAc(OR[onde]);
-  new IntersectionObserver((es) => es.forEach((e) => { yrGorunur = e.isIntersecting; if (yrGorunur) sonP = null; })).observe(pin);
+  new IntersectionObserver((es) => es.forEach((e) => { yrGorunur = e.isIntersecting; if (yrGorunur) { sonP = null; uyan(); } })).observe(pin);
+  // masaüstünde kaydırma yörüngeyi döndürür; pencere/sepet kapanınca otomatik dönüş sürer
+  addEventListener("scroll", uyan, { passive: true });
+  document.addEventListener("visibilitychange", uyan);
+  new MutationObserver(uyan).observe(document.body, { attributes: true, attributeFilter: ["class"] });
 
   // ---------- 2. YENİ GELENLER RAYI ----------
   const ray = $("#ray");
@@ -403,16 +427,16 @@
   rayCubuk();
 
   // ---------- 3. STÜDYODAN SOKAĞA ----------
-  const figHTML = (id, img, pos) => { const u = bul(id); return `<figure class="ed-f"><div class="ed-g rv" data-ed="${id}"><div class="ed-p"><img src="f/${img}.webp" alt="${u.ad}" loading="lazy" style="object-position:${pos}"></div></div><figcaption><button data-ed="${id}">${u.ad}</button><span>${tl(u.f)}</span></figcaption></figure>`; };
-  $("#ed-iki").innerHTML = figHTML("kare", "l5", "40% 50%") + figHTML("bilek", "l6", "50% 60%");
-  $("#ed-uc").insertAdjacentHTML("beforeend", figHTML("gece", "l2", "50% 40%") + figHTML("spot", "l7", "60% 50%"));
+  const figHTML = (id, img, pos, sz) => { const u = bul(id); return `<figure class="ed-f"><div class="ed-g rv" data-ed="${id}"><div class="ed-p"><img ${resim(img, sz)} alt="${u.ad}" loading="lazy" decoding="async" style="object-position:${pos}"></div></div><figcaption><button data-ed="${id}">${u.ad}</button><span>${tl(u.f)}</span></figcaption></figure>`; };
+  $("#ed-iki").innerHTML = figHTML("kare", "l5", "40% 50%", "50vw") + figHTML("bilek", "l6", "50% 60%", "50vw");
+  $("#ed-uc").insertAdjacentHTML("beforeend", figHTML("gece", "l2", "50% 40%", "(max-width:820px) 50vw, 34vw") + figHTML("spot", "l7", "60% 50%", "(max-width:820px) 50vw, 34vw"));
   $("#sahnede").addEventListener("click", (e) => { const b = e.target.closest("[data-ed]"); if (b) urunAc(bul(b.dataset.ed)); });
 
   // ---------- 4. NEREDE GİYECEKSİN? ----------
   const sayi = (k) => URUN.filter(FILTRE[k].f).length;
   $("#ku-liste").innerHTML = AKTIVITE.map((a) => `<li><button data-ak="${a.k}"><b>${a.ad}</b><small>${sayi(a.k)} model<i>→</i></small></button></li>`).join("");
   const yuzen = $("#ku-yuzen");
-  yuzen.innerHTML = AKTIVITE.map((a) => `<img src="f/${a.img}.webp" alt="" data-ak="${a.k}" loading="lazy">`).join("");
+  yuzen.innerHTML = AKTIVITE.map((a) => `<img src="${K(a.img)}" alt="" data-ak="${a.k}" loading="lazy" decoding="async">`).join("");
   let yx = 0, yy = 0, hx = 0, hy = 0, yAktif = false, yRaf = 0;
   const yDongu = () => {
     yx += (hx - yx) * 0.16; yy += (hy - yy) * 0.16;
@@ -435,7 +459,7 @@
   function kuMobil() {
     const a = AKTIVITE.find((x) => x.k === kuSec);
     $$("#ku-sekme button").forEach((b) => { const on = b.dataset.ak === kuSec; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
-    $("#ku-kart").innerHTML = `<div class="kk-g"><img src="f/${a.img}.webp" alt="${a.ad}"></div><div class="kk-b"><b>${a.ad}</b><span>${sayi(a.k)} modeli gör</span></div>`;
+    $("#ku-kart").innerHTML = `<div class="kk-g"><img ${resim(a.img, "(max-width:820px) calc(100vw - 40px), 420px")} alt="${a.ad}" loading="lazy" decoding="async"></div><div class="kk-b"><b>${a.ad}</b><span>${sayi(a.k)} modeli gör</span></div>`;
   }
   $("#ku-sekme").onclick = (e) => { const b = e.target.closest("[data-ak]"); if (!b) return; kuSec = b.dataset.ak; kuMobil(); };
   $("#ku-kart").onclick = (e) => { e.preventDefault(); filtreSec(kuSec, true); };
@@ -476,14 +500,14 @@
   function menuKapat() { document.body.classList.remove("menu-acik"); $("#menu-btn").setAttribute("aria-expanded", "false"); $("#mmenu").setAttribute("aria-hidden", "true"); }
   $("#menu-btn").onclick = () => {
     const on = !acik("menu-acik");
-    if (on) { kapatHepsi(); $("#mmenu").style.top = Math.max(0, $("#bas").getBoundingClientRect().bottom) + "px"; document.body.classList.add("menu-acik"); } else menuKapat();
+    if (on) { kapatHepsi(); const t = Math.max(0, $("#bas").getBoundingClientRect().bottom); $("#mmenu").style.top = t + "px"; $("#mmenu").style.maxHeight = innerHeight - t + "px"; document.body.classList.add("menu-acik"); } else menuKapat();
     $("#menu-btn").setAttribute("aria-expanded", on); $("#mmenu").setAttribute("aria-hidden", !on);
   };
   const araIn = $("#ara-in");
   function araCiz() {
     const q = kucuk(araIn.value.trim());
     const l = q ? URUN.filter((u) => kucuk(`${u.ad} ${u.renk} ${TUR[u.kat]} ${CINS[u.cins]}`).includes(q)) : ["tas", "hiz", "cicek", "derby", "sling", "kolaj"].map(bul);
-    $("#ara-sonuc").innerHTML = l.length ? l.slice(0, 6).map((u) => `<button data-ara-u="${u.id}"><img src="f/${u.img[0]}.webp" alt="" loading="lazy"><b>${u.ad}</b><span>${tl(u.f)}</span></button>`).join("") : `<p class="ara-bos">“${araIn.value.trim()}” için sonuç yok.</p>`;
+    $("#ara-sonuc").innerHTML = l.length ? l.slice(0, 6).map((u) => `<button data-ara-u="${u.id}"><img src="${K(u.img[0])}" alt="" loading="lazy" decoding="async"><b>${u.ad}</b><span>${tl(u.f)}</span></button>`).join("") : `<p class="ara-bos">“${araIn.value.trim()}” için sonuç yok.</p>`;
   }
   function araAc() { kapatHepsi(); document.body.classList.add("ara-acik"); $("#ara").setAttribute("aria-hidden", "false"); araCiz(); setTimeout(() => araIn.focus(), 80); }
   function araKapat() { if (!acik("ara-acik")) return; document.body.classList.remove("ara-acik"); $("#ara").setAttribute("aria-hidden", "true"); }
@@ -544,10 +568,10 @@
   });
 
   let rt;
-  addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { olc(); rayCubuk(); paralaks(); }, 80); });
+  addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { olc(); rayCubuk(); paralaks(); uyan(); }, 80); });
   olc();
   ciz();
   paralaks();
-  requestAnimationFrame(dongu);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { olc(); rayCubuk(); });
+  uyan();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { olc(); rayCubuk(); uyan(); });
 })();

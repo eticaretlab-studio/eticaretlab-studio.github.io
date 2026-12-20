@@ -49,10 +49,19 @@
 
   // ---------- GENEL ----------
   // Odak noktasını kutuya yakınlaştırarak yerleştirir (fotoğraf kesilmez, sadece kadraj)
+  // Küçük alanlarda 640 px kopya (f/k/), büyük alanlarda srcset ile asıl görsel: telefonda bellek tasarrufu
+  const kk = (ad) => `f/k/${ad}.webp`;
+  const ss = (ad) => `src="${kk(ad)}" srcset="${kk(ad)} 640w, f/${ad}.webp 1000w"`;
   const kadraj = (img, fx, fy, s = 2.4, oran = 1) => {
     const sy = s * 1.25 * oran;
     const p = (f, k) => sinir((((f / 100) * k - 0.5) / (k - 1)) * 100, 0, 100);
-    return `background-image:url(f/${img}.webp);background-size:${s * 100}% auto;background-position:${p(fx, s).toFixed(1)}% ${p(fy, sy).toFixed(1)}%`;
+    return `background-image:url(${kk(img)});background-size:${s * 100}% auto;background-position:${p(fx, s).toFixed(1)}% ${p(fy, sy).toFixed(1)}%`;
+  };
+  // rAF döngüsü yalnızca gerektiğinde döner: kare() false dönünce uyur, uyandırıcı yeniden başlatır
+  const dongu = (kare) => {
+    let id = 0;
+    const tik = (t) => { id = 0; if (kare(t)) id = requestAnimationFrame(tik); };
+    return () => { if (!id) id = requestAnimationFrame(tik); };
   };
   let bt;
   function bildir(m) {
@@ -92,9 +101,16 @@
     else requestAnimationFrame(adim);
   }
   const sallaAnim = (el) => el && el.animate([{ transform: "translateX(0)" }, { transform: "translateX(-6px)" }, { transform: "translateX(6px)" }, { transform: "translateX(0)" }], { duration: 360 });
-  const gorunurluk = new Map();
-  const io = new IntersectionObserver((es) => es.forEach((e) => gorunurluk.set(e.target, e.isIntersecting)), { rootMargin: "80px" });
-  const izle = (el) => { gorunurluk.set(el, false); io.observe(el); return () => gorunurluk.get(el) && !document.hidden; };
+  const gorunurluk = new Map(), uyandiran = new Map();
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    gorunurluk.set(e.target, e.isIntersecting);
+    if (e.isIntersecting) (uyandiran.get(e.target) || []).forEach((f) => f());
+  }), { rootMargin: "80px" });
+  // izle(el, uyandir): görünürlük sorgusu döner; bölüm görünür olunca uyandır() çağrılır
+  const izle = (el, uy) => { gorunurluk.set(el, false); if (uy) uyandiran.set(el, [uy]); io.observe(el); return () => gorunurluk.get(el) && !document.hidden; };
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) uyandiran.forEach((fs, el) => gorunurluk.get(el) && fs.forEach((f) => f()));
+  });
   const birKez = (el, fn, esik = 0.35) => { const o = new IntersectionObserver((es) => { if (es[0].isIntersecting) { o.disconnect(); fn(); } }, { threshold: esik }); o.observe(el); };
 
   const kyz = ["Sertifikalı pırlanta", "elde bitirilmiş", "14K · 18K altın", "kişiye özel kazıma", "Ömür boyu ücretsiz bakım", "hediye kutusunda", "Sigortalı ücretsiz kargo", "otuz gün değişim"];
@@ -156,8 +172,9 @@
     { id: "katman", m: "m4", x: 46, y: 40, ad: "Katmanlı uzun kolye", f: 12950 },
   ];
   const isik = $("#isik"), kemerler = $("#kemerler"), orta = $("#kemer-orta"), cip = $("#is-cip");
-  orta.innerHTML = SLAYT.map((s, i) => `<img class="slayt${i ? "" : " on"}" src="f/${s.m}.webp" alt="${s.ad}, model üzerinde"${i ? ' loading="lazy"' : ""}>`).join("");
-  const isikGor = izle(isik);
+  orta.innerHTML = SLAYT.map((s, i) => `<img class="slayt${i ? "" : " on"}" src="${kk(s.m)}" alt="${s.ad}, model üzerinde"${i ? ' loading="lazy" decoding="async"' : ""}>`).join("");
+  const isikUyan = dongu((t) => isikKare(t));
+  const isikGor = izle(isik, isikUyan);
   const SLAYT_SURE = 5600;
   let si = 0, siGecen = 0, siSon = performance.now();
   function slayt(i) {
@@ -194,26 +211,27 @@
     const r = isik.getBoundingClientRect();
     hx = (e.clientX - r.left) / r.width; hy = (e.clientY - r.top) / r.height;
     fareIc = true; fareSon = performance.now();
+    isikUyan();
   });
   isik.addEventListener("pointerleave", () => (fareIc = false));
+  // Vitrin görünürken ışık, paralaks, slayt ve altın tozu tek döngüde; ekran dışında döngü uyur
   function isikKare(t) {
     const dt = t - siSon; siSon = t;
-    if (isikGor()) {
-      if (!fareIc || t - fareSon > 5000) { hx = 0.64 + Math.sin(t / 2700) * 0.17; hy = 0.46 + Math.cos(t / 3500) * 0.15; }
-      mx += (hx - mx) * 0.06; my += (hy - my) * 0.06;
-      isik.style.setProperty("--mx", (mx * 100).toFixed(2) + "%");
-      isik.style.setProperty("--my", (my * 100).toFixed(2) + "%");
-      kemerler.style.setProperty("--lx", (mx * iW - kOx + 40).toFixed(1) + "px");
-      kemerler.style.setProperty("--ly", (my * iH - kOy + 40).toFixed(1) + "px");
-      const dx = mx - 0.5, dy = my - 0.5;
-      kemerList.forEach((k) => { const d = +k.dataset.derin; k.style.setProperty("--px", (-dx * d * 16).toFixed(2)); k.style.setProperty("--py", (-dy * d * 12).toFixed(2)); });
-      siGecen += Math.min(dt, 100);
-      cubuk.style.transform =`scaleX(${Math.min(1, siGecen / SLAYT_SURE)})`;
-      if (siGecen >= SLAYT_SURE) slayt(si + 1);
-    }
-    requestAnimationFrame(isikKare);
+    if (!isikGor()) return false;
+    if (!fareIc || t - fareSon > 5000) { hx = 0.64 + Math.sin(t / 2700) * 0.17; hy = 0.46 + Math.cos(t / 3500) * 0.15; }
+    mx += (hx - mx) * 0.06; my += (hy - my) * 0.06;
+    isik.style.setProperty("--mx", (mx * 100).toFixed(2) + "%");
+    isik.style.setProperty("--my", (my * 100).toFixed(2) + "%");
+    kemerler.style.setProperty("--lx", (mx * iW - kOx + 40).toFixed(1) + "px");
+    kemerler.style.setProperty("--ly", (my * iH - kOy + 40).toFixed(1) + "px");
+    const dx = mx - 0.5, dy = my - 0.5;
+    kemerList.forEach((k) => { const d = +k.dataset.derin; k.style.setProperty("--px", (-dx * d * 16).toFixed(2)); k.style.setProperty("--py", (-dy * d * 12).toFixed(2)); });
+    siGecen += Math.min(dt, 100);
+    cubuk.style.transform =`scaleX(${Math.min(1, siGecen / SLAYT_SURE)})`;
+    if (siGecen >= SLAYT_SURE) slayt(si + 1);
+    tozKare();
+    return true;
   }
-  requestAnimationFrame(isikKare);
   setInterval(() => {
     if (!isikGor()) return;
     const a = PARILTI.p6[Math.floor(Math.random() * PARILTI.p6.length)], b = PARILTI.p13[Math.floor(Math.random() * PARILTI.p13.length)];
@@ -226,15 +244,20 @@
   let tozP = [], tW = 0, tH = 0;
   const zerre = (ilk) => ({ x: Math.random() * tW, y: ilk ? Math.random() * tH : tH + 8, r: Math.random() * 1.3 + 0.3, vy: -(Math.random() * 0.22 + 0.04), vx: (Math.random() - 0.5) * 0.1, f: Math.random() * 6.28, hz: Math.random() * 0.02 + 0.006, yildiz: Math.random() < 0.09 });
   function tozBoyut() {
-    const r = toz.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+    const r = toz.getBoundingClientRect();
+    // Tuval belleği sınırlı: dpr en çok 2, toplam en çok ~2,4 milyon piksel (≈10 MB)
+    const d = Math.min(2, devicePixelRatio || 1, Math.max(1, Math.sqrt(2.4e6 / Math.max(1, r.width * r.height))));
+    const w = Math.round(r.width * d), h = Math.round(r.height * d);
+    const yeni = !tozP.length || Math.abs(r.width - tW) > 1 || Math.abs(r.height - tH) > 60;
     tW = r.width; tH = r.height;
-    toz.width = Math.round(tW * d); toz.height = Math.round(tH * d);
+    if (toz.width !== w || toz.height !== h) { toz.width = w; toz.height = h; }
     tc.setTransform(d, 0, 0, d, 0, 0);
+    if (!yeni) return;
     const n = azHareket ? 0 : Math.round(Math.min(95, (tW * tH) / 13000));
     tozP = Array.from({ length: n }, () => zerre(true));
   }
   function tozKare() {
-    if (isikGor() && tozP.length) {
+    if (tozP.length) {
       tc.clearRect(0, 0, tW, tH);
       const fx = mx * tW, fy = my * tH;
       for (const p of tozP) {
@@ -252,9 +275,8 @@
       }
       tc.globalAlpha = 1;
     }
-    requestAnimationFrame(tozKare);
   }
-  tozBoyut(); requestAnimationFrame(tozKare);
+  tozBoyut(); isikUyan();
 
   // ---------- 1. YAKINDAN BAK (büyüteç) ----------
   const LUP = [
@@ -269,7 +291,7 @@
   let lW = 0, lH = 0, lL = 0, lx = 0, ly = 0, ltx = 0, lty = 0, lAktif = false, lSurukle = false, lI = 0, lMetal = "sari", lAyar = 14;
   const lupGor = izle(lS);
   const sonParilti = new Map();
-  $("#lup-kucuk").innerHTML = LUP.map((l, i) => { const u = U(l.id); return `<button type="button" data-i="${i}" class="${i ? "" : "on"}" aria-label="${u.ad}"><img src="f/${u.img}.webp" alt=""></button>`; }).join("");
+  $("#lup-kucuk").innerHTML = LUP.map((l, i) => { const u = U(l.id); return `<button type="button" data-i="${i}" class="${i ? "" : "on"}" aria-label="${u.ad}"><img src="${kk(u.img)}" alt="" loading="lazy" decoding="async"></button>`; }).join("");
   if (!fareVar) $("#lup-ipucu-m").textContent = "Büyüteci sürükle ya da görsele dokun";
   function lupOlc() {
     lW = lS.clientWidth; lH = lS.clientHeight; lL = lup.offsetWidth;
@@ -279,7 +301,7 @@
     lup.style.transform = `translate3d(${(lx - lL / 2).toFixed(1)}px,${(ly - lL / 2).toFixed(1)}px,0)`;
     lZoom.style.transform = `translate3d(${(lL / 2 - lx * ZOOM).toFixed(1)}px,${(lL / 2 - ly * ZOOM).toFixed(1)}px,0)`;
   }
-  function lupPark() { const p = LUP[lI].park; ltx = (p[0] / 100) * lW; lty = (p[1] / 100) * lH; }
+  function lupPark() { const p = LUP[lI].park; ltx = (p[0] / 100) * lW; lty = (p[1] / 100) * lH; lupUyan(); }
   function ciftParilti(s, b = 1) { parilda($("#lup-par"), s[0], s[1], b); parilda($("#lup-par-b"), s[0], s[1], b * ZOOM); }
   function yakinParilti() {
     const now = performance.now(), sp = LUP[lI].sp, r = lL * 0.42;
@@ -288,23 +310,24 @@
       if ((px - lx) ** 2 + (py - ly) ** 2 < r * r && now - (sonParilti.get(i) || 0) > 1600) { sonParilti.set(i, now); ciftParilti(sp[i], 0.8); }
     }
   }
+  // Büyüteç hedefe varınca döngü uyur; imleç, dokunma, ok tuşu ya da park yeniden başlatır
   function lupKare() {
     const dx = ltx - lx, dy = lty - ly;
-    if (Math.abs(dx) > 0.25 || Math.abs(dy) > 0.25) {
-      const k = lSurukle ? 0.55 : lAktif ? 0.22 : 0.08;
-      lx += dx * k; ly += dy * k;
-      lupYaz(); yakinParilti();
-    }
-    requestAnimationFrame(lupKare);
+    if (Math.abs(dx) <= 0.25 && Math.abs(dy) <= 0.25) return false;
+    const k = lSurukle ? 0.55 : lAktif ? 0.22 : 0.08;
+    lx += dx * k; ly += dy * k;
+    lupYaz(); yakinParilti();
+    return true;
   }
+  const lupUyan = dongu(lupKare);
   const yerel = (e) => { const r = lS.getBoundingClientRect(); return [sinir(e.clientX - r.left, 0, lW), sinir(e.clientY - r.top, 0, lH)]; };
   let ipucuGitti = false;
   const ipucuGizle = () => { if (!ipucuGitti) { ipucuGitti = true; $("#lup-ipucu").classList.add("gizle"); } };
-  lS.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" || lSurukle) { [ltx, lty] = yerel(e); lAktif = true; ipucuGizle(); } });
+  lS.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" || lSurukle) { [ltx, lty] = yerel(e); lAktif = true; ipucuGizle(); lupUyan(); } });
   lS.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { lAktif = false; lupPark(); } });
   lS.addEventListener("pointerdown", (e) => {
     if (e.pointerType === "mouse") return;
-    [ltx, lty] = yerel(e); lAktif = true; lSurukle = true; ipucuGizle();
+    [ltx, lty] = yerel(e); lAktif = true; lSurukle = true; ipucuGizle(); lupUyan();
     if (e.target.closest("#lup")) { try { lup.setPointerCapture(e.pointerId); } catch (_) {} }
   });
   const birak = () => { lSurukle = false; };
@@ -315,6 +338,7 @@
     if (!a) return;
     e.preventDefault(); lAktif = true; ipucuGizle();
     ltx = sinir(ltx + a[0] * 18, 0, lW); lty = sinir(lty + a[1] * 18, 0, lH);
+    lupUyan();
   });
   lS.addEventListener("blur", () => { if (!lSurukle) { lAktif = false; } });
   setInterval(() => {
@@ -387,9 +411,10 @@
   ];
   const DERIN = { 40: 176, 45: 204, 50: 236 };
   const uzS = $("#uz-sahne"), zG = $("#zincirler"), eG = $("#cm-etiket");
-  const uzGor = izle(uzS);
+  const zUyan = dongu((t) => zKare(t));
+  const uzGor = izle(uzS, zUyan);
   let uzI = -1, uzKilit = null, uzCm = 40, uzEtk = false;
-  $("#uz-ray").innerHTML = CIFT.map((c, i) => { const u = U(c.id); return `<button type="button" class="uz-k" data-i="${i}"><span class="r"><img src="f/${u.img}.webp" alt="${u.ad}"></span><span class="ad">${u.ad}<small>${c.cm} cm</small></span></button>`; }).join("");
+  $("#uz-ray").innerHTML = CIFT.map((c, i) => { const u = U(c.id); return `<button type="button" class="uz-k" data-i="${i}"><span class="r"><img src="${kk(u.img)}" alt="${u.ad}" loading="lazy" decoding="async"></span><span class="ad">${u.ad}<small>${c.cm} cm</small></span></button>`; }).join("");
   if (!fareVar) $("#uz-ipucu").textContent = "Ürüne dokun, modelde gör";
   const yol = (yb) => { const w = (yb - 140) * 0.55; return `M127 138C${127 - w} ${yb - 14} ${150 - w * 1.1} ${yb} 150 ${yb}C${150 + w * 1.1} ${yb} ${173 + w} ${yb - 14} 173 138`; };
   zG.innerHTML = Object.entries(DERIN).map(([cm, yb]) => `<path class="zincir" data-cm="${cm}" d="${yol(yb)}"/>`).join("") + `<circle class="zincir-isik" id="zincir-isik" r="2.2" cx="-20" cy="-20"/>`;
@@ -434,6 +459,7 @@
     $$(".cm-yazi", eG).forEach((t) => t.classList.toggle("on", +t.dataset.cm === uzCm));
     $("#kolye-ucu").style.transform = `translate(150px,${DERIN[uzCm]}px)`;
     zT0 = performance.now() + 1150;
+    zUyan();
   }
   function uzPanel() {
     const c = CIFT[uzI], u = U(c.id), f = cmFiyat(u, uzCm);
@@ -446,14 +472,16 @@
     $("#uz-et").innerHTML = `${u.ad}<small>${uzCm} cm · ${tl(f)}</small>`;
     zincirCiz();
   }
+  // Zincir üzerindeki ışık yalnızca bölüm görünürken döner
   function zKare(t) {
     const zi = $("#zincir-isik"), p = $(".zincir.on", zG);
-    if (uzGor() && p && t > zT0 && zL) {
+    if (!uzGor() || !p || !zL) { zi.style.opacity = 0; return false; }
+    if (t > zT0) {
       const k = ((t - zT0) % 3000) / 3000, pt = p.getPointAtLength(k * zL);
       zi.setAttribute("cx", pt.x.toFixed(1)); zi.setAttribute("cy", pt.y.toFixed(1));
       zi.style.opacity = Math.sin(k * Math.PI).toFixed(2);
     } else zi.style.opacity = 0;
-    requestAnimationFrame(zKare);
+    return true;
   }
   const uzEtkilesim = () => { uzEtk = true; $("#uz-ipucu").classList.add("gizle"); };
   $("#uz-ray").addEventListener("mouseover", (e) => {
@@ -481,7 +509,6 @@
     bildir(`${u.ad} · ${uzCm} cm sepette`);
   };
   uzSec(0);
-  requestAnimationFrame(zKare);
   birKez(uzS, () => setTimeout(() => {
     if (uzEtk) return;
     uzMod("model");
@@ -490,6 +517,9 @@
 
   // ---------- 3. KOLEKSİYON ----------
   const KATS = ["Tümü", "Kolye", "Yüzük", "Küpe", "Bileklik"];
+  // Kart görseli genişliği: telefonda 2, tablette 3, masaüstünde 4 sütun (en çok ~320 px)
+  const KART_SIZES = "(max-width:820px) 50vw, (max-width:1000px) 33vw, 320px";
+  // Model fotoğrafı yalnızca fareyle üzerine gelince görünür; dokunmatik cihazda hiç yüklenmez
   const YUZUK_HIZLI = [12, 13, 14, 15, 16, 17];
   let kat = "Tümü", tercihOlcu = null;
   const kartMetal = {}, favori = new Set();
@@ -512,8 +542,8 @@
     } else hizli = `<button type="button" class="k-ekle" data-hizli>Hızlı ekle${OLCU[u.kat] ? ` · ${OLCU[u.kat].vars} cm` : ""}</button>`;
     return `<article class="kart${kat !== "Tümü" && u.kat !== kat ? " gizli" : ""}" data-id="${u.id}" style="animation-delay:${(i % 4) * 70}ms">
       <div class="k-gorsel">
-        <img class="k-urun" src="f/${u.img}.webp" alt="${u.ad}" loading="lazy" style="filter:${filtre(u.taban, m)}">
-        <img class="k-model" src="f/${u.m}.webp" alt="" loading="lazy">
+        <img class="k-urun" ${ss(u.img)} sizes="${KART_SIZES}" alt="${u.ad}" loading="lazy" decoding="async" style="filter:${filtre(u.taban, m)}">
+        ${fareVar ? `<img class="k-model" ${ss(u.m)} sizes="${KART_SIZES}" alt="" loading="lazy" decoding="async">` : ""}
         ${u.rz ? `<span class="k-rz">${u.rz}</span>` : ""}
         <button type="button" class="k-fav${favori.has(u.id) ? " on" : ""}" data-fav aria-label="Favorilere ekle"><svg><use href="#i-kalp"/></svg></button>
         <div class="k-hizli">${hizli}</div>
@@ -597,11 +627,11 @@
     const olcuBaslik = yz ? "Yüzük ölçüsü" : u.kat === "Kolye" ? "Zincir boyu" : u.kat === "Bileklik" ? "Bilek ölçüsü" : "Ölçü";
     const tassiz = u.tas.startsWith("Taşsız");
     $("#urun-pen").innerHTML = `
+      <button type="button" class="kapat" data-kapat aria-label="Kapat">✕</button>
       <div class="up-gorsel"><img id="up-img" src="f/${u.img}.webp" alt="${u.ad}" style="filter:${filtre(u.taban, pen.metal)}">
         <div class="muhur" aria-hidden="true"><svg class="donen" viewBox="0 0 100 100"><defs><path id="muhur-yol" d="M50 50m-39 0a39 39 0 1 1 78 0a39 39 0 1 1-78 0"/></defs><text><textPath href="#muhur-yol">SERTİFİKALI · KARAT ATÖLYE · 1987 ·</textPath></text></svg><svg class="orta"><use href="#i-muhur"/></svg></div>
       </div>
       <div class="up-bilgi">
-        <button type="button" class="kapat" data-kapat aria-label="Kapat">✕</button>
         <span class="etiket">${u.kat} · Ref. ${u.ref}</span>
         <h3>${u.ad}</h3>
         <div class="yildiz"><b>★★★★★</b>4,9 · ${60 + (u.f % 140)} değerlendirme</div>
@@ -826,7 +856,7 @@
   }
   let rt;
   addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(boyutla, 120); });
-  lupOlc(); lupPark(); lx = ltx; ly = lty; lupYaz(); lupPanel(true); requestAnimationFrame(lupKare);
+  lupOlc(); lupPark(); lx = ltx; ly = lty; lupYaz(); lupPanel(true);
   isikOlc();
   $$(".seg").forEach(segGuncelle);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { $$(".seg").forEach(segGuncelle); isikOlc(); });

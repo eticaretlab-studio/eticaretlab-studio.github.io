@@ -92,6 +92,7 @@ html:not(.js) .giris,.az-hareket .giris{order:-1}
 .duman{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;opacity:.85}
 .g-karart{position:absolute;inset:0;z-index:4;background:linear-gradient(180deg,rgba(9,9,11,.62) 0%,rgba(9,9,11,0) 24%,rgba(9,9,11,0) 46%,rgba(9,9,11,.5) 74%,rgba(9,9,11,.88) 100%),radial-gradient(110% 80% at 50% 46%,transparent 45%,rgba(6,6,8,.6) 100%)}
 .gren{position:absolute;inset:-60px;z-index:6;opacity:.55;pointer-events:none;background-size:160px 160px;animation:gren 1s steps(6) infinite}
+.giris.uyu .gren,.giris.disarida .gren,.giris.disarida .g-kaydir i:after{animation-play-state:paused}
 @keyframes gren{0%{transform:translate(0,0)}20%{transform:translate(-22px,14px)}40%{transform:translate(18px,-26px)}60%{transform:translate(-30px,-8px)}80%{transform:translate(26px,22px)}100%{transform:translate(0,0)}}
 .g-metin{position:absolute;left:0;right:0;top:52%;z-index:7;text-align:center;padding:0 var(--pad);transform:translateY(-50%)}
 .g-metin-ic{will-change:transform,opacity}
@@ -105,7 +106,7 @@ html:not(.js) .giris,.az-hareket .giris{order:-1}
 @keyframes damla{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
 
 /* karo perdesi */
-.karo{position:absolute;left:0;right:0;top:0;height:100vh;z-index:4;pointer-events:none;display:grid;visibility:hidden}
+.karo{position:absolute;left:0;right:0;top:0;height:100vh;z-index:4;pointer-events:none;display:grid;visibility:hidden;overflow:hidden}
 .karo.aktif{visibility:visible}
 .karo i{display:block;background:var(--sis);transform:scale(0);margin:-.5px}
 .karo.aktif i{will-change:transform}
@@ -127,7 +128,8 @@ html:not(.js) .giris,.az-hareket .giris{order:-1}
 .yorunge:focus-visible .kart.on .kart-ic{outline:2px solid var(--mur);outline-offset:6px}
 .y-zemin{position:absolute;left:50%;bottom:4%;width:min(900px,120%);height:90px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(40,36,44,.16),transparent);pointer-events:none}
 .y-iz{position:absolute;inset:0}
-.kart{--kw:300px;position:absolute;left:50%;top:50%;width:var(--kw);height:calc(var(--kw) * 1.5);margin:calc(var(--kw) * -.75) 0 0 calc(var(--kw) * -.5);will-change:transform,filter,opacity;transform-origin:50% 55%}
+.kart{--kw:300px;position:absolute;left:50%;top:50%;width:var(--kw);height:calc(var(--kw) * 1.5);margin:calc(var(--kw) * -.75) 0 0 calc(var(--kw) * -.5);transform-origin:50% 55%}
+.yorunge.hareket .kart{will-change:transform,filter,opacity}
 .kart-ic{position:absolute;inset:0;border-radius:20px;overflow:hidden;background:var(--sis3);box-shadow:0 40px 70px -34px rgba(24,20,28,.55),0 16px 30px -20px rgba(24,20,28,.35)}
 .kart img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;pointer-events:none;-webkit-user-drag:none}
 .kart .sis{position:absolute;inset:0;background:var(--sis);opacity:0;pointer-events:none}

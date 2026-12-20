@@ -9,6 +9,10 @@
   const inceIsaret = matchMedia("(hover: hover) and (pointer: fine)");
   const azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const buyukHarf = (s) => s.toLocaleUpperCase("tr-TR");
+  // Küçük alanlarda 640 px kopya (f/k/), büyük alanlarda srcset ile asıl görsel: telefonda bellek tasarrufu
+  const kk = (ad) => `f/k/${ad}.webp`;
+  const ss = (ad) => `src="${kk(ad)}" srcset="${kk(ad)} 640w, f/${ad}.webp 1000w"`;
+  const kucukYol = (yol) => String(yol).replace(/^f\/(?!k\/)/, "f/k/");
 
   // ---------- İKONLAR ----------
   const IK = {
@@ -143,7 +147,7 @@
     const kalan = Math.max(0, UCRETSIZ - top);
     $("#ck-kargo").innerHTML = (kalan ? `Ücretsiz kargoya <b>${tl(kalan)}</b> kaldı` : `<b>Kargo bizden.</b> Kavrulduğu gün yola çıkıyor.`) + `<div class="c"><i style="width:${Math.min(100, (top / UCRETSIZ) * 100)}%"></i></div>`;
     $("#ck-liste").innerHTML = sepet.length
-      ? sepet.map((s, i) => `<div class="ck-k"><div class="r"><img src="${s.img}" alt=""></div><div><b>${s.ad}</b><small>${s.alt}</small>${s.icerik ? `<small class="ic">${s.icerik}</small>` : ""}<span class="adet"><button data-a="${i}" data-d="-1" aria-label="Azalt">−</button><span>${s.adet}</span><button data-a="${i}" data-d="1" aria-label="Arttır">+</button></span></div><b>${tl(s.f * s.adet)}</b></div>`).join("")
+      ? sepet.map((s, i) => `<div class="ck-k"><div class="r"><img src="${kucukYol(s.img)}" alt="" decoding="async"></div><div><b>${s.ad}</b><small>${s.alt}</small>${s.icerik ? `<small class="ic">${s.icerik}</small>` : ""}<span class="adet"><button data-a="${i}" data-d="-1" aria-label="Azalt">−</button><span>${s.adet}</span><button data-a="${i}" data-d="1" aria-label="Arttır">+</button></span></div><b>${tl(s.f * s.adet)}</b></div>`).join("")
       : `<div class="ck-bos">${CEKIRDEK_SVG}<p>Sepetin henüz boş.</p><a href="#tat" class="cip" data-sepet-kapat>Tat profilini bul →</a></div>`;
     $("#ck-alt").innerHTML = sepet.length
       ? `${ind > 0 ? `<div class="ind"><span>Kutu ve abonelik indirimi</span><span>−${tl(ind)}</span></div>` : ""}<div class="t"><span>Toplam</span><span>${tl(top)}</span></div><p class="kunye ck-not">Sonraki kavurma: ${tarihUzun(sk)}</p><button class="btn turuncu tam" id="odeme">Güvenli ödemeye geç</button>`
@@ -173,7 +177,8 @@
     pi = (i + PARTI.length) % PARTI.length;
     const P = PARTI[pi], u = bul(P.id), d = kvVeri(u.kv);
     partiZaman = sonKavurma(...P.saat);
-    const et = $("#etiket"); et.classList.remove("yeni"); void et.offsetWidth; et.classList.add("yeni");
+    // animasyonu yeniden başlatmak için reflow yalnızca sınıf zaten varken (açılışta gereksiz zorunlu yerleşim yok)
+    const et = $("#etiket"); if (et.classList.contains("yeni")) { et.classList.remove("yeni"); void et.offsetWidth; } et.classList.add("yeni");
     $("#et-no").textContent = P.no;
     $("#et-ad").textContent = u.ad;
     const satir = [["Menşei", `${u.ulke} · ${u.bolge}`], ["İşlem", u.islem], ["Rakım", u.rakim], ["Profil", `${d.T}°C · ${dk(d.t)} dk`], ["Notlar", u.notlar.slice(0, 2).join(", ")]];
@@ -198,8 +203,11 @@
     const f = Math.max(0, Date.now() - partiZaman), g = Math.floor(f / 864e5), s = Math.floor((f % 864e5) / 36e5), d = Math.floor((f % 36e5) / 6e4), sn = Math.floor((f % 6e4) / 1e3);
     $("#et-sure").textContent = `${g ? g + " gün " : ""}${iki(s)}:${iki(d)}:${iki(sn)}`;
   }
-  setInterval(sureGuncelle, 1000);
-  const partiOto = () => { clearInterval(partiT); partiT = setInterval(() => { if (!document.hidden) partiGoster(pi + 1); }, 7000); };
+  // Giriş ekran dışındayken parti döngüsü ve sayaç durur (boşta işlemci/pil)
+  let girisGor = true;
+  setInterval(() => { if (girisGor && !document.hidden) sureGuncelle(); }, 1000);
+  const partiOto = () => { clearInterval(partiT); partiT = setInterval(() => { if (girisGor && !document.hidden) partiGoster(pi + 1); }, 7000); };
+  if ("IntersectionObserver" in window) new IntersectionObserver((es) => { girisGor = es[0].isIntersecting; if (girisGor) sureGuncelle(); }).observe($("#ust"));
   $("#et-nokta").addEventListener("click", (e) => { const b = e.target.closest("[data-p]"); if (b) { partiGoster(+b.dataset.p); partiOto(); } });
   $("#etiket").addEventListener("mouseenter", () => clearInterval(partiT));
   $("#etiket").addEventListener("mouseleave", partiOto);
@@ -302,7 +310,7 @@
     adimCiz();
     const secHTML = S.sec.map((o, i) => {
       const on = cevap[S.k] === i ? " on" : "";
-      if (S.tip === "foto") return `<button class="qs foto${on}" data-i="${i}"><span class="qs-g"><img src="f/${o.img}.webp" alt=""></span><span class="qs-m"><b>${o.ad}</b><small>${o.alt}</small></span><i class="qs-tik">✓</i></button>`;
+      if (S.tip === "foto") return `<button class="qs foto${on}" data-i="${i}"><span class="qs-g"><img src="${kk(o.img)}" alt="" decoding="async"></span><span class="qs-m"><b>${o.ad}</b><small>${o.alt}</small></span><i class="qs-tik">✓</i></button>`;
       if (S.tip === "dalga") return `<button class="qs dalga${on}" data-i="${i}"><svg viewBox="0 0 120 40" aria-hidden="true"><path d="${o.dalga}"/></svg><span class="qs-m"><b>${o.ad}</b><small>${o.alt}</small></span><i class="qs-tik">✓</i></button>`;
       return `<button class="qs ikon${on}" data-i="${i}">${ikon(o.v)}<b>${o.ad}</b><i class="qs-tik">✓</i></button>`;
     }).join("");
@@ -326,7 +334,7 @@
     const og = ogBul(yi || urunOg(u));
     $("#eslesme").innerHTML = `
       <div class="es-ic${sonEslesme && sonEslesme !== u.id ? " degisti" : ""}">
-        <div class="es-foto"><img src="f/${u.img}.webp" alt="${u.ad}" style="object-position:${u.pos || "50% 50%"}"></div>
+        <div class="es-foto"><img src="${kk(u.img)}" alt="${u.ad}" decoding="async" style="object-position:${u.pos || "50% 50%"}"></div>
         <div class="es-bilgi">
           <span class="kunye es-yuzde">%${yuzde(m.d)} eşleşme</span>
           <h4>${u.ad}</h4>
@@ -377,7 +385,11 @@
   const POOL = 900, GA = Math.PI * (3 - Math.sqrt(5));
   const tepsi = $("#tepsi"), PT = [];
   const PR = ["#6e4329", "#7d4e2e", "#5c3720", "#8b5b37", "#4f2f1c", "#966641"];
-  (() => {
+  // 900 partikül sayfa açılışında değil, tepsi ekrana yaklaşınca kurulur (açılıştaki uzun yerleşim görevini kısaltır)
+  let tepsiHazir = false;
+  const tepsiKur = () => {
+    if (tepsiHazir) return;
+    tepsiHazir = true;
     const fr = document.createDocumentFragment(), r = Math.random, p = () => 38 + r() * 24 + "%";
     for (let i = 0; i < POOL; i++) {
       const el = document.createElement("i");
@@ -388,8 +400,15 @@
       PT.push({ el, jr: r() * 2 - 1, ja: r() * 2 - 1, js: r() * 2 - 1, rot: r() * 360 });
     }
     tepsi.appendChild(fr);
-  })();
+    tepsiCiz(ogSecim);
+  };
+  if ("IntersectionObserver" in window) {
+    const tg = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { tg.disconnect(); tepsiKur(); } }, { rootMargin: "600px 0px" });
+    tg.observe(tepsi);
+  } else requestAnimationFrame(tepsiKur);
   function tepsiCiz(id) {
+    tepsi.dataset.mod = id;
+    if (!tepsiHazir) return;
     const o = ogBul(id), R = (tepsi.clientWidth / 2) * 0.82, cek = id === "cekirdek";
     const c = o.s * (cek ? 1.08 : 0.92), K = Math.min(POOL, Math.floor((R / c) ** 2 * 0.96));
     tepsi.dataset.mod = id;
@@ -414,9 +433,9 @@
     $("#og-imlec").style.left = o.olcek + "%";
     $("#og-veri").innerHTML = [["Partikül", o.boy], ["Su", o.su], ["Süre", o.sure], ["Oran", o.oran]].map(([a, b]) => `<div><dt class="kunye">${a}</dt><dd>${b}</dd></div>`).join("");
     const img = $("#og-foto"); img.classList.add("gecis"); clearTimeout(ogFotoT);
-    ogFotoT = setTimeout(() => { const bit = () => img.classList.remove("gecis"); img.onload = bit; img.src = `f/${o.foto}.webp`; if (img.complete) bit(); }, 220);
+    ogFotoT = setTimeout(() => { const bit = () => img.classList.remove("gecis"); img.onload = bit; img.src = kk(o.foto); if (img.complete) bit(); }, 220);
     const dr = $("#og-durum"); dr.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Tüm kahvelerde ve kutunda ön seçili: <b>${o.ad}</b></span>`;
-    dr.classList.remove("nabiz"); void dr.offsetWidth; dr.classList.add("nabiz");
+    if (!sessiz) { dr.classList.remove("nabiz"); void dr.offsetWidth; dr.classList.add("nabiz"); }
     $("#kt-ogutme").textContent = `Öğütme: ${o.kisa} · değiştir`;
     $$(".k-og").forEach((x) => { const u = bul(x.closest(".kart").dataset.id); x.textContent = `Öğütme: ${ogBul(urunOg(u)).kisa}`; });
     $$("#kutu-ogutme button").forEach((b) => b.classList.toggle("on", b.dataset.og === id));
@@ -492,11 +511,13 @@
   kvGuncelle(50, false);
 
   // ---------- KAHVELER ----------
+  // Kart görseli: telefonda 2, tablette 3, masaüstünde 4 sütun. İkinci (üzerine gelince) fotoğraf yalnızca fareli cihazda yüklenir.
+  const KART_SIZES = "(max-width:820px) 50vw, (max-width:1000px) 33vw, 340px";
   const kartHTML = (u, i) => `
     <article class="kart" data-id="${u.id}" style="--i:${i}">
       <div class="k-foto">
-        <img class="ana" src="f/${u.img}.webp" alt="${u.ad} kahve çekirdeği" loading="lazy" style="object-position:${u.pos || "50% 50%"}">
-        <img class="arka" src="f/${u.hov}.webp" alt="" loading="lazy">
+        <img class="ana" ${ss(u.img)} sizes="${KART_SIZES}" alt="${u.ad} kahve çekirdeği" loading="lazy" decoding="async" style="object-position:${u.pos || "50% 50%"}">
+        ${inceIsaret.matches ? `<img class="arka" ${ss(u.hov)} sizes="${KART_SIZES}" alt="" loading="lazy" decoding="async">` : ""}
         ${u.rz ? `<span class="rz">${u.rz}</span>` : ""}
         <span class="k-kv kunye"><i style="background:${rgb(kvRenk(u.kv))}"></i>${KV[kvSev(u.kv)].ad}</span>
         <div class="k-hizli">
@@ -599,7 +620,7 @@
       <div class="up-gorsel">
         <img id="up-img" src="f/${pen.foto}.webp" alt="${u.ad}" style="object-position:${u.pos || "50% 50%"}">
         ${!cay ? `<span class="up-parti kunye">Son kavurma · ${son.getDate()} ${AY[son.getMonth()]}</span>` : `<span class="up-parti kunye">Dökme yaprak · Kraft paket</span>`}
-        <div class="up-kucuk">${!u.hov ? "" : [u.img, u.hov].map((x) => `<button data-foto="${x}" class="${x === pen.foto ? "on" : ""}" aria-label="Fotoğrafı göster"><img src="f/${x}.webp" alt=""></button>`).join("")}</div>
+        <div class="up-kucuk">${!u.hov ? "" : [u.img, u.hov].map((x) => `<button data-foto="${x}" class="${x === pen.foto ? "on" : ""}" aria-label="Fotoğrafı göster"><img src="${kk(x)}" alt=""></button>`).join("")}</div>
       </div>
       <div class="up-bilgi">
         <button class="kapat" data-kapat aria-label="Kapat">✕</button>
@@ -655,7 +676,7 @@
   // ---------- 4. KENDİ KUTUNU YAP ----------
   const kutu = [];
   let abone = 0;
-  $("#ks-liste").innerHTML = KAHVE.map((u) => `<button class="ks" data-id="${u.id}"><span class="ks-f"><img src="f/${u.img}.webp" alt="" loading="lazy" style="object-position:${u.pos || "50% 50%"}"></span><span class="ks-m"><b>${u.ad}</b><small class="kunye">${u.ulke} · ${KV[kvSev(u.kv)].ad}</small><span class="ks-fi">${tl(u.f)}</span></span><span class="ks-arti" aria-hidden="true">+</span><span class="ks-adet"></span></button>`).join("");
+  $("#ks-liste").innerHTML = KAHVE.map((u) => `<button class="ks" data-id="${u.id}"><span class="ks-f"><img src="${kk(u.img)}" alt="" loading="lazy" decoding="async" style="object-position:${u.pos || "50% 50%"}"></span><span class="ks-m"><b>${u.ad}</b><small class="kunye">${u.ulke} · ${KV[kvSev(u.kv)].ad}</small><span class="ks-fi">${tl(u.f)}</span></span><span class="ks-arti" aria-hidden="true">+</span><span class="ks-adet"></span></button>`).join("");
   $("#kutu-ogutme").innerHTML = OG.map((o) => `<button data-og="${o.id}" class="${o.id === ogSecim ? "on" : ""}" title="${o.ad}">${ikon(o.id)}<span>${o.kisa}</span></button>`).join("");
   const torbaHTML = (u) => `<span class="torba-ust"></span><span class="valf"></span><span class="torba-et" style="--r:${u.renk}"><small>${u.ulke}</small><b>${u.kisa}</b><i>250 g</i></span><span class="torba-kv" style="background:${rgb(kvRenk(u.kv))}"></span>`;
   function kutuHesap() {
@@ -732,7 +753,7 @@
   // ---------- 5. ÇAY RAFI ----------
   $("#raf").innerHTML = CAY.map((u) => `
     <article class="cay-kart" data-id="${u.id}">
-      <div class="ct-foto"><img src="f/${u.img}.webp" alt="${u.ad}" loading="lazy"></div>
+      <div class="ct-foto"><img ${ss(u.img)} sizes="300px" alt="${u.ad}" loading="lazy" decoding="async"></div>
       <div class="ct-ic">
         <span class="kunye">${u.ulke} · ${u.bolge}</span>
         <h3>${u.ad}</h3>

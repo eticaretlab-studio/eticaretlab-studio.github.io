@@ -162,10 +162,14 @@
 
   // ---------- YENİ GELENLER ----------
   const giyimMi = (u) => !u.tip || u.tip === "giy";
+  // ızgara kartlarına f/k/ (640 px) varyantı: telefonda çözülen görsel belleği düşer, büyük ekranda asıl dosya
+  const GW = (n) => (/^l\d/.test(n) ? 1200 : /^d\d/.test(n) ? 1100 : /^p\d$/.test(n) ? 1000 : 0);
+  const IZ = "(max-width:820px) 50vw, (max-width:1000px) 33vw, 25vw";
+  const ss = (n) => (GW(n) ? `src="f/${n}.webp" srcset="f/k/${n}.webp 640w, f/${n}.webp ${GW(n)}w" sizes="${IZ}"` : `src="f/${n}.webp"`);
   $("#izgara").innerHTML = URUN.map((u, n) => `<article class="uk rv" data-id="${u.id}" style="--s:${n % 4}">
       <div class="uk-g">
-        <img class="ana" src="f/${u.i}.webp" alt="${u.ad}" loading="lazy" style="object-position:${u.op || "50% 30%"}">
-        ${u.h ? `<img class="arka" src="f/${u.h}.webp" alt="" loading="lazy" style="object-position:${u.oh || "50% 40%"}">` : ""}
+        <img class="ana" ${ss(u.i)} alt="${u.ad}" loading="lazy" decoding="async" style="object-position:${u.op || "50% 30%"}">
+        ${u.h ? `<img class="arka" ${ss(u.h)} alt="" loading="lazy" decoding="async" style="object-position:${u.oh || "50% 40%"}">` : ""}
         ${u.rz ? `<span class="etiket">${u.rz}</span>` : ""}
         <div class="hizli"><span>Hızlı ekle</span><div>${BEDEN.map((b) => `<button type="button" data-hb="${b}" ${(u.yok || []).includes(b) ? "disabled" : ""}>${b}</button>`).join("")}</div></div>
         <button class="arti" type="button" aria-label="${u.ad}, sepete ekle"><svg viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.3"><path d="M6 1v10M1 6h10"/></svg></button>
@@ -231,7 +235,8 @@
   function katDongu() {
     cx += (hx - cx) * 0.14; cy += (hy - cy) * 0.14;
     oniz.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0) translate(-50%,-50%)`;
-    katRaf = onizAcik || Math.abs(hx - cx) + Math.abs(hy - cy) > 0.5 ? requestAnimationFrame(katDongu) : 0;
+    // önizleme yerine oturunca döngü uyur; fare hareketi yeniden başlatır
+    katRaf = Math.abs(hx - cx) + Math.abs(hy - cy) > 0.5 ? requestAnimationFrame(katDongu) : 0;
   }
   function katHedef(e) {
     const r = katBol.getBoundingClientRect();
@@ -260,7 +265,7 @@
   $("#looklar").innerHTML = LOOK.map((l, i) => {
     const top = l.p.reduce((t, p) => t + p.f, 0);
     return `<article class="look" data-i="${i}" tabindex="0" aria-label="${l.ad}, görünümü incele">
-      <div class="lk-g"><img src="f/${l.m}.webp" alt="${l.ad}" draggable="false" loading="lazy">${l.p.map((p) => `<span class="nokta" style="left:${p.x}%;top:${p.y}%"></span>`).join("")}</div>
+      <div class="lk-g"><img ${GW(l.m) ? `src="f/${l.m}.webp" srcset="f/k/${l.m}.webp 640w, f/${l.m}.webp ${GW(l.m)}w" sizes="(max-width:820px) calc(68vw + 48px), calc(min(70vh, 640px) * 2 / 3 + 48px)"` : `src="f/${l.m}.webp"`} alt="${l.ad}" draggable="false" loading="lazy" decoding="async">${l.p.map((p) => `<span class="nokta" style="left:${p.x}%;top:${p.y}%"></span>`).join("")}</div>
       <div class="lk-alt"><span>${l.ad}</span><span class="soluk">${l.p.length} parça · ${tl(top)}</span></div>
     </article>`;
   }).join("");
@@ -277,9 +282,11 @@
     const sr = serit.getBoundingClientRect(), mid = sr.left + cw / 2;
     looklar.forEach((l, i) => {
       const r = l.getBoundingClientRect();
-      if (r.right < sr.left - 100 || r.left > sr.right + 100) return;
+      // katman yalnızca ekrana yakın görünümlerde (tüm görünümler kalıcı katman olunca iOS'ta GPU belleği şişiyordu)
+      if (r.right < sr.left - 100 || r.left > sr.right + 100) { if (lkImg[i]._wc) { lkImg[i].style.willChange = ""; lkImg[i]._wc = 0; } return; }
+      if (!lkImg[i]._wc) { lkImg[i].style.willChange = "transform"; lkImg[i]._wc = 1; }
       const d = Math.max(-1, Math.min(1, (r.left + r.width / 2 - mid) / cw));
-      lkImg[i].style.transform = `translate3d(${(-d * 22).toFixed(1)}px,0,0)`;
+      lkImg[i].style.transform = `translate(${(-d * 22).toFixed(1)}px,0)`;
     });
   }
   const lbIste = () => { if (!lbRaf) lbRaf = requestAnimationFrame(lbGuncelle); };

@@ -7,6 +7,10 @@
   const sinir = (v, a, b) => Math.max(a, Math.min(b, v));
   const fareVar = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Küçük alanlarda 640 px kopya (f/k/), büyük alanlarda srcset ile asıl görsel: telefonda bellek tasarrufu
+  const kk = (ad) => `f/k/${ad}.webp`;
+  const ss = (ad) => `src="${kk(ad)}" srcset="${kk(ad)} 640w, f/${ad}.webp 1000w"`;
+  const KART_SIZES = "(max-width:820px) 50vw, (max-width:1000px) 33vw, 25vw";
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   // ---------- VERİ ----------
@@ -69,7 +73,7 @@
     const kalan = Math.max(0, UCRETSIZ - top);
     $("#ck-kargo").innerHTML = (kalan ? `Ücretsiz sigortalı kargoya <b>${tl(kalan)}</b> kaldı` : `<b>Sigortalı kargo ücretsiz</b>`) + `<div class="c"><i style="width:${Math.min(100, (top / UCRETSIZ) * 100)}%"></i></div>`;
     $("#ck-liste").innerHTML = sepet.length
-      ? sepet.map((s, i) => `<div class="ck-k"><img src="f/${s.img}.webp" alt="" style="filter:${s.filt || "none"}"><div>${esc(s.ad)}<small>${esc(s.alt)}</small><span class="adet"><button type="button" data-a="${i}" data-d="-1" aria-label="Azalt">−</button><span>${s.adet}</span><button type="button" data-a="${i}" data-d="1" aria-label="Artır">+</button></span></div><b>${tl(s.f * s.adet)}</b></div>`).join("")
+      ? sepet.map((s, i) => `<div class="ck-k"><img src="${kk(s.img)}" alt="" decoding="async" style="filter:${s.filt || "none"}"><div>${esc(s.ad)}<small>${esc(s.alt)}</small><span class="adet"><button type="button" data-a="${i}" data-d="-1" aria-label="Azalt">−</button><span>${s.adet}</span><button type="button" data-a="${i}" data-d="1" aria-label="Artır">+</button></span></div><b>${tl(s.f * s.adet)}</b></div>`).join("")
       : `<div class="ck-bos">Sepetin şimdilik boş.</div>`;
     const kargo = top && kalan ? KARGO : 0;
     $("#ck-alt").innerHTML = sepet.length ? `<div class="s"><span>Ara toplam</span><span>${tl(top)}</span></div><div class="s"><span>Sigortalı kargo</span><span>${kargo ? tl(kargo) : "Ücretsiz"}</span></div><div class="t"><span>Toplam</span><span>${tl(top + kargo)}</span></div><button type="button" class="btn tam" id="odeme">Ödemeye geç</button><small>Ücretsiz hediye paketi dahil</small>` : "";
@@ -119,8 +123,8 @@
     return `<article class="kart" data-id="${u.id}">
       <div class="k-gorsel">
         <div class="k-kaydir">
-          <img class="k-urun" src="f/${u.img}.webp" alt="${esc(u.ad)}" loading="lazy" style="filter:${filtre(u.taban, m)}">
-          <img class="k-model" src="f/${u.m}.webp" alt="${esc(u.ad)}, model üzerinde" loading="lazy">
+          <img class="k-urun" ${ss(u.img)} sizes="${KART_SIZES}" alt="${esc(u.ad)}" loading="lazy" decoding="async" style="filter:${filtre(u.taban, m)}">
+          <img class="k-model" ${ss(u.m)} sizes="${KART_SIZES}" alt="${esc(u.ad)}, model üzerinde" loading="lazy" decoding="async">
         </div>
         ${u.rz ? `<span class="k-rz">${u.rz}</span>` : ""}
         <button type="button" class="k-ekle" data-ekle>${yz ? "Ölçü seç" : "Hızlı ekle"}</button>
@@ -132,7 +136,7 @@
     </article>`;
   }
   const tileHTML = `<article class="k-tile" id="uzerinde">
-      <a class="t-gorsel" href="#koleksiyon" data-kat="Kolye" aria-label="Kolyeleri gör"><img src="f/m11.webp" alt="Katmanlı ince altın kolyeler, model üzerinde" loading="lazy"></a>
+      <a class="t-gorsel" href="#koleksiyon" data-kat="Kolye" aria-label="Kolyeleri gör"><img ${ss("m11")} sizes="(max-width:820px) 100vw, (max-width:1000px) 66vw, 50vw" alt="Katmanlı ince altın kolyeler, model üzerinde" loading="lazy" decoding="async"></a>
       <div class="t-bilgi"><div><h3>Üzerinde</h3><p>İnce zincirler üst üste en güzel halini alır.</p></div><a class="cizgili" href="#koleksiyon" data-kat="Kolye">Kolyeleri gör</a></div>
     </article>`;
   const izgara = $("#izgara");
@@ -193,7 +197,7 @@
   const ZOOM = 2.5;
   const lS = $("#lup-sahne"), lup = $("#lup"), lZoom = $("#lup-zoom"), lAna = $("#lup-ana"), lImg = $("#lup-img");
   let lW = 0, lH = 0, lL = 0, lx = 0, ly = 0, ltx = 0, lty = 0, lAktif = false, lSurukle = false, lI = 0, lMetal = "sari", lRaf = 0;
-  $("#lup-kucuk").innerHTML = LUP.map((l, i) => { const u = U(l.id); return `<button type="button" data-i="${i}" class="${i ? "" : "on"}" aria-label="${esc(u.ad)}"><img src="f/${u.img}.webp" alt=""></button>`; }).join("");
+  $("#lup-kucuk").innerHTML = LUP.map((l, i) => { const u = U(l.id); return `<button type="button" data-i="${i}" class="${i ? "" : "on"}" aria-label="${esc(u.ad)}"><img src="${kk(u.img)}" alt="" loading="lazy" decoding="async"></button>`; }).join("");
   if (!fareVar) $("#lup-ipucu").textContent = "Büyüteci parmağınla gezdir";
   function lupOlc() {
     lW = lS.clientWidth; lH = lS.clientHeight; lL = lup.offsetWidth;
@@ -317,13 +321,13 @@
     const olculer = yz ? YUZUK_OLCU : OLCU[u.kat] ? OLCU[u.kat].liste : null;
     const olcuBaslik = yz ? "Yüzük ölçüsü" : u.kat === "Kolye" ? "Zincir boyu" : u.kat === "Bileklik" ? "Bilek ölçüsü" : "Ölçü";
     $("#urun-pen").innerHTML = `
+      <button type="button" class="up-kapat" data-kapat>Kapat</button>
       <div class="up-gorsel" id="up-gorsel">
         <img id="up-img" src="f/${u.img}.webp" alt="${esc(u.ad)}">
         <img class="up-model" src="f/${u.m}.webp" alt="${esc(u.ad)}, model üzerinde">
-        <div class="up-kucuk"><button type="button" data-g="urun" class="on" aria-label="Ürün fotoğrafı"><img src="f/${u.img}.webp" alt=""></button><button type="button" data-g="model" aria-label="Model üzerinde"><img src="f/${u.m}.webp" alt=""></button></div>
+        <div class="up-kucuk"><button type="button" data-g="urun" class="on" aria-label="Ürün fotoğrafı"><img src="${kk(u.img)}" alt=""></button><button type="button" data-g="model" aria-label="Model üzerinde"><img src="${kk(u.m)}" alt=""></button></div>
       </div>
       <div class="up-bilgi">
-        <button type="button" class="up-kapat" data-kapat>Kapat</button>
         <p class="ust">${u.kat} · ${u.ref}</p>
         <h3>${esc(u.ad)}</h3>
         <p class="up-fiyat" id="up-fiyat"></p>

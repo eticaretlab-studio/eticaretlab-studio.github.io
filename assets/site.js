@@ -5,6 +5,10 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
   const foto = (t, i) => `tasarimlar/${t.slug}/f/${t.galeri[i]}.webp`;
+  /* Ana sayfa küçük görselleri (assets/k): büyük fotoğraflar telefonda belleği doldurup sayfayı çökertiyordu */
+  const kucuk = (t, ad) => `assets/k/${t.slug}-${ad}.webp`;
+  const kFoto = (t, i) => kucuk(t, t.galeri[i]);
+  const kKapak = (t) => (t.kapak ? kucuk(t, "kapak") : kFoto(t, 0));
   const hazirlar = TASARIMLAR.filter((t) => t.hazir);
 
   // WhatsApp bağlantıları
@@ -47,8 +51,8 @@
       ? l.map((t) => `
       <article class="kart gor ${t.hazir ? "" : "yakinda"}">
         <a class="gorsel" href="${t.hazir ? `tasarimlar/${t.slug}/` : "#tasarimlar"}" ${t.hazir ? 'target="_blank"' : ""} data-imlec="${t.hazir ? "Demoyu aç ↗" : "Yakında"}" style="background:${t.renk}">
-          ${t.kapak ? `<img src="${t.kapak}" alt="${esc(t.ad)} tasarımı" loading="lazy">` : t.galeri ? `<img src="${foto(t, 0)}" alt="${esc(t.ad)} tasarımı" loading="lazy">` : `<span class="bos">${esc(t.ad)}</span>`}
-          ${t.galeri ? `<div class="slayt">${t.galeri.map((g, i) => `<img data-src="${foto(t, i)}" alt="">`).join("")}</div><div class="cubuk">${t.galeri.map(() => "<i></i>").join("")}</div>` : ""}
+          ${t.kapak || t.galeri ? `<img src="${kKapak(t)}" alt="${esc(t.ad)} tasarımı" loading="lazy" decoding="async">` : `<span class="bos">${esc(t.ad)}</span>`}
+          ${t.galeri ? `<div class="slayt">${t.galeri.map((g, i) => `<img data-src="${kFoto(t, i)}" alt="" decoding="async">`).join("")}</div><div class="cubuk">${t.galeri.map(() => "<i></i>").join("")}</div>` : ""}
           <span class="filigran">Örnek görsel</span>
           ${t.hazir ? (t.one_cikan ? `<span class="rozet">Öne çıkan</span>` : t.varyant ? `<span class="rozet acik">${esc(t.varyant)}</span>` : "") : `<span class="rozet gri">Yakında</span>`}
         </a>
@@ -81,13 +85,38 @@
   // Canlı önizleme
   const hazir = TASARIMLAR.filter((t) => t.hazir);
   const anaListe = hazir.filter((t) => !t.varyant);
+  /* iframe yalnızca bölüm ekrana yaklaşınca yüklenir, uzaklaşınca boşaltılır:
+     arka planda çalışan ikinci bir mağaza sayfası telefonda belleği tüketiyordu */
+  let demoAdres = "", demoYakin = false, demoT = null;
+  /* telefonda masaüstü görünümü: 1280 px'lik sayfayı telefonun içinde çalıştırmak
+     ana sayfayı saniyelerce donduruyordu; yerine tasarımın ekran görüntüsü gösterilir */
+  const kapDemo = $("#cerceve .kap");
+  kapDemo.insertAdjacentHTML("beforeend", '<img class="demo-resim" alt="" decoding="async"><a class="demo-ac" target="_blank" rel="noopener">Canlı denemek için tam ekran aç ↗</a>');
+  const resimModu = () => innerWidth < 700 && !$("#cerceve").classList.contains("mobil");
+  const demoYukle = () => {
+    const f = $("#demo"), resim = resimModu();
+    $("#cerceve").classList.toggle("resim", resim);
+    if (resim && demoT) {
+      const im = $(".demo-resim", kapDemo), u = demoT.kapak || foto(demoT, 0);
+      if (demoYakin && im.getAttribute("src") !== u) im.setAttribute("src", u);
+      $(".demo-ac", kapDemo).href = demoAdres;
+    }
+    const hedef = demoYakin && demoAdres && !resim ? demoAdres : "about:blank";
+    if (f.getAttribute("src") !== hedef) f.setAttribute("src", hedef);
+  };
+  new IntersectionObserver(
+    (es) => es.forEach((e) => { demoYakin = e.isIntersecting; demoYukle(); }),
+    { rootMargin: "500px 0px" },
+  ).observe($("#cerceve"));
   const demoSec = (t) => {
     const ana = t.varyant ? hazir.find((h) => h.slug === t.ana) || t : t;
     const v = hazir.find((h) => h.ana === ana.slug);
     $("#demo-sekme").innerHTML = anaListe.map((h) => `<button class="sekme ${h === ana ? "on" : ""}" style="${h === ana ? "background:#F4F5F0;color:#0E1116" : "color:#b5bac1;border-color:#2b323c"}" data-d="${h.slug}">${esc(h.ad)}</button>`).join("");
     $("#stil").innerHTML = v ? `<button class="${t === ana ? "on" : ""}" data-d="${ana.slug}">Orijinal</button><button class="${t === v ? "on" : ""}" data-d="${v.slug}">${esc(v.varyant)}</button>` : "";
     $("#stil").hidden = !v;
-    $("#demo").src = `tasarimlar/${t.slug}/`;
+    demoAdres = `tasarimlar/${t.slug}/`;
+    demoT = t;
+    demoYukle();
     $("#detay").innerHTML = `<span class="mono">${esc(t.alt)}</span><h3>${esc(t.ad)}</h3><p>${esc(t.ozet)}</p>
       <ul>${(t.ozellikler || []).map((o) => `<li>${esc(o)}</li>`).join("")}</ul>
       <a class="btn lime" href="#" data-wa="Merhaba, ${esc(t.ad)} (${esc(t.alt)}) tasarımını mağazam için istiyorum.">Bu tasarımı mağazama kur</a>
@@ -112,8 +141,15 @@
       $$(".cihaz [data-cihaz]").forEach((x) => x.classList.toggle("on", x === b));
       $("#cerceve").classList.toggle("mobil", b.dataset.cihaz === "mobil");
       olcekle();
+      demoYukle();
     }),
   );
+  /* telefonda varsayılan mobil görünüm: 1280 px'lik masaüstü sayfası küçük ekranda çok ağır */
+  if (innerWidth < 700) {
+    $$(".cihaz [data-cihaz]").forEach((x) => x.classList.toggle("on", x.dataset.cihaz === "mobil"));
+    $("#cerceve").classList.add("mobil");
+    olcekle();
+  }
   if (hazir.length) demoSec(hazir[0]);
 
 
@@ -128,7 +164,7 @@
     dListe
       .map(
         (t, i) => `<a class="dk ${i > 3 ? "gizli" : ""}" data-p="${Math.min(i, 3)}" href="${t.hazir ? `tasarimlar/${t.slug}/` : "#tasarimlar"}" ${t.hazir ? 'target="_blank"' : ""} data-imlec="${t.hazir ? "Demoyu aç ↗" : "Yakında"}">
-        <img src="${foto(t, 0)}" alt="${esc(t.ad)} · ${esc(t.alt)} örnek görseli" ${i > 2 ? 'loading="lazy"' : ""}>
+        <img src="${kFoto(t, 0)}" alt="${esc(t.ad)} · ${esc(t.alt)} örnek görseli" decoding="async" ${i > 2 ? 'loading="lazy"' : ""}>
         <div class="et"><div><small class="mono">${esc(t.alt)}</small><strong>${esc(t.ad)}</strong></div><em class="${t.hazir ? "" : "gri"}">${t.hazir ? "Canlı demo" : "Yakında"}</em></div>
       </a>`,
       )
@@ -183,8 +219,8 @@
     .map(
       (t, i) => `<article class="op">
       <a class="op-g" href="tasarimlar/${t.slug}/" target="_blank" data-imlec="Demoyu aç ↗">
-        <img src="${t.kapak || foto(t, 0)}" alt="${esc(t.ad)} tasarımının ekran görüntüsü" loading="lazy">
-        ${t.galeri ? `<span class="tel"><img src="${foto(t, 1)}" alt="" loading="lazy"></span>` : ""}
+        <img src="${kKapak(t)}" ${t.kapak ? `srcset="${kKapak(t)} 800w, ${t.kapak} 1200w" sizes="(max-width: 900px) 260px, 640px"` : ""} alt="${esc(t.ad)} tasarımının ekran görüntüsü" loading="lazy" decoding="async">
+        ${t.galeri ? `<span class="tel"><img src="${kFoto(t, 1)}" alt="" loading="lazy" decoding="async"></span>` : ""}
       </a>
       <div class="op-y">
         <span class="mono">${esc(t.alt)}</span>
@@ -231,11 +267,18 @@
 
   // Kart üzerine gelince fotoğraf slaytı
   const slaytlar = new WeakMap();
-  const slaytDur = (g) => {
+  const slaytDur = (g, birak) => {
     clearInterval(slaytlar.get(g));
     slaytlar.delete(g);
     g.classList.remove("oyna");
-    $$(".slayt img", g).forEach((im) => im.classList.remove("on"));
+    $$(".slayt img", g).forEach((im) => {
+      im.classList.remove("on");
+      /* ekrandan uzaklaşan kartın fotoğrafları bellekten atılır */
+      if (birak && im.getAttribute("src")) {
+        im.dataset.src = im.getAttribute("src");
+        im.removeAttribute("src");
+      }
+    });
     $$(".cubuk i", g).forEach((c) => (c.className = ""));
   };
   const slaytBasla = (g) => {
@@ -265,7 +308,7 @@
   // Dokunmatik: görünür olan kart kendiliğinden oynar
   if (matchMedia("(hover: none)").matches) {
     const og = new IntersectionObserver(
-      (es) => es.forEach((e) => (e.isIntersecting && e.intersectionRatio > 0.7 ? slaytBasla(e.target) : slaytDur(e.target))),
+      (es) => es.forEach((e) => (e.isIntersecting && e.intersectionRatio > 0.7 ? slaytBasla(e.target) : slaytDur(e.target, !e.isIntersecting))),
       { threshold: [0, 0.7] },
     );
     const izle = () => $$("#izgara .gorsel").forEach((g) => og.observe(g));

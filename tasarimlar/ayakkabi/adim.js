@@ -9,6 +9,14 @@
   const kis = (v, a, b) => Math.max(a, Math.min(b, v));
   const mobil = () => innerWidth <= 820;
   const sakin = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Telefonda bellek: f/k/ altında 640 px kopyalar; tarayıcı srcset ile ekrana uygun olanı seçer
+  const KYOK = new Set(["p10k"]);
+  const K = (x) => (KYOK.has(x) ? `f/${x}.webp` : `f/k/${x}.webp`);
+  const SET = (x) => (KYOK.has(x) ? "" : `f/k/${x}.webp 640w, f/${x}.webp ${x[0] === "l" ? 1100 : 1000}w`);
+  const resim = (x, sz) => (KYOK.has(x) ? `src="f/${x}.webp"` : `src="${K(x)}" srcset="${SET(x)}" sizes="${sz}"`);
+  const DT_S = "(max-width:820px) 100vw, 1000px";
+  const KART_S = "(max-width:820px) 47vw, (max-width:1240px) 31vw, (max-width:1400px) 24vw, 330px";
+  const FARE = matchMedia("(hover:hover) and (pointer:fine)").matches;
 
   // ---------- VERİ ----------
   const KB = { KOSU: "KOŞU", SOKAK: "SOKAK", KLASIK: "KLASİK", TOPUK: "TOPUK" };
@@ -140,7 +148,7 @@
     const kalan = Math.max(0, UCRETSIZ - top);
     $("#ck-kargo").innerHTML = `<div class="ck-k-ust"><span>${kalan ? `Ücretsiz kargoya <b>${tl(kalan)}</b> kaldı` : `<b>Kargo bedava!</b> Çiftin yola hazır.`}</span><span class="etiket">${tl(UCRETSIZ)}</span></div><div class="ck-pist"><i style="width:${Math.min(100, (top / UCRETSIZ) * 100)}%"></i></div>`;
     $("#ck-liste").innerHTML = sepet.length
-      ? sepet.map((s, i) => `<div class="ck-s"><div class="ck-r">${s.img ? `<img src="f/${s.img}.webp" alt="" style="object-position:${s.pos || "50% 50%"}">` : `<span class="ck-ik">${IKON[s.ik] || ""}</span>`}</div><div class="ck-orta"><b>${s.ad}</b><small>${s.alt || ""}</small><span class="adet"><button data-a="${i}" data-d="-1" aria-label="Azalt">−</button><span>${s.adet}</span><button data-a="${i}" data-d="1" aria-label="Arttır">+</button></span></div><b class="ck-f">${tl(s.f * s.adet)}</b></div>`).join("")
+      ? sepet.map((s, i) => `<div class="ck-s"><div class="ck-r">${s.img ? `<img src="${K(s.img)}" alt="" style="object-position:${s.pos || "50% 50%"}">` : `<span class="ck-ik">${IKON[s.ik] || ""}</span>`}</div><div class="ck-orta"><b>${s.ad}</b><small>${s.alt || ""}</small><span class="adet"><button data-a="${i}" data-d="-1" aria-label="Azalt">−</button><span>${s.adet}</span><button data-a="${i}" data-d="1" aria-label="Arttır">+</button></span></div><b class="ck-f">${tl(s.f * s.adet)}</b></div>`).join("")
       : `<div class="ck-bos"><svg viewBox="0 0 30 20" aria-hidden="true"><path d="M7 1h7L8 19H1zM18 1h7l-6 18h-7z"/></svg><p>Sepetin boş</p><span class="etiket">Yörüngeden bir çift seç</span></div>`;
     $("#ck-alt").innerHTML = sepet.length ? `${ind > 0 ? `<div class="ind"><span>Kit indirimi</span><span>−${tl(ind)}</span></div>` : ""}<div class="t"><span>Toplam</span><span>${tl(top)}</span></div><button class="btn tur tam" id="odeme">Güvenli ödemeye geç <span>→</span></button><p class="etiket ck-not">Ücretsiz numara değişimi · 30 gün iade</p>` : "";
   }
@@ -193,9 +201,9 @@
   function dtHTML(st) {
     const u = st.u, t = kitHesap(st), cok = u.img.length > 1;
     return `<div class="dt-galeri${cok ? "" : " tek"}">
-      <div class="dt-buyuk">${u.img.map((x, j) => `<img src="f/${x}.webp" alt="${j ? "" : u.ad}" class="${j === st.gi ? "on" : ""}" style="object-position:${u.pos || "50% 50%"}" draggable="false">`).join("")}
+      <div class="dt-buyuk">${u.img.map((x, j) => `<img ${j === st.gi ? resim(x, DT_S) : `data-s="${x}"`} decoding="async" alt="${j ? "" : u.ad}" class="${j === st.gi ? "on" : ""}" style="object-position:${u.pos || "50% 50%"}" draggable="false">`).join("")}
         <span class="dt-say etiket">${u.seri ? u.seri + " · " : ""}<b data-gs>${pad(st.gi + 1)}</b> / ${pad(u.img.length)}</span>${u.genis ? `<span class="dt-genis etiket">Geniş kalıp mevcut</span>` : ""}</div>
-      ${cok ? `<div class="dt-kucuk">${u.img.map((x, j) => `<button data-g="${j}" class="${j === st.gi ? "on" : ""}" aria-label="Görsel ${j + 1}"><img src="f/${x}.webp" alt=""></button>`).join("")}</div>` : ""}
+      ${cok ? `<div class="dt-kucuk">${u.img.map((x, j) => `<button data-g="${j}" class="${j === st.gi ? "on" : ""}" aria-label="Görsel ${j + 1}"><img src="${K(x)}" alt=""></button>`).join("")}</div>` : ""}
     </div>
     <div class="dt-bilgi">
       <span class="etiket">${KB[u.kat]} · ${CINS[u.cins]}${u.seri ? " · " + u.seri : ""}</span>
@@ -231,6 +239,9 @@
     }
     function galeri(j) {
       st.gi = j;
+      // seçilmeyen büyük görseller ilk seçilişte yüklenir (telefonda 4 tam boy görsel ~20 MB)
+      const im = $$(".dt-buyuk img", root)[j];
+      if (im && im.dataset.s) { const x = im.dataset.s; im.removeAttribute("data-s"); if (SET(x)) { im.sizes = DT_S; im.srcset = SET(x); } im.src = K(x); }
       $$(".dt-buyuk img", root).forEach((x, k) => x.classList.toggle("on", k === j));
       $$("[data-g]", root).forEach((x, k) => x.classList.toggle("on", k === j));
       $("[data-gs]", root).textContent = pad(j + 1);
@@ -303,7 +314,7 @@
   const yr = $("#yorunge"), pin = $("#yr-pin"), sahne = $("#yr-sahne");
   const OR = ["tas", "hiz", "cicek", "wing", "kolaj", "dalga", "inci", "turkuaz", "orgu", "chukka", "dolgu", "derby", "loafer"].map(bul);
   const N = OR.length;
-  sahne.insertAdjacentHTML("beforeend", OR.map((u, i) => `<div class="yr-kart" data-i="${i}"><img src="f/${u.img[0]}.webp" alt="${u.ad}" draggable="false"><span class="yr-et">${KB[u.kat]}</span><span class="yr-f">${tl(u.f)}</span></div>`).join(""));
+  sahne.insertAdjacentHTML("beforeend", OR.map((u, i) => `<div class="yr-kart" data-i="${i}"><img ${resim(u.img[0], "(max-width:820px) 270px, 300px")} alt="${u.ad}" draggable="false" decoding="async"><span class="yr-et">${KB[u.kat]}</span><span class="yr-f">${tl(u.f)}</span></div>`).join(""));
   const kartlar = $$(".yr-kart", sahne);
   $("#yr-kat").innerHTML = Object.keys(KB).map((k) => `<button data-k="${k}"><sup>${pad(OR.filter((u) => u.kat === k).length)}</sup>${KB[k]}<i></i></button>`).join("");
   let poz = 1, hedef = 1, mod = "bekle", hiz = 0, sonEtk = performance.now() - 2600, kaydirTur = 0, sonKT = 0, kaydirZaman = 0, onde = -1, sonP = null, yrGorunur = true, uzerinde = false, geo = {}, bas = 60;
@@ -334,7 +345,7 @@
       const sc = 0.38 + 0.62 * Math.pow(t, 1.6);
       const bl = Math.max(0, (1 - t) * 8 - 0.5);
       el.style.transform = `translate3d(${(s * geo.rx).toFixed(1)}px,${(c * geo.ry).toFixed(1)}px,0) rotateY(${(-s * 30).toFixed(2)}deg) scale(${sc.toFixed(3)})`;
-      el.style.filter = bl > 0.15 ? `blur(${bl.toFixed(1)}px) brightness(${(0.42 + 0.58 * t).toFixed(2)})` : "none";
+      el.style.filter = bl > 0.15 ? (FARE ? `blur(${bl.toFixed(1)}px) brightness(${(0.42 + 0.58 * t).toFixed(2)})` : `brightness(${(0.42 + 0.58 * t).toFixed(2)})`) : "none";
       el.style.zIndex = 10 + Math.round(t * 100);
       el.style.opacity = (0.28 + 0.72 * t).toFixed(2);
       el.style.setProperty("--g", s.toFixed(3));
@@ -379,8 +390,8 @@
     $$("#yr-kat button").forEach((b) => b.classList.toggle("on", b.dataset.k === u.kat));
     kelime(u.kat);
   }
-  function git(adim) { const P = poz + kaydirTur; hedef = Math.round(P) + adim - kaydirTur; mod = "hedef"; sonEtk = performance.now(); }
-  function gitKart(i) { const P = poz + kaydirTur; let d = (((i - P) % N) + N) % N; if (d > N / 2) d -= N; hedef = poz + d; mod = "hedef"; sonEtk = performance.now(); }
+  function git(adim) { const P = poz + kaydirTur; hedef = Math.round(P) + adim - kaydirTur; mod = "hedef"; sonEtk = performance.now(); uyan(); }
+  function gitKart(i) { const P = poz + kaydirTur; let d = (((i - P) % N) + N) % N; if (d > N / 2) d -= N; hedef = poz + d; mod = "hedef"; sonEtk = performance.now(); uyan(); }
   function kaydirOku() {
     let p = 0;
     if (!mobil()) {
@@ -394,9 +405,15 @@
       if (mod !== "surukle" && mod !== "atalet") mod = "kaydir";
     }
   }
-  let sonT = performance.now();
+  let sonT = performance.now(), dRaf = 0, otoT = 0;
+  // Döngü yalnızca yörünge ekrandayken ve bir şey hareket ederken döner; durunca uyur
+  function uyan() {
+    if (dRaf || !yrGorunur || document.hidden) return;
+    sonT = performance.now(); dRaf = requestAnimationFrame(dongu);
+  }
   function dongu(t) {
-    const dt = Math.min(0.05, (t - sonT) / 1000);
+    dRaf = 0;
+    const dt = Math.min(0.05, Math.max(0, (t - sonT) / 1000));
     sonT = t;
     kaydirOku();
     if (mod === "atalet") {
@@ -417,7 +434,12 @@
       }
     }
     if (yrGorunur) ciz();
-    requestAnimationFrame(dongu);
+    let devam = yrGorunur && !document.hidden;
+    if (devam && mod === "bekle") {
+      devam = false; clearTimeout(otoT);
+      if (!uzerinde && !sakin) otoT = setTimeout(uyan, Math.max(40, 4520 - (t - sonEtk)));
+    } else if (devam && mod === "oto" && (uzerinde || penAcik() || sepetAcik())) devam = false;
+    if (devam) dRaf = requestAnimationFrame(dongu);
   }
   // sürükleme
   let px0 = 0, poz0 = 0, sonX = 0, sonXT = 0, tasindi = false, basKart = null;
@@ -425,7 +447,7 @@
     if (e.button !== 0) return;
     px0 = sonX = e.clientX; sonXT = performance.now(); poz0 = poz; tasindi = false; hiz = 0;
     basKart = e.target.closest(".yr-kart");
-    mod = "surukle";
+    mod = "surukle"; uyan();
     try { sahne.setPointerCapture(e.pointerId); } catch (er) { /* yok */ }
     sahne.classList.add("tut");
   });
@@ -441,7 +463,7 @@
   function birak(iptal) {
     if (mod !== "surukle") return;
     sahne.classList.remove("tut");
-    sonEtk = performance.now();
+    sonEtk = performance.now(); uyan();
     if (!tasindi) {
       mod = "hedef"; hedef = poz;
       if (!iptal && basKart) {
@@ -461,13 +483,13 @@
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 1) {
       e.preventDefault();
       poz += e.deltaX / 360;
-      mod = "kaydir"; kaydirZaman = performance.now(); sonEtk = kaydirZaman;
+      mod = "kaydir"; kaydirZaman = performance.now(); sonEtk = kaydirZaman; uyan();
     }
   }, { passive: false });
-  sahne.addEventListener("mouseover", (e) => { uzerinde = !!e.target.closest(".yr-kart.on"); });
-  sahne.addEventListener("mouseleave", () => { uzerinde = false; });
+  sahne.addEventListener("mouseover", (e) => { uzerinde = !!e.target.closest(".yr-kart.on"); if (!uzerinde) uyan(); });
+  sahne.addEventListener("mouseleave", () => { uzerinde = false; uyan(); });
   $(".yr-hud").addEventListener("mouseenter", () => { uzerinde = true; });
-  $(".yr-hud").addEventListener("mouseleave", () => { uzerinde = false; sonEtk = performance.now(); });
+  $(".yr-hud").addEventListener("mouseleave", () => { uzerinde = false; sonEtk = performance.now(); uyan(); });
   $("#yr-geri").onclick = () => git(-1);
   $("#yr-ileri").onclick = () => git(1);
   $("#yr-kat").onclick = (e) => {
@@ -482,11 +504,15 @@
       else urunAc(u);
     }
   });
-  new IntersectionObserver((es) => es.forEach((e) => { yrGorunur = e.isIntersecting; if (yrGorunur) sonP = null; })).observe(pin);
-  addEventListener("resize", () => { olc(); kuGuncelle(); tabloIsik(olHesap()); });
+  new IntersectionObserver((es) => es.forEach((e) => { yrGorunur = e.isIntersecting; if (yrGorunur) { sonP = null; uyan(); } })).observe(pin);
+  addEventListener("resize", () => { olc(); kuGuncelle(); tabloIsik(olHesap()); uyan(); });
+  // masaüstünde kaydırma yörüngeyi döndürür; pencere/sepet kapanınca otomatik dönüş sürer
+  addEventListener("scroll", uyan, { passive: true });
+  document.addEventListener("visibilitychange", uyan);
+  new MutationObserver(uyan).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   olc();
   ciz();
-  requestAnimationFrame(dongu);
+  uyan();
 
   // ---------- ŞERİTLER ----------
   const T1 = ["Ücretsiz numara değişimi", "2.000 TL üzeri kargo bedava", "30 gün iade", "Ayak ölçer ile doğru numara", "Kapıda ödeme", "Bugün kargoda"];
@@ -552,7 +578,7 @@
   }
   function olEslesen(eu) {
     const es = URUN.filter((u) => u.stok[eu] > 0), en = 6;
-    $("#ol-eslesen").innerHTML = `<div class="es-ust"><span class="etiket">EU ${eu} numarada stokta</span><b>${es.length} model</b></div><div class="es-liste">${es.slice(0, en).map((u) => `<button data-es="${u.id}" aria-label="${u.ad} incele"><img src="f/${u.img[0]}.webp" alt=""></button>`).join("")}${es.length > en ? `<span class="es-fazla etiket">+${es.length - en}</span>` : ""}</div>`;
+    $("#ol-eslesen").innerHTML = `<div class="es-ust"><span class="etiket">EU ${eu} numarada stokta</span><b>${es.length} model</b></div><div class="es-liste">${es.slice(0, en).map((u) => `<button data-es="${u.id}" aria-label="${u.ad} incele"><img src="${K(u.img[0])}" alt="" decoding="async"></button>`).join("")}${es.length > en ? `<span class="es-fazla etiket">+${es.length - en}</span>` : ""}</div>`;
   }
   $("#ol-eslesen").addEventListener("click", (e) => { const b = e.target.closest("[data-es]"); if (b) urunAc(bul(b.dataset.es)); });
   function kaydetDurum(h) {
@@ -630,7 +656,7 @@
   $("#ku-karolar").innerHTML = KULLANIM.map((k) => `<button class="ku-karo${secili.has(k.k) ? " on" : ""}" data-k="${k.k}" aria-pressed="${secili.has(k.k)}"><span class="tik"></span>${k.ik}<small>${k.alt}</small><b>${k.ad}</b></button>`).join("");
   liste.innerHTML = URUN.map((u) => `<div class="ku-s gizli" data-id="${u.id}" data-sira="99" role="button" tabindex="0" aria-label="${u.ad} incele">
       <span class="ku-sira disp">--</span>
-      <div class="ku-r"><img src="f/${u.img[0]}.webp" alt="" loading="lazy"></div>
+      <div class="ku-r"><img src="${K(u.img[0])}" alt="" loading="lazy" decoding="async"></div>
       <div class="ku-orta"><b>${u.ad}</b><small class="etiket">${KB[u.kat]} · ${tl(u.f)}</small>
         <div class="ku-barlar">${OZ.map(([k, a]) => `<div class="b-${k}"><em>${a}<b>${u.d[k]}</b></em><span><i></i></span></div>`).join("")}</div></div>
       <div class="ku-yuzde"><b class="disp">0</b><small class="etiket">% uyum</small><em class="ku-oy etiket"></em></div>
@@ -706,7 +732,7 @@
     else if (u.rz) rz.push(`<span>${u.rz}</span>`);
     if (u.genis && kayit && kayit.gen === "genis") rz.push(`<span class="gen">Geniş kalıp</span>`);
     return `<article class="kart" data-id="${u.id}" style="--i:${i}">
-      <div class="k-gorsel" data-n="${u.img.length}">${u.img.map((x, j) => `<img src="f/${x}.webp" alt="${j ? "" : u.ad}" class="${j ? "" : "on"}" loading="lazy" draggable="false">`).join("")}
+      <div class="k-gorsel" data-n="${u.img.length}">${u.img.map((x, j) => (j && !FARE ? `<img data-s="${x}" alt="" draggable="false">` : `<img ${resim(x, KART_S)} alt="${j ? "" : u.ad}" class="${j ? "" : "on"}" loading="lazy" decoding="async" draggable="false">`)).join("")}
         ${u.img.length > 1 ? `<div class="k-seri">${u.img.map((_, j) => `<i class="${j ? "" : "on"}"></i>`).join("")}</div>` : ""}
         ${rz.length ? `<div class="k-rozet">${rz.join("")}</div>` : ""}
         <div class="k-hizli" data-hizli>${hizliHTML(u)}</div>
@@ -723,6 +749,7 @@
       const n = +g.dataset.n; if (n < 2) return;
       g.addEventListener("pointerenter", (e) => {
         if (e.pointerType === "touch") return;
+        $$("img[data-s]", g).forEach((im) => { const x = im.dataset.s; delete im.dataset.s; if (SET(x)) { im.sizes = KART_S; im.srcset = SET(x); } im.src = K(x); });
         seriGoster(g, 1);
         clearInterval(g._t);
         g._t = setInterval(() => seriGoster(g, (+g.dataset.j + 1) % n), 1100);
@@ -756,7 +783,7 @@
 
   // ---------- 6. SAHNEDE ----------
   $("#lb-serit").innerHTML = LOOK.map((u, i) => `<figure class="lb-k">
-      <div class="lb-g"><img src="f/${u.img[0]}.webp" alt="${u.b}: ${u.ad}" loading="lazy" draggable="false"><span class="lb-no disp">${pad(i + 1)}</span>
+      <div class="lb-g"><img ${resim(u.img[0], "(max-width:820px) 72vw, (max-width:1360px) 25vw, 340px")} alt="${u.b}: ${u.ad}" loading="lazy" decoding="async" draggable="false"><span class="lb-no disp">${pad(i + 1)}</span>
         <button class="lb-nokta${u.x > 55 ? " sol" : ""}" data-lb="${u.id}" style="left:${u.x}%;top:${u.y}%" aria-label="${u.ad}, ${tl(u.f)}"><span class="lb-et"><b>${u.ad}</b><em>${tl(u.f)}</em></span></button></div>
       <figcaption><span class="etiket">${u.b}</span><button data-lb="${u.id}">${u.ad}<b>${tl(u.f)} →</b></button></figcaption>
     </figure>`).join("");
@@ -782,5 +809,5 @@
   });
 
   numaramCiz();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { olc(); tabloIsik(olHesap()); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { olc(); tabloIsik(olHesap()); uyan(); });
 })();

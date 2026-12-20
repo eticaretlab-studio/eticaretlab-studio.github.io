@@ -4,6 +4,13 @@
   const $$ = (s, k = document) => [...k.querySelectorAll(s)];
   const tl = (n) => Math.round(n).toLocaleString("tr-TR") + " TL";
   const f = (n) => `f/${n}.webp`;
+  // Küçük görünen görseller için hafif kopyalar (f/kk 320px, f/k 640px); büyük kullanımlar f/ aslını alır
+  const GEN = {"n-ada-d":500,"n-bulut-d":556,"n-dalga":869,"n-duman-d":527,"n-gece-lac-d":467,"n-gece-mur-d":500,"n-gunes-baklava":714,"n-gunes":769,"n-hasat-fume-d":384,"n-hasat-fume":588,"n-hasat-tas-d":455,"n-hasat-tas":800,"n-kiremit":820,"n-liman-bahar":526,"n-liman":740,"n-oda-tile":966,"n-pastel-hardal":527,"n-pastel-mavi":667,"n-pastel-pudra":667,"n-ruzgar-d":800,"n-ruzgar":588,"n-sabah-kar-d":455,"n-sabah-krem-d":435,"n-yulaf-d":746,"n-yulaf":497};
+  const fK = (n) => `f/kk/${n}.webp`;
+  const ssK = (n) => { const w = GEN[n] || (n[0] === "r" ? 1400 : n[0] === "t" ? 700 : 1000); return [w > 320 ? `f/kk/${n}.webp 320w` : "", w > 640 ? `f/k/${n}.webp 640w` : "", `f/${n}.webp ${w}w`].filter(Boolean).join(", "); };
+  const SS = (n, sizes) => `src="${f(n)}" srcset="${ssK(n)}" sizes="${sizes}"`;
+  const KART_S = "(max-width:820px) 48vw, 24vw";
+  const fareVar = matchMedia("(hover: hover)").matches; // dokunmatikte üzerine gelme görseli hiç görünmez, yüklenmez
   const mobil = () => innerWidth <= 820;
   const az = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const yuvarla = (n) => Math.round(n / 10) * 10;
@@ -203,7 +210,7 @@
   // ---------- KOLEKSİYON ----------
   let filtre = "Tümü";
   const renkSec = {};
-  const OZEL = `<a class="uk-ozel" href="#oda"><div class="uk-g"><img src="f/n-oda-tile.webp" alt="Beyaz nevresim ve kırlentlerle yatak odası" loading="lazy" draggable="false"></div><div class="uk-b"><h3>Yatak odası</h3><span class="alt-cizgi">Odaları gör</span></div></a>`;
+  const OZEL = `<a class="uk-ozel" href="#oda"><div class="uk-g"><img ${SS("n-oda-tile", "(max-width:820px) 96vw, 49vw")} decoding="async" alt="Beyaz nevresim ve kırlentlerle yatak odası" loading="lazy" draggable="false"></div><div class="uk-b"><h3>Yatak odası</h3><span class="alt-cizgi">Odaları gör</span></div></a>`;
   function filtreCiz() {
     $("#filtre").innerHTML = KATLAR.map((k) => `<button role="tab" data-k="${k}" class="${k === filtre ? "on" : ""}" aria-selected="${k === filtre}">${k}</button>`).join("");
   }
@@ -211,12 +218,17 @@
     const ri = renkSec[u.id] || 0, v = u.r[ri], O = OLCU[u.o];
     const et = u.ind ? `<span class="etiket ind">%${u.ind} indirim</span>` : u.rz ? `<span class="etiket">${u.rz}</span>` : "";
     return `<article class="uk" data-id="${u.id}" style="animation-delay:${(i % 4) * 70}ms">
-      <div class="uk-g"><img class="a" src="${f(v.i)}" alt="${u.ad}, ${v.ad}" loading="lazy" draggable="false"><img class="b" src="${f(v.h)}" alt="" aria-hidden="true" loading="lazy" draggable="false">${et}
+      <div class="uk-g"><img class="a" ${SS(v.i, KART_S)} alt="${u.ad}, ${v.ad}" loading="lazy" decoding="async" draggable="false"><img class="b" ${fareVar ? SS(v.h, KART_S) : `data-ss="${v.h}"`} alt="" aria-hidden="true" loading="lazy" decoding="async" draggable="false">${et}
         <button class="uk-ekle" data-hizli aria-label="${u.ad}, ${etiket(O[u.v])} sepete ekle">${ARTI}<span>Hızlı ekle · ${etiket(O[u.v])}</span></button></div>
       <div class="uk-b"><h3>${u.ad}</h3><span class="f${u.ind ? " ind" : ""}">${tl(fiyat(u, u.v))}${u.ind ? `<s>${tl(eski(u, u.v))}</s>` : ""}</span></div>
       ${u.r.length > 1 ? `<div class="renkler">${u.r.map((r, j) => `<button data-ri="${j}" class="${j === ri ? "on" : ""}" style="background:${r.k}" aria-label="${r.ad}"></button>`).join("")}</div>` : ""}
     </article>`;
   }
+  $("#izgara").addEventListener("pointerover", (e) => {
+    if (e.pointerType !== "mouse") return;
+    const i = e.target.closest(".uk-g")?.querySelector("img[data-ss]"); if (!i) return;
+    i.sizes = KART_S; i.srcset = ssK(i.dataset.ss); i.src = f(i.dataset.ss); i.removeAttribute("data-ss");
+  });
   function izgaraCiz() {
     const liste = URUN.filter((u) => filtre === "Tümü" || u.kat === filtre);
     const kartlar = liste.map(kartHTML);
@@ -241,13 +253,14 @@
     kart._t = setTimeout(() => {
       const bitti = () => a.classList.remove("gecis");
       a.onload = bitti;
-      a.src = f(v.i); a.alt = `${u.ad}, ${v.ad}`; b.src = f(v.h);
+      a.sizes = KART_S; a.srcset = ssK(v.i); a.src = f(v.i); a.alt = `${u.ad}, ${v.ad}`;
+      if (b.dataset.ss) b.dataset.ss = v.h; else { b.sizes = KART_S; b.srcset = ssK(v.h); b.src = f(v.h); }
       if (a.complete) setTimeout(bitti, 30);
     }, 220);
   }
   function hizliEkle(u, ri, kaynak) {
     const v = u.r[ri], O = OLCU[u.o];
-    sepeteEkle({ key: `${u.id}-${ri}-${u.v}`, ad: u.ad, not: `${etiket(O[u.v])} · ${v.ad}`, f: fiyat(u, u.v), liste: fiyat(u, u.v), th: `<img src="${f(v.i)}" alt="">` }, kaynak);
+    sepeteEkle({ key: `${u.id}-${ri}-${u.v}`, ad: u.ad, not: `${etiket(O[u.v])} · ${v.ad}`, f: fiyat(u, u.v), liste: fiyat(u, u.v), th: `<img src="${fK(v.i)}" alt="">` }, kaynak);
     bildir(`${u.ad} sepete eklendi`);
   }
   $("#izgara").addEventListener("click", (e) => {
@@ -305,7 +318,7 @@
     }
     if (e.target.closest("[data-pekle]")) {
       const u = pm.u, v = u.r[pm.r], O = OLCU[u.o];
-      sepeteEkle({ key: `${u.id}-${pm.r}-${pm.o}`, ad: u.ad, not: `${etiket(O[pm.o])} · ${v.ad}`, f: fiyat(u, pm.o), liste: fiyat(u, pm.o), th: `<img src="${f(v.i)}" alt="">`, adet: pm.adet });
+      sepeteEkle({ key: `${u.id}-${pm.r}-${pm.o}`, ad: u.ad, not: `${etiket(O[pm.o])} · ${v.ad}`, f: fiyat(u, pm.o), liste: fiyat(u, pm.o), th: `<img src="${fK(v.i)}" alt="">`, adet: pm.adet });
       penKapat(); setTimeout(sepetAc, 250);
     }
   });
@@ -399,7 +412,7 @@
 
   // ---------- KARTELA ----------
   let ktSec = 2;
-  $("#kt-dizi").innerHTML = KUMAS.map((k, i) => `<button role="radio" data-i="${i}" aria-checked="${i === ktSec}" aria-label="${k.ad}, ${k.tur}"><i style="background-image:url(${f(k.t)})"></i><span>${k.ad}<span class="ok"></span></span></button>`).join("");
+  $("#kt-dizi").innerHTML = KUMAS.map((k, i) => `<button role="radio" data-i="${i}" aria-checked="${i === ktSec}" aria-label="${k.ad}, ${k.tur}"><i style="background-image:url(${fK(k.t)})"></i><span>${k.ad}<span class="ok"></span></span></button>`).join("");
   function ktCiz(ilk) {
     const k = KUMAS[ktSec];
     $$("#kt-dizi button").forEach((b, i) => { b.classList.toggle("on", i === ktSec); b.setAttribute("aria-checked", i === ktSec); b.tabIndex = i === ktSec ? 0 : -1; });
@@ -429,7 +442,7 @@
     const n = numuneler(), k = KUMAS[ktSec], var_ = n.some((s) => s.t === k.t), btn = $("#numune-btn");
     $("#kt-slot").innerHTML = [0, 1, 2].map((i) => {
       const s = n[i];
-      return s ? `<span class="dolu" style="background-image:url(${f(s.t)})" title="${s.kumasAd}"><button data-nsil="${s.key}" aria-label="${s.kumasAd} numunesini çıkar">${CARPI}</button></span>` : "<span></span>";
+      return s ? `<span class="dolu" style="background-image:url(${fK(s.t)})" title="${s.kumasAd}"><button data-nsil="${s.key}" aria-label="${s.kumasAd} numunesini çıkar">${CARPI}</button></span>` : "<span></span>";
     }).join("") + `<small>${n.length}/3</small>`;
     $$("#kt-dizi button").forEach((b, i) => b.classList.toggle("secildi", n.some((s) => s.t === KUMAS[i].t)));
     btn.textContent = var_ ? "Numunelerde · Çıkar" : n.length >= 3 ? "3 numune seçildi" : "Ücretsiz numune iste";
@@ -448,7 +461,7 @@
     if (n.length >= 3) { bildir("En fazla 3 numune seçebilirsin"); return; }
     const hedef = $$("#kt-slot span")[n.length];
     ucur($("#kt-buyuk img.on"), hedef);
-    sepet.push({ key: "n-" + k.t, ad: `Kumaş numunesi · ${k.ad}`, kumasAd: k.ad, t: k.t, not: `10×10 cm · ${k.tur}`, f: 0, liste: 0, adet: 1, numune: true, th: `<i style="background-image:url(${f(k.t)})"></i>` });
+    sepet.push({ key: "n-" + k.t, ad: `Kumaş numunesi · ${k.ad}`, kumasAd: k.ad, t: k.t, not: `10×10 cm · ${k.tur}`, f: 0, liste: 0, adet: 1, numune: true, th: `<i style="background-image:url(${fK(k.t)})"></i>` });
     sepetCiz();
     bildir(`${k.ad} numunesi eklendi · ${n.length + 1}/3`);
   };

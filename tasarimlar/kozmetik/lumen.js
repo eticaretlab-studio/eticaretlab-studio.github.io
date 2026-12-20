@@ -5,6 +5,10 @@
   const mobil = () => innerWidth <= 820;
   const azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const foto = (id) => `f/${id}.webp`;
+  // Küçük görünen görseller için hafif kopyalar (f/kk 320px, f/k 640px); büyük kullanımlar f/ aslını alır
+  const fotoK = (id) => `f/kk/${id}.webp`;
+  const SS = (id, sizes) => `src="${foto(id)}" srcset="f/kk/${id}.webp 320w, f/k/${id}.webp 640w, f/${id}.webp 1000w" sizes="${sizes}"`;
+  const KART_S = "(max-width:820px) 48vw, (max-width:1100px) 23vw, 310px";
   const sayi = (s) => parseFloat(String(s).replace("%", "").replace(",", "."));
 
   // ---------- İKONLAR ----------
@@ -140,7 +144,7 @@
   }
   function urunuSepete(u, vi, kaynak, indirim) {
     const [ml, f] = u.v[vi];
-    sepeteEkle({ key: `${u.id}-${vi}${indirim ? "-r" : ""}`, id: u.id, ad: u.ad, ml, f: indirim ? f * (1 - indirim) : f, liste: f, img: foto(u.img), not: indirim ? `Rutin %${Math.round(indirim * 100)}` : "" }, kaynak);
+    sepeteEkle({ key: `${u.id}-${vi}${indirim ? "-r" : ""}`, id: u.id, ad: u.ad, ml, f: indirim ? f * (1 - indirim) : f, liste: f, img: fotoK(u.img), not: indirim ? `Rutin %${Math.round(indirim * 100)}` : "" }, kaynak);
   }
   function ucur(el) {
     const r = el.getBoundingClientRect(), h = $("#sepet-btn").getBoundingClientRect();
@@ -209,6 +213,7 @@
   const kemer = $("#kemer"), mercek = $("#mercek"), mImg = $("img", mercek);
   kemer.addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse") return;
+    if (!mImg.getAttribute("src")) mImg.src = mImg.dataset.src; // mercek görseli yalnızca fareyle yüklenir
     const r = kemer.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, Z = 2.1, R = mercek.offsetWidth / 2;
     mercek.style.transform = `translate(${x - R}px,${y - R}px)`;
     mImg.style.width = r.width * Z + "px"; mImg.style.height = r.height * Z + "px";
@@ -238,7 +243,7 @@
   function fotoDegis(id) {
     const eski = $("img.on", anFoto);
     if (eski && eski.dataset.id === id) return;
-    const im = new Image(); im.alt = ""; im.dataset.id = id; im.src = foto(id);
+    const im = new Image(); im.alt = ""; im.dataset.id = id; im.sizes = "(max-width:820px) 92vw, 560px"; im.srcset = `f/k/${id}.webp 640w, f/${id}.webp 1000w`; im.src = foto(id);
     anFoto.appendChild(im);
     const goster = () => requestAnimationFrame(() => { im.classList.add("on"); if (eski) { eski.classList.remove("on"); setTimeout(() => eski.remove(), 1100); } });
     im.complete ? goster() : (im.onload = goster);
@@ -304,7 +309,7 @@
     const c = { ...cevap }, r = rutinHesapla(c); sonRutin = r;
     const tekil = [...new Set([...r.sabah, ...r.aksam].map((x) => x[1]))];
     const liste = tekil.reduce((t, id) => t + U(id).v[0][1], 0);
-    const adimHTML = (arr) => arr.map(([k, id], i) => { const u = U(id); return `<li data-u="${id}" style="--g:${300 + i * 90}ms"><img src="${foto(u.img)}" alt=""><div><small>${String(i + 1).padStart(2, "0")} · ${ADIM[k]}</small><b>${u.ad}</b><em>${u.fayda}</em></div></li>`; }).join("");
+    const adimHTML = (arr) => arr.map(([k, id], i) => { const u = U(id); return `<li data-u="${id}" style="--g:${300 + i * 90}ms"><img src="${fotoK(u.img)}" alt=""><div><small>${String(i + 1).padStart(2, "0")} · ${ADIM[k]}</small><b>${u.ad}</b><em>${u.fayda}</em></div></li>`; }).join("");
     const dk = (arr) => Math.max(2, Math.round(arr.reduce((t, [k]) => t + SURE[k], 0) / 60));
     $("#an-sonuc").innerHTML = `
       <div class="sn-ust">
@@ -368,7 +373,7 @@
       const id = rutin[rtMod][i], u = id && U(id);
       return `<div class="slot ${u ? "dolu" : ""} ${i === yeni ? "yeni" : ""}" data-i="${i}" data-k="${k}">
         <span class="sl-no dm">0${i + 1}</span>
-        <div class="sl-yuva">${u ? `<img src="${foto(u.img)}" alt="${u.ad}" draggable="false" data-ss="${i}"><button class="sl-sil" data-sil="${i}" aria-label="${u.ad} ürününü çıkar">✕</button>` : `<span class="sl-bos">${IK.arti}</span>`}</div>
+        <div class="sl-yuva">${u ? `<img ${SS(u.img, "(max-width:1000px) 104px, 126px")} alt="${u.ad}" draggable="false" data-ss="${i}"><button class="sl-sil" data-sil="${i}" aria-label="${u.ad} ürününü çıkar">✕</button>` : `<span class="sl-bos">${IK.arti}</span>`}</div>
         <b>${ADIM[k]}</b><small>${u ? u.ad : "Ürünü buraya sürükle"}</small>${u ? `<span class="sl-fiyat">${tl(u.v[0][1])}</span>` : ""}
       </div>`;
     }).join("");
@@ -377,7 +382,7 @@
   }
   function tepsiCiz() {
     const kul = new Set(rutin[rtMod].filter(Boolean));
-    $("#tepsi").innerHTML = tepsiUrun.map((u) => `<button class="tp-urun ${kul.has(u.id) ? "var" : ""}" data-id="${u.id}"><img src="${foto(u.img)}" alt="" draggable="false"><span><small>${TIP_AD[u.tip]}</small><b>${u.ad}</b></span><em>${tl(u.v[0][1])}</em></button>`).join("");
+    $("#tepsi").innerHTML = tepsiUrun.map((u) => `<button class="tp-urun ${kul.has(u.id) ? "var" : ""}" data-id="${u.id}"><img src="${fotoK(u.img)}" alt="" draggable="false"><span><small>${TIP_AD[u.tip]}</small><b>${u.ad}</b></span><em>${tl(u.v[0][1])}</em></button>`).join("");
   }
   function dogrula() {
     const m = rtMod, ids = rutin[m], sl = SLOT[m];
@@ -475,7 +480,7 @@
       if (Math.hypot(dx, dy) < 7) return;
       sr.basladi = true;
       const u = U(sr.id), g = document.createElement("div");
-      g.className = "hayalet"; g.innerHTML = `<img src="${foto(u.img)}" alt=""><span>${u.ad}</span>`;
+      g.className = "hayalet"; g.innerHTML = `<img src="${fotoK(u.img)}" alt=""><span>${u.ad}</span>`;
       document.body.appendChild(g); sr.g = g;
       document.body.classList.add("suruk");
       $$(".slot").forEach((s) => s.classList.toggle("oneri", s.dataset.k === u.tip));
@@ -572,7 +577,7 @@
       <div class="oran"><div class="oran-ust"><span class="dm">Lumen formülünde</span><b>${c.oran}</b></div><div class="oran-cubuk"><i class="aralik" style="left:${yuzde(c.aralik[0])}%;width:${yuzde(c.aralik[1]) - yuzde(c.aralik[0])}%"></i><i class="ok-o" style="left:${yuzde(o)}%"></i></div><small>Etkili aralık %${ar(c.aralik[0])}–${ar(c.aralik[1])} · en yüksek konsantrasyon ürün bazında gösterilir</small></div>
       <div class="ic-etiket">${c.uygun.map((x) => `<span>${x}</span>`).join("")}</div>
       <dl class="ic-dl"><dt>İyi eşleşir</dt><dd>${c.iyi}</dd><dt>Dikkat</dt><dd>${c.dikkat}</dd></dl>
-      <div class="ic-urunler">${ur.map((u) => `<button class="ic-urun" data-u="${u.id}"><img src="${foto(u.img)}" alt="" loading="lazy"><b>${u.ad}</b><small>${c.ad} ${u.ic[c.id]}</small></button>`).join("")}</div>
+      <div class="ic-urunler">${ur.map((u) => `<button class="ic-urun" data-u="${u.id}"><img ${SS(u.img, "112px")} alt="" loading="lazy" decoding="async"><b>${u.ad}</b><small>${c.ad} ${u.ic[c.id]}</small></button>`).join("")}</div>
       <button class="btn amber" data-ic="${c.id}">Bu içerikle ${ur.length} ürünü göster →</button>`;
   }
   $("#ic-panel").addEventListener("click", (e) => {
@@ -607,7 +612,8 @@
   });
   let intro = true;
   new IntersectionObserver((es, o) => es.forEach((e) => {
-    if (!e.isIntersecting) return; o.disconnect(); if (azHareket) return;
+    // 0.5 eşiği, alan ekrandan çok uzunsa (yatay telefon) hiç tutmuyordu; o zaman alan ekranın yarısını kaplayınca başlar
+    if (!e.isIntersecting || (e.intersectionRatio < 0.499 && !(e.boundingClientRect.height * 0.5 > innerHeight && e.intersectionRect.height >= innerHeight * 0.5))) return; o.disconnect(); if (azHareket) return;
     const kare = [[0, 50], [700, 24], [1500, 76], [2200, 50]], t0 = performance.now();
     const an = (t) => {
       if (!intro) return;
@@ -616,7 +622,7 @@
       dkAyarla(pa + (pb - pa) * ez); requestAnimationFrame(an);
     };
     setTimeout(() => requestAnimationFrame(an), 300);
-  }), { threshold: 0.5 }).observe(kr);
+  }), { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5] }).observe(kr);
   dkAyarla(50);
   // doku blobları
   const DOKU = [
@@ -690,11 +696,11 @@
     $("#izgara").innerHTML = liste.length ? liste.map((u, i) => {
       const vi = secBoy[u.id] || 0;
       return `<article class="uk" data-id="${u.id}" style="--g:${i * 45}ms">
-        <div class="uk-gorsel"><img src="${foto(u.img)}" alt="${u.ad}" loading="lazy">${u.rz ? `<span class="rz">${u.rz}</span>` : ""}<span class="uk-doku dm" style="--dr:${DOKU_RENK[u.doku]}">${DOKU_AD[u.doku]}</span></div>
+        <div class="uk-gorsel"><img ${SS(u.img, KART_S)} alt="${u.ad}" loading="lazy" decoding="async">${u.rz ? `<span class="rz">${u.rz}</span>` : ""}<span class="uk-doku dm" style="--dr:${DOKU_RENK[u.doku]}">${DOKU_AD[u.doku]}</span></div>
         <div class="uk-bilgi"><span class="dm">${TIP_AD[u.tip]}</span><h3>${u.ad}</h3><p>${u.aktif}</p>
           <div class="uk-alt"><div class="boylar">${u.v.map(([m], j) => `<button data-boy="${j}" class="${j === vi ? "on" : ""}">${m}</button>`).join("")}</div><span class="uk-fiyat">${tl(u.v[vi][1])}</span><button class="uk-ekle" aria-label="${u.ad} sepete ekle">+</button></div>
         </div></article>`;
-    }).join("") + (filtre.tip === "hepsi" && !ek ? `<article class="uk-promo" style="--g:${liste.length * 45}ms"><img src="${foto("m14")}" alt="Işıltılı cilt" loading="lazy"><div class="pr-cam cam-yuzey"><span class="dm">Kararsız mısın?</span><h3>Rutinini <em>iki dakikada</em> bul.</h3><p>Dört soruluk cilt analizi sabah ve akşam adımlarını senin için seçer; rutinin tamamı %15 indirimli.</p><span class="btn amber">Cilt analizine başla →</span></div></article>` : "")
+    }).join("") + (filtre.tip === "hepsi" && !ek ? `<article class="uk-promo" style="--g:${liste.length * 45}ms"><img ${SS("m14", "(max-width:820px) 48vw, 960px")} alt="Işıltılı cilt" loading="lazy" decoding="async"><div class="pr-cam cam-yuzey"><span class="dm">Kararsız mısın?</span><h3>Rutinini <em>iki dakikada</em> bul.</h3><p>Dört soruluk cilt analizi sabah ve akşam adımlarını senin için seçer; rutinin tamamı %15 indirimli.</p><span class="btn amber">Cilt analizine başla →</span></div></article>` : "")
       : `<div class="bos">Bu filtreyle ürün bulunamadı. <button data-temizle>Filtreyi temizle</button></div>`;
   }
   function filtreUygula(f) {
@@ -761,7 +767,7 @@
   $("#urun-pen").addEventListener("mouseout", (e) => { const g = e.target.closest(".up-gorsel"); if (g && !g.contains(e.relatedTarget)) $("img", g).style.transform = ""; });
 
   // ---------- 06 CİLT GÜNLÜĞÜ ----------
-  $("#gunluk-serit").innerHTML = GUNLUK.map((g) => `<article class="gn-kart"><img src="${foto(g.img)}" alt="${g.ad}" loading="lazy"><div class="gn-cam cam-yuzey"><p>“${g.s}”</p><footer><span><b>${g.ad}</b>${g.tip}</span><button data-u="${g.u}">${U(g.u).ad}</button></footer></div></article>`).join("");
+  $("#gunluk-serit").innerHTML = GUNLUK.map((g) => `<article class="gn-kart"><img ${SS(g.img, "(max-width:400px) 80vw, 320px")} alt="${g.ad}" loading="lazy" decoding="async"><div class="gn-cam cam-yuzey"><p>“${g.s}”</p><footer><span><b>${g.ad}</b>${g.tip}</span><button data-u="${g.u}">${U(g.u).ad}</button></footer></div></article>`).join("");
   $("#gunluk-serit").addEventListener("click", (e) => { const b = e.target.closest("[data-u]"); if (b) penAc(b.dataset.u); });
   const gnKay = (y) => { const s = $("#gunluk-serit"), k = $(".gn-kart", s); s.scrollBy({ left: y * (k.offsetWidth + 16), behavior: "smooth" }); };
   $("#gn-geri").onclick = () => gnKay(-1); $("#gn-ileri").onclick = () => gnKay(1);
