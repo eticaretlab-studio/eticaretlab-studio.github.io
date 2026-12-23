@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Podyum Ayakkabı</title>
+<meta name="claude:search" content="Podyum temasının ayakkabı mağazası uyarlaması: Türkçe e-ticaret ana sayfası demosu. Ayakkabılar renkli bir podyumda yürür; ziyaretçi numara seçer, sepete ekler, kombinine göre ayakkabı bulur ve ayak ölçüsünden numarasını öğrenir.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F7F5EE">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="podyum.css">
+<link rel="preload" as="image" href="f/y-tas.webp" fetchpriority="high">
+</head>
+<body>
+<div class="demo-serit">Bu bir <a href="https://eticaretlab-studio.github.io/">E-Ticaret Lab</a> demo tasarımıdır · Görseller örnektir</div>
+
+<header class="bas">
+  <a class="logo" href="#ust" aria-label="Podyum ana sayfa">podyum</a>
+  <nav class="menu" aria-label="Ana menü">
+    <a href="#modeller">Modeller</a><a href="#kombin">Kombinine göre</a><a href="#topuk">Topuklular</a><a href="#numara">Numaranı bul</a>
+  </nav>
+  <button class="sepet-btn" id="sepet-btn" type="button" aria-label="Sepeti aç">Sepet <b id="sepet-say">0</b></button>
+</header>
+
+<main id="ust">
+  <section class="pist" aria-label="Ayakkabı podyumu">
+    <div class="sahne" id="sahne">
+      <div class="fon" id="fon"></div><div class="fon perdelik" id="fon2"></div>
+      <div class="zemin" aria-hidden="true"><i></i></div>
+      <div class="ad-blok"><h1 id="ad">Taş Low</h1><p id="renk"></p></div>
+      <div class="ciftler" id="ciftler"></div>
+      <div class="kumanda">
+        <button type="button" id="yuru" aria-pressed="true">Durdur</button>
+        <span class="oklar">
+          <button type="button" id="geri" aria-label="Önceki model"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg></button>
+          <button type="button" id="ileri" class="kir" aria-label="Sonraki model"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+        </span>
+      </div>
+      <div class="kutu" id="kutu" aria-hidden="true"><span class="kapak"></span><span class="govde">podyum</span></div>
+    </div>
+
+    <div class="panel">
+      <div id="detay">
+        <p class="fiyat" id="fiyat"></p>
+        <p class="anlat" id="anlat"></p>
+        <div class="num-bas"><span id="num-et">Numaranı seç</span><a href="#numara">Numaramı bilmiyorum</a></div>
+        <div class="numaralar" id="numaralar" role="group" aria-labelledby="num-et"></div>
+      </div>
+      <div class="al-kutu"><button class="al" id="al" type="button"><span id="al-yazi">Sepete ekle</span><span id="al-fiyat"></span></button></div>
+      <p class="guven">Kargo ücretsiz. Olmazsa 30 gün içinde ücretsiz numara değişimi.</p>
+      <div class="raf" id="raf" role="group" aria-label="Podyumdaki modeller"></div>
+    </div>
+  </section>
+
+  <section class="modeller" id="modeller" aria-labelledby="mod-bas">
+    <div class="bolum-bas">
+      <h2 id="mod-bas">Yeni sezon</h2>
+      <div class="suz" id="suz" role="group" aria-label="Modelleri süz"><button type="button" data-k="" aria-pressed="true">Tümü</button><button type="button" data-k="gunluk" aria-pressed="false">Günlük</button><button type="button" data-k="klasik" aria-pressed="false">Klasik</button><button type="button" data-k="topuk" aria-pressed="false">Topuklu</button></div>
+    </div>
+    <div class="kartlar" id="kartlar"></div>
+  </section>
+
+  <section class="kombin" id="kombin" aria-labelledby="kom-bas">
+    <div class="bolum-bas">
+      <h2 id="kom-bas">Kombinine göre seç</h2>
+      <p>Üstte ne giyeceğin belliyse altına yakışan çift burada.</p>
+    </div>
+    <div class="defile" id="defile" tabindex="0" aria-label="Kombinler, yana kaydırılabilir"></div>
+  </section>
+
+  <section class="topuk" id="topuk" aria-labelledby="top-bas">
+    <img src="f/l5.webp" alt="Beyaz kare topuklu sandaletlerini havaya kaldırmış, sırtüstü uzanan kadın" loading="lazy" width="1100" height="1650">
+    <div class="topuk-yazi">
+      <h2 id="top-bas">Topuklular geldi</h2>
+      <p>Bütün gün ayakta kalabileceğin 5 santimden, geceyi kapatan 10 santime.</p>
+      <ul id="topuk-liste"></ul>
+    </div>
+  </section>
+
+  <section class="olcer" id="numara" aria-labelledby="num-bas">
+    <div class="olcer-yazi">
+      <h2 id="num-bas">Numaranı 10 saniyede bul</h2>
+      <p>Topuğunu duvara daya, en uzun parmağına kadar ölç. Çubuğu o santime getir.</p>
+      <label for="cm">Ayak uzunluğun <b id="cm-yaz">25,3 cm</b></label>
+      <input type="range" id="cm" min="22" max="29.3" step="0.1" value="25.3">
+      <button type="button" class="acik-btn" id="num-sec">Mağazada 40 numarayı seç</button>
+    </div>
+    <div class="olcer-sekil" aria-hidden="true">
+      <div class="cetvel" id="cetvel"></div>
+      <svg class="ayak" id="ayak" viewBox="0 0 300 110" preserveAspectRatio="none"><path d="M8 55C8 30 22 20 42 20c22 0 40 9 66 7 32-2 56-21 98-21 48 0 86 22 86 46 0 27-40 50-88 50-40 0-62-15-96-18-26-2-44 6-66 6C22 90 8 80 8 55z"/><path class="okce" d="M86 24v65"/></svg>
+      <output id="eu">40</output>
+    </div>
+  </section>
+
+  <section class="hizmet" aria-label="Alışveriş bilgileri">
+    <div><h3>İkinci çiftte %10</h3><p>Sepetinde iki çift olunca toplamdan %10 düşer, kod gerekmez.</p></div>
+    <div><h3>Ücretsiz değişim</h3><p>Numara uymadıysa 30 gün içinde kargosu bizden, yenisini gönderelim.</p></div>
+    <div><h3>Güvenli ödeme</h3><p>Kredi kartına 6 taksit, kapıda ödeme ve havale seçenekleri.</p></div>
+  </section>
+</main>
+
+<footer class="alt">
+  <div class="alt-ust">
+    <nav aria-label="Alt menü"><a href="#modeller">Modeller</a><a href="#numara">Numaranı bul</a><button type="button" data-demo="İletişim">İletişim</button><button type="button" data-demo="Mağazalar">Mağazalar</button></nav>
+    <p>© 2026 podyum · Tüm hakları saklıdır</p>
+  </div>
+  <div class="alt-marka" aria-hidden="true">podyum</div>
+</footer>
+
+<div class="perde" id="perde"></div>
+<aside class="sepet" id="sepet" role="dialog" aria-modal="true" aria-label="Sepet" tabindex="-1" inert>
+  <div class="sepet-bas"><h2>Sepetin</h2><button type="button" id="sepet-kapat" aria-label="Sepeti kapat">×</button></div>
+  <div class="sepet-ic">
+    <ul class="sepet-liste" id="sepet-liste"></ul>
+    <p class="sepet-bos" id="sepet-bos">Sepetin şimdilik boş.</p>
+    <div class="oneri" id="oneri"></div>
+  </div>
+  <div class="sepet-alt">
+    <p class="satir" id="ind-satir" hidden><span>İkinci çift indirimi</span><span id="indirim"></span></p>
+    <p class="satir top"><span>Toplam</span><b id="toplam">0 TL</b></p>
+    <button class="al" type="button" data-demo="Ödeme"><span>Ödemeye geç</span></button>
+  </div>
+</aside>
+<div class="bildirim" id="bildirim" role="status" aria-live="polite"></div>
+<script src="podyum.js"></script>
+</body>
+</html>
