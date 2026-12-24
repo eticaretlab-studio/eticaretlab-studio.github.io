@@ -235,7 +235,7 @@ if(!v)return L;for(const k of L){await yaz(k.id,k);localStorage.removeItem(ON+k.
 return{yaz,hepsi}})();
 // Claude linkinde belge {o:{kimlik:olay},a}: update yalnız verilen alanları birleştirir, aynı anda başka cihazdan yazılan silinmez
 const acik=v=>({o:Object.values(v?.o||{}),a:v?.a||{}}),bulutDepo=d=>({async yaz(id,ek){const r=d.doc('cagri/'+id),v={o:Object.fromEntries((ek.o||[]).map(x=>[x.i,x])),a:ek.a||{}};
-try{await r.update(v)}catch(e){if(e?.code!='invalid_argument')throw e;const s=await r.get();await(s.exists?r.update(v):r.set(v))}}});
+try{await r.update(v)}catch(e){const s=await r.get();if(s.exists||s.metadata?.fromCache)throw e;await r.set(v)}}});   // update, belge yoksa hata verir: o zaman açılır
 let depo=null,yuklu=false,kanal=null;
 try{kanal=new BroadcastChannel('istCagri');kanal.onmessage=e=>{const{id,ek}=e.data||{};if(!ID.has(id))return;KAY.set(id,birles(KAY.get(id),ek));uygula(id);tazele(id)}}catch(e){}
 const GEC='Kayıtlı notlara henüz ulaşılamadı, bağlantı gelince görünecek.',YER=new Map();
